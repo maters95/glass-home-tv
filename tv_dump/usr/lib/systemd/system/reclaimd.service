@@ -1,0 +1,20 @@
+#RPAC=_eZ]s]EI~cCDIVljaIm[WCFqsUcmnLIm]kVjDmWnPOHL_h|lmoaJgjINvlFJtJTHlJQLZHtJgiyoQl{mCK|ivicJ}JQI{JTLtOJmjJPkaOVlakHnaJtIfo{oqHllAkdNmKVLEnLNdI}H[JxHMKkiUnJnBhFhVoaJpJBO]lEmGjiK[JCjGNHHBI}NVIDiKfi
+[Unit]
+Description=reclaim daemon for keeping free memory early
+
+[Service]
+Environment=RECLAIMD_SLEEP_SECONDS=2
+Environment=RECLAIMD_FREE_MEMORY_MIN_WATERMARK=300M
+Environment=RECLAIMD_FREE_MEMORY_LOW_WATERMARK=400M
+Environment=RECLAIMD_FREE_MEMORY_HIGH_WATERMARK=500M
+Environment=RECLAIMD_CPU_IDLE_TIME_RATIO=70
+Environment=RECLAIMD_BLACK_LIST=/etc/reclaimd/black_list
+Environment=RECLAIMD_TIMEOUT_MILI_SECONDS=50
+Environment=RECLAIMD_RESIDENT_MEM_RATIO=10
+Environment=RECLAIMD_RECLAIM_PAGE_COUNT=1024
+Environment=RECLAIMD_ANNOTATE_ON=0
+ExecStart=/usr/bin/reclaimd
+Restart=always
+StandardOutput=tty
+TTYPath=/dev/console
+OOMScoreAdjust=-1000

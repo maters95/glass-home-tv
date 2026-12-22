@@ -1,0 +1,14 @@
+[Unit]
+Description=Abnormal User Behavior
+Requires=issue_report_agent.service
+After=issue_report_agent.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/bin/abnormal_user_behavior
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

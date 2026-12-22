@@ -1,0 +1,11 @@
+[Unit]
+Description=automation-service service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/TIFADaemon_L
+Restart=always
+StandardOutput=tty
+TTYPath=/dev/console

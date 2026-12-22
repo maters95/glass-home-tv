@@ -1,0 +1,18 @@
+[Unit]
+Description=Start ssoservice
+After=ac.service security-manager.service comss.service
+Requires=ac.service security-manager.service comss.service
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.ssoservice.server
+RemainAfterExit=yes
+User=owner
+Group=users
+Restart=on-failure
+RestartSec=3
+ExecStart=/usr/bin/app_launcher -s org.tizen.ssoservice
+
+#[Install]
+#WantedBy=multi-user.target
+

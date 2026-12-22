@@ -1,0 +1,15 @@
+[Unit]
+Description=vddebug menu
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Restart=always
+RestartSec=0
+EnvironmentFile=-/run/tizen-system-env
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+ExecStart=/usr/bin/vddebugmenu
+SmackProcessLabel=System::Privileged
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/console

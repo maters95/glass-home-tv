@@ -1,0 +1,12 @@
+[Unit]
+Description=ProximityApp
+After= bluetooth-frwk-service.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/org.tizen.ProximityApp/bin/ProximityApp
+Restart=on-abort
+RestartSec=2
+[Install]
+#WantedBy=multi-user.target vdtizen-bootseq-SM-starter.target

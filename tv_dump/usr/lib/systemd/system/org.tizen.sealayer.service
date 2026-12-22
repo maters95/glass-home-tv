@@ -1,0 +1,15 @@
+[Unit]
+Description=Listening and parsing RCT table in the stream.
+After=buxton2.service tvs_daemon.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/apps/org.tizen.sealayer/bin/sealayer
+Restart=always
+#Environment=LD_PRELOAD=/usr/bin/vdtools/libvdtools.so
+SupplementaryGroups=recording
+
+[Install]
+WantedBy=multi-user.target

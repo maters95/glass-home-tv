@@ -1,0 +1,4 @@
+[Unit]
+Description=Delay Target
+Conflicts=rescue.target
+AllowIsolate=yes

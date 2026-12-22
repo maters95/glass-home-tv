@@ -1,0 +1,11 @@
+[Unit]
+Description=Smart Traffic Control Manager
+
+[Service]
+Type=dbus
+BusName=net.stc
+SmackProcessLabel=System
+ExecStart=/usr/bin/stc-manager
+
+[Install]
+WantedBy=multi-user.target

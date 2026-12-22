@@ -1,0 +1,12 @@
+[Unit]
+Description=Tiles Provider
+After=content-db-provider.service
+    
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/app_launcher -f org.tizen.content-tiles-provider
+
+[Install]
+WantedBy=starter.target

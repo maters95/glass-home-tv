@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: com.samsung.tv.built-in-app-upgrader.usb-mounted
+Documentation=man:systemd(1)
+
+[BusName]
+Name=com.samsung.tv.built-in-app-upgrader.usb-mounted
+Service=com.samsung.tv.built-in-app-upgrader.usb-mounted.service
+AllowWorld=talk
+#USB-MOUNTED

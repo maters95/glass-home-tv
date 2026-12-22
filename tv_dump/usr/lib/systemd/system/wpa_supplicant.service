@@ -1,0 +1,15 @@
+[Unit]
+Description=WPA Supplicant daemon
+Before=network.target
+After=dbus.service
+DefaultDependencies=no
+
+[Service]
+Type=dbus
+BusName=fi.w1.wpa_supplicant1
+EnvironmentFile=-/etc/sysconfig/wpa_supplicant
+ExecStart=/usr/sbin/wpa_supplicant -u -t -dd -O /var/run/wpa_supplicant -F /opt/var/log/wpa_supplicant.log $OPTIONS
+Restart=always
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,13 @@
+[Unit]
+Description= content grab service
+After=org.tizen.tv-viewer
+ConditionPathExists=/run/user/5001/.cs_keygrab_launch
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/app_launcher -f content-grab-service
+
+[Install]
+WantedBy=starter.target

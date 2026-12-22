@@ -1,0 +1,17 @@
+
+[Unit]
+Description=Start the slive service daemon
+DefaultDependencies=no
+ConditionPathExists=!/opt/usr/share/systemd/system/slive-provider-daemon
+
+[Service]
+User=owner
+Group=users
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+Type=simple
+ExecStart=/opt/usr/apps/com.samsung.tv.slive-daemon/bin/slive-provider-daemon
+Restart=always
+Environment=LD_USE_LOAD_BIAS=1 
+
+[Install]
+WantedBy=starter.target

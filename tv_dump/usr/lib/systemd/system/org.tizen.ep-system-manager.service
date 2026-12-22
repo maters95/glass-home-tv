@@ -1,0 +1,14 @@
+[Unit]
+Description=Start the ep-system-manager daemon
+After=dbus.service factory-init.service
+DefaultDependencies=no
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/org.tizen.ep-system-manager/bin/ep-system-manager
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

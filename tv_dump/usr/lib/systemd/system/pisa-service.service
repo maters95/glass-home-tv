@@ -1,0 +1,20 @@
+[Unit]
+Description=Start pisa-service Daemon
+ConditionPathExists=!/opt/usr/share/systemd/system/pisa-service
+Conflicts=pisa-service.socket
+
+[Service]
+User=owner
+Group=users
+Type=simple
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/com.samsung.tv.pisa-service/lib
+ExecStart=/opt/usr/apps/com.samsung.tv.pisa-service/bin/pisa-service
+#ExecStart=strace /opt/usr/apps/com.samsung.tv.pisa-service/bin/pisa-service
+Restart=on-failure
+RestartSec=5
+#StandardOutout=file:/opt/pisa_stdout.txt
+#StandardError=file:/opt/pisa_stderror.txt
+CPUSchedulingPolicy=other
+
+#[Install]
+#WantedBy=multi-user.target

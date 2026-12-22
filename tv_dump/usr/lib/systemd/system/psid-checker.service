@@ -1,0 +1,10 @@
+[Unit]
+Description=for check psid(psid.checker)
+
+[Service]
+Type=dbus
+#ExecStart=/usr/apps/com.samsung.tv.psid-checker/bin/psid-checker
+ExecStart=/bin/sh -c '/opt/usr/apps/com.samsung.tv.pisa-service/bin/launch_psid_checker_script.sh'
+BusName=psid.checker
+User=owner
+Group=users

@@ -1,0 +1,11 @@
+[Unit]
+Description=Cynara service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/echo 'empty cynara service'
+
+[Install]
+WantedBy=sysinit.target

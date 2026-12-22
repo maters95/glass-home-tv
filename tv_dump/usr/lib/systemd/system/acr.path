@@ -1,0 +1,8 @@
+[Unit]
+Description= Path for acr activation
+Requires=dbus.service cis.service
+After=dbus.service cis.service
+
+[Path]
+PathExists=/tmp/acr/path_exists/acr_ready
+Unit=acr.service

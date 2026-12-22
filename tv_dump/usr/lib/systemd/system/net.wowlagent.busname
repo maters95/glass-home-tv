@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS1: net.wowlagent
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=net.wowlagent
+Service=wowl-agent.service
+AllowWorld=talk

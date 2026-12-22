@@ -1,0 +1,15 @@
+#RPAC=erYzcdnvDhwqbcgazVCBpSpCmllih_jWkgmUOrKiM|L]loNAjGJIktifKUKuhokqL{MtofiZJrhxicJ]MUMAO]OPMxotlUkjLIkpKAJVmaJJjAnwIDoZnrMangj]jioWmCnJHCLoIyoBhAKTJqOoObm]KboSIwo_j{l^lGnlMqOBLGJXMbM~KwhvNjKLjaKLnsLzIeiLHPkrhTNGmCLynFMBkWnlJBLpuNyy
+
+#!/bin/sh
+[Unit]
+Description=Issue Report Agent
+
+[Service]
+ExecStart=/bin/issue_report_agent
+Restart=always
+RestartSec=10
+StandardOutput=tty
+TTYPath=/dev/console
+
+[Install]
+WantedBy=vdtizen-bootseq-PNP-starter.target.wants

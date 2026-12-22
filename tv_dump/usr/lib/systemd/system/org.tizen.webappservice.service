@@ -1,0 +1,18 @@
+[Unit]
+Description=Start webappservice
+After=ac.service security-manager.service cynara.service ps_mount.service ps_umount.service
+Requires=ac.service security-manager.service cynara.service ps_mount.service ps_umount.service
+Wants=comss.service
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.webappservice.server
+User=owner
+Group=users
+SupplementaryGroups=system_share
+ExecStart=/usr/apps/org.tizen.webappservice/bin/webappservice
+Restart=always
+RestartSec=10
+
+#[Install]
+#WantedBy=multi-user.target

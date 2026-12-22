@@ -1,0 +1,10 @@
+[Unit]
+Description=DBUS: org.tizen.tv.hdmicec
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=org.tizen.tv.hdmicec
+Service=hdmicec-service.service
+AllowWorld=talk
+

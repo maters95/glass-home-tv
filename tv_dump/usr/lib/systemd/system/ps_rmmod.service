@@ -1,0 +1,15 @@
+#RPAC=HP_HsEiuxKAbA{WfgQsWbINIjM]NuNFivKpkJi~H|hnkAogJhJuIDnUJtMLNsLXivOgh[jQLyico}Muiak}nqmZjTiTJhijJPnAntmBNhNCNWldN[kshdiAO~KjNFJkjVIblOJ[KjLMjCmvkkjCiFLtJcJSjCk}hfleNkkXNCjEOjmCM]OUlY~RDM
+
+[Unit]
+Description=Privileged rmmod daemon
+Requires=ps_agent.target
+After=ps_agent.target
+
+[Service]
+ExecStart=/bin/true
+ExecStop=/bin/true
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target ps_agent.target
+

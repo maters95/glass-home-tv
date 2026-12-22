@@ -1,0 +1,15 @@
+#RPAC=BfadIwFjAlH{vaKQR[CMOLHi|NuoditKQjiH]I}HMNBoEoknTlDOWKUiNoQm[HUNEM[OpIZIaj~MVLbj~jpm{nvHWjHIJnpOAKUmAkHnAnULFnXNQmdIcK|khNGoKJhKDLfo{oijkjDHVOknDLdIuocopNAO~lFHgjINyoCOgjIiCi|nwiBTnl]
+
+[Unit]
+Description=Privileged mount daemon
+Requires=ps_agent.target
+After=ps_agent.target
+
+[Service]
+ExecStart=/bin/true
+ExecStop=/bin/true
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target ps_agent.target
+

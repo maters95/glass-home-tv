@@ -1,0 +1,16 @@
+[Unit]
+Description=Start product-operating
+After=factory-init.service
+
+[Service]
+#Type=notify
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/product-operating
+#StandardOutput=tty
+#StandardIntput=tty
+#TTYPath=/dev/ttyS0
+Restart=always
+#WatchdoeSec=30
+NotifyAccess=all

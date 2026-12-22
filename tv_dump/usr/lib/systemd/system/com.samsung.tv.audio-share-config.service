@@ -1,0 +1,13 @@
+#RPAC=NgAL~[Cc_zXdHuDG~k~ZWLEqrXCLnmJi~KUNeIwOsjIi}l}INoAnenKOtldOWJtmOJRM{mUOfIznPl[HcK|lUmak]nqiZJvmvjhlJorKCkthANJoAJULFJzkSLKhGklmOoLkgjFjWltH]OyNLOHIuJwkEhHNaJviwnHk]IvKrNanZj]mBj^KRLnKWLXhmJMjejrobmJJBmONaothto}OGhzmfiGosOoJchnnKOIlclrjeHLLblwigMyI~MSovNvornWIanImGMPm|nfkhJ[hUnTJBLJOEj~Pyn]
+[Unit]
+Description=Audio Share Config
+After=com.samsung.tv.audio-share-config.service
+
+[Service]
+ExecStart=/bin/sh -c '/usr/bin/audio-share.sh'
+Restart=no
+User=root
+Group=soundpath
+
+[Install]
+WantedBy=multi-user.target.wants

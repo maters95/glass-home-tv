@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the ep-power-manager daemon
+After=dbus.service tvs_deamon.service vconf-setup.service deviced.service factory-init.service
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/ep-power-manager/bin/ep-power-manager-daemon
+Restart=on-failure
+
+[Install]
+WantedBy=basic.target

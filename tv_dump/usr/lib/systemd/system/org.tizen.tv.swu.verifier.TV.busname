@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: org.tizen.tv.swu.verifier.TV
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.swu.verifier.TV
+Service=swu-verifier-tv.service
+AllowWorld=talk
+

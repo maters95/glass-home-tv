@@ -1,0 +1,10 @@
+[Unit]
+Description=Start TV timer manger
+
+[Service]
+ExecStart=/usr/bin/tvtimer-manager
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

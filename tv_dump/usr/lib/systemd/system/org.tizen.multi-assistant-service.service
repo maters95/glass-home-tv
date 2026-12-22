@@ -1,0 +1,14 @@
+[Unit]
+Description=Start the multi assistant app
+After= dbus.service vconf-setup.service sound-server.service bluetooth-frwk-service.service ac.service
+ConditionPathExists=/tmp/AFTER_PRODUCTION
+
+[Service]
+Type=simple
+RemainAfterExit=yes
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -s org.tizen.multi-assistant-service
+
+[Install]
+WantedBy=starter.target.wants

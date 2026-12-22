@@ -1,0 +1,9 @@
+[Unit]
+Description=pisa-service socket activation
+
+[Socket]
+ListenStream=19154
+Accept=false
+
+[Install]
+WantedBy=sockets.target

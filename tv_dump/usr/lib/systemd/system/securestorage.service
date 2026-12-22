@@ -1,0 +1,18 @@
+[Unit]
+Description=Secure Storage server (K.12.23)
+After=security-tzdaemon.service
+Requires=security-tzdaemon.service
+ConditionPathExists=/tmp/smack_early_ready
+ConditionPathExists=/tmp/trustzone_ready
+DefaultDependencies=false
+
+[Service]
+ExecStart=/usr/bin/securestorage-server
+Restart=always
+Sockets=securestorage.socket
+User=owner
+Group=users
+
+[Install]
+WantedBy=sysinit.target
+

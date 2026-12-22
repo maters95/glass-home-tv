@@ -1,0 +1,11 @@
+[Unit]
+Description=factory-init service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c "/usr/bin/awaiter 0.05 /tmp/factory-init-ready"
+
+[Install]
+WantedBy=sysinit.target

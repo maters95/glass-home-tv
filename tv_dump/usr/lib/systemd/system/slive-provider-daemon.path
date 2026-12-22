@@ -1,0 +1,7 @@
+[Unit]
+Description=Check for starting slive-daemon
+DefaultDependencies=false
+
+[Path]
+PathExists=/tmp/tvplus_ready
+PathChanged=/opt/usr/share/systemd/system/slive-provider-daemon

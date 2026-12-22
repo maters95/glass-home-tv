@@ -1,0 +1,11 @@
+[Unit]
+Description=Load ZRAM module
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+#ExecStart=-/sbin/insmod /lib/modules/linux/kernel/zram.ko
+ExecStart=-/bin/zram_setup.sh
+ExecStart=-/sbin/mkswap /dev/zram0
+ExecStart=-/sbin/swapon /dev/zram0

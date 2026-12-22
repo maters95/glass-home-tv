@@ -1,0 +1,8 @@
+[Unit]
+Description=Graphical Mode
+ConditionPathExists=!/system_update
+ConditionPathExists=!/run/.standalone
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl start starter.target

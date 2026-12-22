@@ -1,0 +1,5 @@
+[Unit]
+Description=com.samsung.tv.audio-share
+
+[Path]
+PathExists=/tmp/audio_share_ready

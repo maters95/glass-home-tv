@@ -1,0 +1,13 @@
+[Unit]
+Description=Reset handler for SES(Samsung Experience Service) agents
+Before=org.tizen.easysetup-daemon.service
+
+[Service]
+User=owner
+Group=users
+Type=oneshot
+SmackProcessLabel=System
+ExecStart=/usr/bin/sesd reset
+
+[Install]
+WantedBy=vdtizen-bootseq-PNP-sysinit.target

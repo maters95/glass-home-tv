@@ -1,0 +1,9 @@
+#RPAC=hXMKReI]ASAao[vEWpRPcLLIkh]kwjFMwNsnKH^L_mMJAoDjInuHejuKVIOnphzhVOflZOSmzMck|hTlco~kQMzoTHWnhIJkPjbowHaoKNakviDnZoRlhIBOfmNk^HDOtIcLjh}NhI]nONVONOCMzJFO_KtjFI|msOan^j}nhkFN}nrHfjPLZLIntJakMhflsJclUhqOmIpJrcRWA
+[Unit]
+Description=Load smart-deadlock module (perf/rel)
+DefaultDependencies=no
+
+[Service]
+Type=simple
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/smart_deadlock.ko 
+

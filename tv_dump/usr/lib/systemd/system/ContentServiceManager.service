@@ -1,0 +1,16 @@
+[Unit]
+Description=ContentServiceManager
+After=org.tizen.content-tiles-provider.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/app_launcher -s ContentServiceManager __LAUNCH_APP_MODE__ SYNC
+Restart=on-failure
+
+
+[Install]
+WantedBy=starter.target
+
+

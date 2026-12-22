@@ -1,0 +1,6 @@
+[Unit]
+Description=mbr-daemon path activation
+DefaultDependencies=false
+
+[Path]
+PathExists=/opt/usr/apps/bstr_hdmi_mode

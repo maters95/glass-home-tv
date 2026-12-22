@@ -1,0 +1,13 @@
+[Unit]
+Description=Start gamepad service daemon
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.gamepadservice
+Restart=always
+RestartSec=0
+ExecStart=/usr/bin/gamepad-service
+
+[Install]
+WantedBy=multi-user.target
+

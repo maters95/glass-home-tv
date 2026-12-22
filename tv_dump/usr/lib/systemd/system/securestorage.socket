@@ -1,0 +1,10 @@
+[Unit]
+Description=secure storage server socket
+DefaultDependencies=false
+
+[Socket]
+ListenStream=@/tmp/ss_socket
+
+[Install]
+WantedBy=sockets.target
+

@@ -1,0 +1,17 @@
+[Unit]
+Description=TV app ctrl for handling complex TV interaction scenarios.
+After=app-context-manager.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+Environment=LD_USE_LOAD_BIAS=1
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+Type=simple
+ExecStart=/usr/bin/app-control-service
+Restart=always
+
+[Install]
+WantedBy=starter.target
+

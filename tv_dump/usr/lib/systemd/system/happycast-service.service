@@ -1,0 +1,26 @@
+[Unit]
+Description=Start the happycast-service
+After=network.target tvs_deamon.service
+DefaultDependencies=no
+ConditionPathExists=/opt/usr/apps/CSZ7AKfkDZ
+ConditionPathExists=!/opt/usr/share/systemd/system/happycast-service
+
+[Service]
+User=owner
+Group=users
+Restart=on-failure
+
+#For Duma/DML
+#Environment=LD_PRELOAD=/usr/bin/vdtools/libvdtools.so
+
+#ABM Solution
+#Environment=XDG_RUNTIME_DIR=/run/user/5001
+#ExecStart=/opt/usr/apps/happycast-service/bin/happycast-service
+
+#D.NA Solution
+Environment=LD_USE_LOAD_BIAS=1
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/happycast-service/lib
+ExecStart=/bin/sh -c "XDG_RUNTIME_DIR=/run/user/5001 /opt/usr/apps/happycast-service/bin/happycast-service"
+
+[Install]
+WantedBy=multi-user.target.wants

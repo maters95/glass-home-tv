@@ -1,0 +1,20 @@
+[Unit]
+Description=Airplay Service Application
+ConditionPathExists=!/opt/usr/share/systemd/system/com.samsung.tv.airplay-service
+Before=graphical.target
+Requires=com.samsung.tv.airplay-setcap.service
+After=dbus.service com.samsung.tv.airplay-setcap.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/bin/sh -c '/usr/apps/lib-airplay-pal-tv/airplay-service.fms_cond_launch.sh "com.samsung/featureconf/ddr_memory_size" "com.samsung/featureconf/display_rotator_supported" "com.samsung/featureconf/nfcdaemon.is_nfc_support" "/opt/usr/apps/com.samsung.tv.airplay-app/bin/airplay-service"'
+Restart=always
+RestartSec=0
+RestartPreventExitStatus=123
+Environment=XDG_RUNTIME_DIR=/run/user/5001
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/com.samsung.tv.airplay-app/lib
+
+[Install]
+WantedBy=graphical.target

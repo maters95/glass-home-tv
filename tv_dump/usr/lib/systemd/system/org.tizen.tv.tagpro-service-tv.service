@@ -1,0 +1,44 @@
+[Unit]
+Description=Tag Pro Service
+Requires=issue_report_agent.service ps_agent.service
+After=issue_report_agent.service ps_agent.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+
+##### To be removed after Enabling Actual Start & Stop of binaries as given below #####
+#ExecStart=/bin/echo "Tag Pro Service : Dummy Start"
+#ExecStop=/bin/echo "Tag Pro Service : Dummy Stop"
+
+########################### using gatorDir ###############################
+#ExecStartPre=/usr/bin/gatorDir/tztv-tagpro-priv-cmd 0
+#####ExecStartPre=/usr/bin/gatorDir/tztv-tagpro-prestart.sh#####
+#ExecStart=/usr/bin/gatorDir/tztv-tagpro-daemon 10 0
+#ExecStop=/bin/kill -6 $(pgrep -d ',' "tztv-tagpro-daemon")
+#####ExecStopPost=/usr/bin/gatorDir/tztv-tagpro-poststop.sh#####
+#ExecStopPost=/usr/bin/gatorDir/tztv-tagpro-priv-cmd 1
+#Restart=on-failure
+#RestartSec=150
+########################### using gatorDir ###############################
+
+########################## using tagproDir ###############################
+ExecStartPre=/usr/bin/tagproDir/tztv-tagpro-priv-cmd 0
+####ExecStartPre=/usr/bin/tagproDir/tztv-tagpro-prestart.sh#####
+ExecStart=/usr/bin/tagproDir/tztv-tagpro-daemon 10 0
+ExecStop=/bin/kill -6 $(pgrep -d ',' "tztv-tagpro-daemon")
+####ExecStopPost=/usr/bin/tagproDir/tztv-tagpro-poststop.sh#####
+ExecStopPost=/usr/bin/tagproDir/tztv-tagpro-priv-cmd 1
+Restart=on-failure
+RestartSec=150
+########################## using tagproDir ###############################
+
+StandardOutput=tty
+TTYPath=/dev/console
+
+[Install]
+WantedBy=multi-user.target
+#WantedBy=starter.target
+
+

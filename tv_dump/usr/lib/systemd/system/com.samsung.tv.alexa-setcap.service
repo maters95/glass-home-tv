@@ -1,0 +1,8 @@
+#RPAC=ujaEhPx~|aL{VaHPSXcHmHkl]nTkflUjqJkm~h|HOncofKJNvmgkujTmnOSIxHVnEmZOrmXLak]iuhAK]NqlzoViwJHiKjSjCJTmBJioCkWLgk[jPhHIDKoilKLKeODOulvH]n[JmKJmtnuNelKKckwLtjKK}mwjskCnxO]HcK]KQLoouL]oKoiJFkVjDHsiblLkbNtMvOKMELLlbHAOVj_KclXL~j_kSmcmbmAJbMGicLfKxmJhtOBLAnOmEk]Bcs~
+
+[Unit]
+Description=Alexa setcap service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "if [ -e /opt/usr/apps/com.samsung.tv.bixbycapsuleviewer/bin/bixbycapsuleviewer ]; then /usr/sbin/setcap cap_mac_override=eip /opt/usr/apps/com.samsung.tv.bixbycapsuleviewer/bin/bixbycapsuleviewer; fi"

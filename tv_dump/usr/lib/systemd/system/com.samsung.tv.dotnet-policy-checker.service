@@ -1,0 +1,12 @@
+#RPAC=Mwx[V__]sDhve{^MF[vaPPsvcloHHH|nUKdhujqnHl~M~LLOBnejIoumgNtKvIMoQhXiUOehzkqlyMbo^IViAo]oRHYNVmwkKMKkPJbJwIAjHkAKuLDKZosIKIgjLmmkOkgoentiUL]oznnJIiWkuKGLKOcovMUNjJ~IvJQoAJYO~haj}OSIZJTlRnJklJbjNoBibiBiIMWKOOao|HBLcjel|IVK^mchwiynAnel{NwMZJbmojfMIn^haOunaoaNLMgJVhcIBjkjSKKnKJWjqKDMDjANIhwjZk|lXicoYa^u
+[Unit]
+Description=Start Dotnet Policy Checker
+
+[Service]
+User=root
+Group=root
+Environment="AUL_APPID=com.samsung.tv.dotnet-policy-checker"
+ExecStart=/usr/bin/dotnet-launcher-inhouse --standalone /usr/apps/com.samsung.tv.dotnet-policy-checker/bin/DotnetPolicyChecker.dll
+
+[Install]
+WantedBy=multi-user.target.wants

@@ -1,0 +1,15 @@
+#RPAC=JeahKKmdhVckalh{VcGQS{CmNMHM]JWNEHwoPnHM|I~IMKCjgoHOtHEnwnVmNJqIXMToEM[OqI[Hcj]lTlBk]nRHzKuhuKIiHKsKCkuibKIOAnUleKzJqmgHbj]njkfjHnjkGIWK[kdiLOCHtKJkblFMwkaNRKaK~LgIfKjK{KAoDKiLcm|OtMQBDTD
+
+[Unit]
+Description=Privileged mknod daemon
+Requires=ps_agent.target
+After=ps_agent.target
+
+[Service]
+ExecStart=/bin/true
+ExecStop=/bin/true
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target ps_agent.target
+

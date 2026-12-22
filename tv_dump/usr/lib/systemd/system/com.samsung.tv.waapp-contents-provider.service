@@ -1,0 +1,13 @@
+[Unit]
+Description=dtv-com.samsung.tv.waapp-contents-provider
+DefaultDependencies=no
+
+[Service]
+User=owner
+Group=users
+Environment=LD_USE_LOAD_BIAS=1
+Type=simple
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.waapp-contents-provider
+
+[Install]
+WantedBy=multi-user.target

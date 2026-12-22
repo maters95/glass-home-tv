@@ -1,0 +1,16 @@
+[Unit]
+Description=AppBinaryManager used to download files from Emp Server
+DefaultDependencies=no
+Requires=ps_mount.service ps_umount.service
+After=ps_mount.service ps_umount.service
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.appbinarymanager
+User=owner
+Group=users
+SupplementaryGroups=system_share
+ExecStart=/usr/bin/appbinary-manager
+
+[Install]
+WantedBy=multi-user.target

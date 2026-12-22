@@ -1,0 +1,18 @@
+[Unit]
+Description=Samsung gaming hub daemon service
+DefaultDependencies=no
+After=buxton2.service
+ConditionPathExists=!/opt/usr/share/systemd/system/com.samsung.tv.ghdaemon
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.ghdaemon
+Restart=on-failure
+RestartSec=2
+SupplementaryGroups=recording
+
+[Install]
+WantedBy=starter.target
+

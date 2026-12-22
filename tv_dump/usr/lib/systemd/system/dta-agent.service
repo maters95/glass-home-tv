@@ -1,0 +1,14 @@
+#RPAC=aOZDDIsafAKdZvaaPrvChmhhM^jToFIwnPNKI~M_lNnCJFojkvhEkuJtlnnslYmwnGizJQh{mAN~LTLaj]KShzJvLuJKHHJSnbNuMAJJjANWhekzKqmUMfNAjKj^IEKkkwM~IZkbnoojNTkblbMLNbKvMGjzKxLZHBozN{k]hbjcOBHFotLxmKnrWAzs 
+
+[Unit]
+Description=Install cdm library and TA for downloadable app.
+Requires=buxton2.service securestorage.service
+
+[Service]
+User=root
+Group=root
+ExecStart=/usr/bin/dta-agent
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

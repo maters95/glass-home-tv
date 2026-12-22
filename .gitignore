@@ -1,0 +1,25 @@
+# Personal screenshots (not project docs)
+*.png
+!glass-home/**/*.png
+
+# Empty / debug files
+investigation.txt
+shell_output.txt
+
+# Claude Code session data
+.claude/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc

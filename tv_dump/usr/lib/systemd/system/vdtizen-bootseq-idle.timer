@@ -1,0 +1,6 @@
+[Unit]
+Description=idle target for Hawk-P
+
+[Timer]
+OnActiveSec=12
+Unit=vdtizen-bootseq-idle.service

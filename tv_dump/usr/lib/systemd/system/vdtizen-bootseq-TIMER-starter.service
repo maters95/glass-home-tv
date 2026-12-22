@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer Starter Launcher
+ConditionPathExists=/tmp/TIMER_BOOT_mode
+After=org.tizen.tv.factory-service.service tvs_deamon.service context-manager.service
+Requires=vdtizen-bootseq-TIMER-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'TIMER target'

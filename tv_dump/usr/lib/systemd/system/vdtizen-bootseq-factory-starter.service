@@ -1,0 +1,10 @@
+[Unit]
+Description=factory production Starter Launcher
+ConditionPathExists=/tmp/FACTORY_PRODCUTION
+After=dbus.service net-config.service buxton2.service
+Requires=vdtizen-bootseq-factory-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'factory production boot mode start'

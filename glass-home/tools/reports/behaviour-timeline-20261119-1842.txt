@@ -1,0 +1,961 @@
+﻿2026-11-06 18:43:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 18:43:01  tv          app-weather-fetch    ok=True
+2026-11-06 19:02:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=58 followLagAvgMs=514 followLagMaxMs=973 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 19:03:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 19:03:00  tv          app-weather-fetch    ok=True
+2026-11-06 19:23:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 19:23:01  tv          app-weather-fetch    ok=True
+2026-11-06 19:32:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=513 followLagMaxMs=982 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 19:43:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 19:43:00  tv          app-weather-fetch    ok=True
+2026-11-06 19:44:41  tv          tick-unmatched       name=
+2026-11-06 20:02:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=58 followLagAvgMs=472 followLagMaxMs=989 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 20:03:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 20:03:01  tv          app-weather-fetch    ok=True
+2026-11-06 20:23:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 20:23:00  tv          app-weather-fetch    ok=True
+2026-11-06 20:32:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=506 followLagMaxMs=971 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 20:43:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 20:43:00  tv          app-weather-fetch    ok=True
+2026-11-06 21:02:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=498 followLagMaxMs=966 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 21:03:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 21:03:01  tv          app-weather-fetch    ok=True
+2026-11-06 21:05:59  tv          tick-unmatched       name=
+2026-11-06 21:23:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 21:23:00  tv          app-weather-fetch    ok=True
+2026-11-06 21:32:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=58 followLagAvgMs=509 followLagMaxMs=983 ignored=0 shownFrame=58 shownRandom=0
+2026-11-06 21:43:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 21:43:01  tv          app-weather-fetch    ok=True
+2026-11-06 22:02:54  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=56 followLagAvgMs=475 followLagMaxMs=989 ignored=0 shownFrame=56 shownRandom=6
+2026-11-06 22:03:00  tv          warnings-fetch       ok=True count=0
+2026-11-06 22:03:00  tv          app-weather-fetch    ok=True
+2026-11-06 22:08:37  tv          tick-unmatched       name=
+2026-11-06 22:14:50  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 22:14:51  tv          warnings-fetch       ok=True count=0
+2026-11-06 22:14:51  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-06 22:14:51  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 22:14:53  tv          app-weather-fetch    ok=True
+2026-11-06 22:14:59  tv          app-hidden           
+2026-11-06 22:15:17  tv          boot-app             id=3201907018807
+2026-11-06 22:15:21  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 22:15:21  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=4403
+2026-11-06 22:15:22  tv          app-start-photo      source=frame tickAgeMs=2403
+2026-11-06 22:15:23  tv          app-weather-fetch    ok=True
+2026-11-06 22:16:19  tv          summary              minutes=1 ticks=3 ticksUnmatched=0 followed=2 followLagAvgMs=562 followLagMaxMs=994 ignored=0 shownFrame=3 shownRandom=1
+2026-11-06 22:17:17  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 22:17:18  tv          warnings-fetch       ok=True count=0
+2026-11-06 22:17:19  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-06 22:17:19  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 22:17:20  tv          app-weather-fetch    ok=True
+2026-11-06 22:17:27  tv          app-hidden           
+2026-11-06 22:17:44  tv          boot-app             id=3201907018807
+2026-11-06 22:17:48  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 22:17:49  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=4334
+2026-11-06 22:17:49  tv          app-start-photo      source=frame tickAgeMs=25136
+2026-11-06 22:17:50  tv          app-weather-fetch    ok=True
+2026-11-06 22:17:53  tv          app-hidden           
+2026-11-06 22:17:56  tv          app-yield-done       attempt=3
+2026-11-06 22:18:57  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=1 followLagAvgMs=3 followLagMaxMs=3 ignored=0 shownFrame=2 shownRandom=1
+2026-11-06 22:20:11  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 22:20:13  tv          warnings-fetch       ok=True count=0
+2026-11-06 22:20:14  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-06 22:20:14  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 22:20:15  tv          app-weather-fetch    ok=True
+2026-11-06 22:20:22  tv          app-hidden           
+2026-11-06 22:20:40  tv          boot-app             id=3201907018807
+2026-11-06 22:20:44  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 22:20:45  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=4397
+2026-11-06 22:20:45  tv          app-start-photo      source=frame tickAgeMs=14745
+2026-11-06 22:20:46  tv          app-weather-fetch    ok=True
+2026-11-06 22:20:46  tv          app-yield-resumed    app=org.tizen.netflix-app
+2026-11-06 22:20:48  tv          app-hidden           
+2026-11-06 22:22:22  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 22:22:22  tv          app-start-photo      source=frame tickAgeMs=19212
+2026-11-06 22:22:23  tv          app-weather-fetch    ok=True
+2026-11-06 22:37:22  tv          warnings-fetch       ok=True count=0
+2026-11-06 22:42:23  tv          app-weather-fetch    ok=True
+2026-11-06 22:50:31  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=55 followLagAvgMs=513 followLagMaxMs=975 ignored=0 shownFrame=57 shownRandom=1
+2026-11-06 22:53:10  tv          remote-activity      
+2026-11-06 22:53:15  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-06 22:53:16  tv          app-hidden           
+2026-11-07 02:05:46  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:06:33  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:06:34  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:06:35  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-07 02:06:35  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=1
+2026-11-07 02:06:35  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 02:06:36  tv          app-weather-fetch    ok=True
+2026-11-07 02:09:02  tv          app-hidden           
+2026-11-07 02:10:06  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:10:07  tv          app-weather-fetch    ok=True
+2026-11-07 02:10:11  tv          app-start-photo      source=frame tickAgeMs=16855
+2026-11-07 02:10:21  tv          app-hidden           
+2026-11-07 02:14:11  tv          summary              minutes=8 ticks=16 ticksUnmatched=0 followed=3 followLagAvgMs=452 followLagMaxMs=558 ignored=0 shownFrame=3 shownRandom=5
+2026-11-07 02:19:45  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:19:47  tv          app-hidden           
+2026-11-07 02:22:01  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 02:24:57  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:24:58  tv          app-start-photo      source=frame tickAgeMs=4587
+2026-11-07 02:25:02  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:25:06  tv          app-hidden           
+2026-11-07 02:27:10  tv          summary              minutes=5 ticks=9 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 02:28:39  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:28:42  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:28:43  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-07 02:28:43  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 02:28:44  tv          app-weather-fetch    ok=True
+2026-11-07 02:29:20  tv          app-hidden           
+2026-11-07 02:30:35  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:30:36  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:30:36  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:30:37  tv          app-weather-fetch    ok=True
+2026-11-07 02:30:40  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 02:30:41  tv          app-hidden           
+2026-11-07 02:31:04  tv          boot-app             id=3201907018807
+2026-11-07 02:33:04  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 02:34:55  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:34:55  tv          app-start-photo      source=frame tickAgeMs=10203
+2026-11-07 02:34:57  tv          app-weather-fetch    ok=True
+2026-11-07 02:37:14  tv          summary              minutes=4 ticks=10 ticksUnmatched=0 followed=5 followLagAvgMs=665 followLagMaxMs=1022 ignored=0 shownFrame=6 shownRandom=0
+2026-11-07 02:37:29  tv          app-hidden           
+2026-11-07 02:38:20  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:38:21  tv          app-start-photo      source=frame tickAgeMs=1363
+2026-11-07 02:38:23  tv          app-weather-fetch    ok=True
+2026-11-07 02:40:44  tv          summary              minutes=3 ticks=9 ticksUnmatched=0 followed=6 followLagAvgMs=616 followLagMaxMs=860 ignored=0 shownFrame=7 shownRandom=0
+2026-11-07 02:40:58  tv          app-hidden           
+2026-11-07 02:41:52  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:41:54  tv          app-start-photo      source=frame tickAgeMs=9544
+2026-11-07 02:41:54  tv          app-weather-fetch    ok=True
+2026-11-07 02:42:34  tv          remote-activity      
+2026-11-07 02:42:37  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-07 02:42:37  tv          app-hidden           
+2026-11-07 02:44:14  tv          summary              minutes=4 ticks=9 ticksUnmatched=0 followed=4 followLagAvgMs=570 followLagMaxMs=789 ignored=0 shownFrame=5 shownRandom=0
+2026-11-07 02:45:24  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:45:25  tv          app-start-photo      source=frame tickAgeMs=10558
+2026-11-07 02:45:25  tv          app-weather-fetch    ok=True
+2026-11-07 02:47:45  tv          summary              minutes=4 ticks=9 ticksUnmatched=0 followed=6 followLagAvgMs=413 followLagMaxMs=949 ignored=0 shownFrame=7 shownRandom=0
+2026-11-07 02:47:59  tv          app-hidden           
+2026-11-07 02:48:53  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:48:54  tv          app-weather-fetch    ok=True
+2026-11-07 02:48:55  tv          app-start-photo      source=frame tickAgeMs=12598
+2026-11-07 02:49:00  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:49:18  tv          remote-activity      
+2026-11-07 02:49:23  tv          app-input            kind=input id=TV
+2026-11-07 02:49:26  tv          app-hidden           
+2026-11-07 02:51:17  tv          tick-unmatched       name=
+2026-11-07 02:51:25  tv          summary              minutes=4 ticks=9 ticksUnmatched=1 followed=2 followLagAvgMs=322 followLagMaxMs=606 ignored=0 shownFrame=3 shownRandom=0
+2026-11-07 02:52:54  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 02:52:56  tv          app-weather-fetch    ok=True
+2026-11-07 02:52:56  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 02:55:12  tv          summary              minutes=2 ticks=5 ticksUnmatched=0 followed=5 followLagAvgMs=561 followLagMaxMs=738 ignored=0 shownFrame=5 shownRandom=1
+2026-11-07 02:55:26  tv          app-hidden           
+2026-11-07 02:56:21  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 02:56:22  tv          app-start-photo      source=frame tickAgeMs=11072
+2026-11-07 02:56:22  tv          app-weather-fetch    ok=True
+2026-11-07 02:56:27  tv          warnings-fetch       ok=True count=0
+2026-11-07 02:56:47  tv          remote-activity      
+2026-11-07 02:56:50  tv          app-input            kind=input id=TV
+2026-11-07 02:56:51  tv          app-hidden           
+2026-11-07 02:58:52  tv          summary              minutes=4 ticks=9 ticksUnmatched=0 followed=3 followLagAvgMs=509 followLagMaxMs=736 ignored=0 shownFrame=4 shownRandom=0
+2026-11-07 02:59:59  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:00:00  tv          app-start-photo      source=frame tickAgeMs=9732
+2026-11-07 03:00:00  tv          app-weather-fetch    ok=True
+2026-11-07 03:00:52  tv          remote-activity      
+2026-11-07 03:00:58  tv          app-hidden           
+2026-11-07 03:03:26  tv          summary              minutes=5 ticks=11 ticksUnmatched=0 followed=3 followLagAvgMs=551 followLagMaxMs=647 ignored=0 shownFrame=4 shownRandom=0
+2026-11-07 03:05:08  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 03:05:08  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:05:08  tv          app-hidden           
+2026-11-07 03:05:09  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:05:09  tv          app-weather-fetch    ok=True
+2026-11-07 03:05:09  tv          app-start-photo      source=random tickAgeMs=1793981109853
+2026-11-07 03:05:14  tv          warnings-fetch       ok=True count=0
+2026-11-07 03:07:37  tv          summary              minutes=2 ticks=6 ticksUnmatched=0 followed=6 followLagAvgMs=381 followLagMaxMs=920 ignored=0 shownFrame=6 shownRandom=2
+2026-11-07 03:09:46  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=4 followLagAvgMs=484 followLagMaxMs=920 ignored=0 shownFrame=4 shownRandom=0
+2026-11-07 03:09:51  tv          app-hidden           
+2026-11-07 03:09:56  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:10:11  tv          summary              minutes=0 ticks=2 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:10:47  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:10:47  tv          app-weather-fetch    ok=True
+2026-11-07 03:10:48  tv          app-start-photo      source=frame tickAgeMs=38655
+2026-11-07 03:10:52  tv          boot-app             id=3201907018807
+2026-11-07 03:10:54  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=1676
+2026-11-07 03:11:01  tv          app-hidden           
+2026-11-07 03:11:03  tv          app-visible          caller=none
+2026-11-07 03:11:03  tv          tick-follow-slow     lagMs=5431 id=18f9143b5e44042cfa790416 startup=True
+2026-11-07 03:11:03  tv          app-hidden           
+2026-11-07 03:13:51  tv          summary              minutes=3 ticks=6 ticksUnmatched=0 followed=1 followLagAvgMs=5431 followLagMaxMs=5431 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:14:40  tv          summary              minutes=1 ticks=2 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:15:52  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 03:15:55  tv          warnings-fetch       ok=True count=0
+2026-11-07 03:15:55  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=1
+2026-11-07 03:15:55  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-07 03:15:55  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 03:15:56  tv          app-weather-fetch    ok=True
+2026-11-07 03:15:58  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:15:59  tv          app-hidden           
+2026-11-07 03:16:01  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=1 followLagAvgMs=762 followLagMaxMs=762 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:16:10  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:16:42  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:16:49  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:16:52  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:16:54  tv          app-start-photo      source=frame tickAgeMs=6854
+2026-11-07 03:16:54  tv          app-weather-fetch    ok=True
+2026-11-07 03:17:02  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:17:05  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=1 followLagAvgMs=532 followLagMaxMs=532 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:17:11  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=746 followLagMaxMs=746 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:17:14  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:17:42  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:17:45  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=1 followLagAvgMs=797 followLagMaxMs=797 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:18:12  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:18:16  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=1 followLagAvgMs=576 followLagMaxMs=576 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:18:46  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=548 followLagMaxMs=548 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:19:17  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=502 followLagMaxMs=502 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:19:50  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=413 followLagMaxMs=413 ignored=0 shownFrame=1 shownRandom=0
+2026-11-07 03:19:54  tv          app-hidden           
+2026-11-07 03:20:15  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:20:46  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:20:49  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:20:51  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:20:53  tv          app-start-photo      source=frame tickAgeMs=3977
+2026-11-07 03:20:53  tv          app-weather-fetch    ok=True
+2026-11-07 03:21:05  tv          app-hidden           
+2026-11-07 03:21:16  tv          boot-app             id=3201907018807
+2026-11-07 03:21:26  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:21:27  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=9961
+2026-11-07 03:21:27  tv          app-start-photo      source=frame tickAgeMs=8105
+2026-11-07 03:21:28  tv          app-weather-fetch    ok=True
+2026-11-07 03:21:28  tv          app-yield-resumed    app=org.tizen.netflix-app
+2026-11-07 03:21:30  tv          app-hidden           
+2026-11-07 03:21:58  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:21:59  tv          app-yield            app=3201907018807 n=2 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=41747
+2026-11-07 03:21:59  tv          app-start-photo      source=frame tickAgeMs=8285
+2026-11-07 03:22:00  tv          app-weather-fetch    ok=True
+2026-11-07 03:22:00  tv          app-yield-resumed    app=org.tizen.netflix-app
+2026-11-07 03:22:01  tv          app-hidden           
+2026-11-07 03:23:06  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=2 shownRandom=0
+2026-11-07 03:23:45  tv          summary              minutes=1 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 03:23:59  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 03:23:59  tv          app-start-photo      source=frame tickAgeMs=5345
+2026-11-07 03:24:00  tv          app-weather-fetch    ok=True
+2026-11-07 03:24:09  tv          remote-activity      
+2026-11-07 03:24:28  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-07 03:24:29  tv          app-hidden           
+2026-11-07 03:24:58  tv          summary              minutes=1 ticks=3 ticksUnmatched=0 followed=1 followLagAvgMs=163 followLagMaxMs=163 ignored=0 shownFrame=2 shownRandom=0
+2026-11-07 03:40:50  tv          summary              minutes=16 ticks=30 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 09:46:05  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 09:46:07  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 09:46:07  tv          app-weather-fetch    ok=True
+2026-11-07 09:46:07  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 09:46:07  tv          warnings-fetch       ok=True count=0
+2026-11-07 09:46:19  tv          remote-activity      
+2026-11-07 09:46:35  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-07 09:46:36  tv          app-hidden           
+2026-11-07 09:47:41  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=2 followLagAvgMs=219 followLagMaxMs=242 ignored=0 shownFrame=2 shownRandom=1
+2026-11-07 09:57:53  tv          tick-unmatched       name=
+2026-11-07 10:20:49  tv          summary              minutes=33 ticks=48 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 10:23:02  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 10:23:03  tv          app-weather-fetch    ok=True
+2026-11-07 10:23:04  tv          app-start-photo      source=random tickAgeMs=131457
+2026-11-07 10:23:06  tv          warnings-fetch       ok=True count=0
+2026-11-07 10:43:01  tv          app-weather-fetch    ok=True
+2026-11-07 10:43:02  tv          warnings-fetch       ok=True count=0
+2026-11-07 10:51:11  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=54 followLagAvgMs=524 followLagMaxMs=985 ignored=0 shownFrame=54 shownRandom=1
+2026-11-07 11:03:01  tv          app-weather-fetch    ok=True
+2026-11-07 11:03:02  tv          warnings-fetch       ok=True count=0
+2026-11-07 11:19:10  tv          tick-unmatched       name=
+2026-11-07 11:21:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=58 followLagAvgMs=503 followLagMaxMs=996 ignored=0 shownFrame=58 shownRandom=0
+2026-11-07 11:23:01  tv          app-weather-fetch    ok=True
+2026-11-07 11:23:02  tv          warnings-fetch       ok=True count=0
+2026-11-07 11:42:25  tv          remote-activity      
+2026-11-07 11:42:34  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-07 11:42:34  tv          app-hidden           
+2026-11-07 11:51:15  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=42 followLagAvgMs=532 followLagMaxMs=997 ignored=0 shownFrame=42 shownRandom=0
+2026-11-07 12:21:16  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 12:21:49  tv          tick-unmatched       name=
+2026-11-07 12:51:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 13:21:20  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 13:31:11  tv          tick-unmatched       name=
+2026-11-07 13:51:21  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 13:58:47  tv          tick-unmatched       name=
+2026-11-07 14:21:33  tv          summary              minutes=30 ticks=45 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 14:51:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 14:58:20  tv          tick-unmatched       name=
+2026-11-07 15:21:37  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 15:51:38  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 16:00:59  tv          tick-unmatched       name=
+2026-11-07 16:21:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 16:51:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 17:10:21  tv          tick-unmatched       name=
+2026-11-07 17:21:43  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 17:51:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 18:21:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 18:31:38  tv          tick-unmatched       name=
+2026-11-07 18:51:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 19:21:50  tv          summary              minutes=30 ticks=55 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 19:34:17  tv          tick-unmatched       name=
+2026-11-07 19:51:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 20:21:53  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 21:31:29  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-07 21:31:32  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-07 21:31:33  tv          app-weather-fetch    ok=True
+2026-11-07 21:31:33  tv          app-start-photo      source=random tickAgeMs=
+2026-11-07 21:31:33  tv          warnings-fetch       ok=True count=0
+2026-11-07 21:32:02  tv          remote-activity      
+2026-11-07 21:32:04  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-07 21:32:07  tv          app-hidden           
+2026-11-07 22:01:46  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=426 followLagMaxMs=691 ignored=0 shownFrame=2 shownRandom=1
+2026-11-07 22:04:54  tv          tick-unmatched       name=
+2026-11-07 22:31:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 23:01:49  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-07 23:07:32  tv          tick-unmatched       name=
+2026-11-08 00:34:38  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-08 00:34:39  tv          warnings-fetch       ok=True count=0
+2026-11-08 00:34:39  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-08 00:34:39  tv          app-start-photo      source=random tickAgeMs=
+2026-11-08 00:34:39  tv          app-weather-fetch    ok=True
+2026-11-08 00:34:59  tv          remote-activity      
+2026-11-08 00:35:05  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-08 00:35:05  tv          app-hidden           
+2026-11-08 01:05:02  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=703 followLagMaxMs=882 ignored=0 shownFrame=2 shownRandom=1
+2026-11-08 01:35:04  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 01:38:12  tv          tick-unmatched       name=
+2026-11-08 02:05:05  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 07:53:46  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-08 07:53:48  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-08 07:53:48  tv          app-weather-fetch    ok=True
+2026-11-08 07:53:48  tv          app-start-photo      source=random tickAgeMs=
+2026-11-08 07:53:49  tv          warnings-fetch       ok=True count=0
+2026-11-08 07:54:16  tv          remote-activity      
+2026-11-08 07:54:19  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-08 07:54:20  tv          app-hidden           
+2026-11-08 08:24:06  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=738 followLagMaxMs=900 ignored=0 shownFrame=2 shownRandom=1
+2026-11-08 08:44:50  tv          tick-unmatched       name=
+2026-11-08 08:54:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 09:24:09  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 09:47:29  tv          tick-unmatched       name=
+2026-11-08 09:54:11  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 10:24:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 10:54:14  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 10:56:50  tv          tick-unmatched       name=
+2026-11-08 11:24:16  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 11:54:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 12:18:08  tv          tick-unmatched       name=
+2026-11-08 12:24:19  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 12:54:21  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 13:20:47  tv          tick-unmatched       name=
+2026-11-08 13:24:23  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 13:54:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 14:09:16  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-08 14:09:21  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-08 14:09:21  tv          app-weather-fetch    ok=True
+2026-11-08 14:09:21  tv          app-start-photo      source=random tickAgeMs=
+2026-11-08 14:09:22  tv          remote-activity      
+2026-11-08 14:09:22  tv          warnings-fetch       ok=True count=0
+2026-11-08 14:09:25  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-08 14:09:26  tv          app-hidden           
+2026-11-08 14:30:06  tv          tick-unmatched       name=
+2026-11-08 14:39:24  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=2 followLagAvgMs=301 followLagMaxMs=552 ignored=0 shownFrame=2 shownRandom=1
+2026-11-08 15:26:24  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-08 15:26:25  tv          app-start-photo      source=random tickAgeMs=
+2026-11-08 15:26:25  tv          app-weather-fetch    ok=True
+2026-11-08 15:26:35  tv          remote-activity      
+2026-11-08 15:26:40  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-08 15:26:43  tv          app-hidden           
+2026-11-08 15:51:27  tv          tick-unmatched       name=
+2026-11-08 15:56:36  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=2 followLagAvgMs=670 followLagMaxMs=743 ignored=0 shownFrame=2 shownRandom=1
+2026-11-08 16:26:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 16:54:05  tv          tick-unmatched       name=
+2026-11-08 16:56:39  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 17:26:41  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 17:56:43  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 18:03:28  tv          tick-unmatched       name=
+2026-11-08 18:26:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 18:56:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 19:24:45  tv          tick-unmatched       name=
+2026-11-08 19:26:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 19:56:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 20:26:51  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-08 20:27:24  tv          tick-unmatched       name=
+2026-11-08 20:45:49  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-08 20:45:51  tv          warnings-fetch       ok=True count=0
+2026-11-08 20:45:51  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-08 20:45:51  tv          app-weather-fetch    ok=True
+2026-11-08 20:45:52  tv          app-start-photo      source=random tickAgeMs=
+2026-11-08 20:45:57  tv          remote-activity      
+2026-11-08 20:46:12  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-08 20:46:14  tv          app-hidden           
+2026-11-08 21:16:01  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=571 followLagMaxMs=652 ignored=0 shownFrame=2 shownRandom=1
+2026-11-08 21:36:44  tv          tick-unmatched       name=
+2026-11-08 21:46:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 05:50:22  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-09 05:50:22  tv          app-start-photo      source=random tickAgeMs=
+2026-11-09 05:50:25  tv          remote-activity      
+2026-11-09 05:50:29  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-09 05:50:30  tv          app-hidden           
+2026-11-09 06:04:39  tv          tick-unmatched       name=
+2026-11-09 06:20:40  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=2
+2026-11-09 06:50:42  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 07:07:17  tv          tick-unmatched       name=
+2026-11-09 07:20:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 07:50:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 08:16:39  tv          tick-unmatched       name=
+2026-11-09 08:20:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 08:50:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 09:20:50  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 09:37:57  tv          tick-unmatched       name=
+2026-11-09 09:50:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 11:37:25  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-09 11:37:26  tv          warnings-fetch       ok=True count=0
+2026-11-09 11:37:26  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-09 11:37:26  tv          app-weather-fetch    ok=True
+2026-11-09 11:37:26  tv          app-start-photo      source=random tickAgeMs=
+2026-11-09 11:39:22  tv          remote-activity      
+2026-11-09 11:39:28  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-09 11:39:28  tv          app-hidden           
+2026-11-09 11:49:56  tv          tick-unmatched       name=
+2026-11-09 12:07:31  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=5 followLagAvgMs=584 followLagMaxMs=942 ignored=0 shownFrame=5 shownRandom=1
+2026-11-09 12:37:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 13:07:34  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 13:11:13  tv          tick-unmatched       name=
+2026-11-09 13:37:36  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 14:16:05  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-09 14:16:06  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-09 14:16:07  tv          app-start-photo      source=random tickAgeMs=
+2026-11-09 14:16:07  tv          app-weather-fetch    ok=True
+2026-11-09 14:17:55  tv          remote-activity      
+2026-11-09 14:18:01  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-09 14:18:02  tv          app-hidden           
+2026-11-09 14:46:26  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=5 followLagAvgMs=255 followLagMaxMs=369 ignored=0 shownFrame=5 shownRandom=1
+2026-11-09 15:16:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 15:23:13  tv          tick-unmatched       name=
+2026-11-09 15:46:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 16:16:31  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 16:44:30  tv          tick-unmatched       name=
+2026-11-09 16:46:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 17:16:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 17:46:36  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 17:47:09  tv          tick-unmatched       name=
+2026-11-09 18:16:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 18:46:39  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 18:56:31  tv          tick-unmatched       name=
+2026-11-09 19:16:41  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 19:46:43  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 20:16:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 20:17:48  tv          tick-unmatched       name=
+2026-11-09 20:46:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 21:16:48  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 21:20:27  tv          tick-unmatched       name=
+2026-11-09 21:29:19  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-09 21:29:20  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-09 21:29:20  tv          app-start-photo      source=random tickAgeMs=
+2026-11-09 21:29:20  tv          app-weather-fetch    ok=True
+2026-11-09 21:29:52  tv          remote-activity      
+2026-11-09 21:29:52  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-09 21:29:54  tv          app-hidden           
+2026-11-09 21:59:46  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=273 followLagMaxMs=347 ignored=0 shownFrame=2 shownRandom=1
+2026-11-09 22:29:49  tv          tick-unmatched       name=
+2026-11-09 22:29:49  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-09 22:59:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 08:06:39  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-10 08:06:41  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-10 08:06:41  tv          app-weather-fetch    ok=True
+2026-11-10 08:06:41  tv          app-start-photo      source=random tickAgeMs=
+2026-11-10 08:06:42  tv          warnings-fetch       ok=True count=0
+2026-11-10 08:12:13  tv          remote-activity      
+2026-11-10 08:12:13  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-10 08:12:15  tv          app-hidden           
+2026-11-10 08:37:05  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=12 followLagAvgMs=492 followLagMaxMs=792 ignored=0 shownFrame=11 shownRandom=1
+2026-11-10 09:07:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 09:09:43  tv          tick-unmatched       name=
+2026-11-10 09:37:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 10:07:10  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 10:31:00  tv          tick-unmatched       name=
+2026-11-10 10:37:11  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 11:07:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 11:33:39  tv          tick-unmatched       name=
+2026-11-10 11:37:15  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 12:07:16  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 12:37:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 12:43:01  tv          tick-unmatched       name=
+2026-11-10 13:07:20  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 14:12:50  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-10 14:12:56  tv          remote-activity      
+2026-11-10 14:13:14  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-10 14:13:17  tv          app-hidden           
+2026-11-10 14:43:08  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=649 followLagMaxMs=777 ignored=0 shownFrame=2 shownRandom=1
+2026-11-10 15:06:59  tv          tick-unmatched       name=
+2026-11-10 15:13:10  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 15:43:12  tv          summary              minutes=30 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 16:13:14  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 16:16:21  tv          tick-unmatched       name=
+2026-11-10 16:43:15  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 17:13:17  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 17:37:38  tv          tick-unmatched       name=
+2026-11-10 17:43:19  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 18:13:20  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 18:40:17  tv          tick-unmatched       name=
+2026-11-10 18:43:22  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 19:13:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 20:28:19  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-10 20:28:47  tv          remote-activity      
+2026-11-10 20:29:02  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-10 20:29:02  tv          app-hidden           
+2026-11-10 20:58:27  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=3 followLagAvgMs=761 followLagMaxMs=932 ignored=0 shownFrame=3 shownRandom=1
+2026-11-10 21:10:54  tv          tick-unmatched       name=
+2026-11-10 21:28:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 21:58:31  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-10 22:13:33  tv          tick-unmatched       name=
+2026-11-11 08:44:39  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-11 08:44:41  tv          warnings-fetch       ok=True count=0
+2026-11-11 08:44:42  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-11 08:44:42  tv          app-hidden           
+2026-11-11 08:44:42  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-11 08:44:42  tv          app-start-photo      source=frame tickAgeMs=3117
+2026-11-11 08:44:43  tv          app-weather-fetch    ok=True
+2026-11-11 08:53:29  tv          tick-unmatched       name=
+2026-11-11 08:59:43  tv          warnings-fetch       ok=True count=0
+2026-11-11 09:03:55  tv          app-hidden           
+2026-11-11 14:05:55  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-11 14:05:57  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-11 14:05:58  tv          boot-app             id=3201907018807
+2026-11-11 14:05:58  tv          warnings-fetch       ok=True count=0
+2026-11-11 14:05:58  tv          app-weather-fetch    ok=True
+2026-11-11 14:05:58  tv          app-start-photo      source=random tickAgeMs=
+2026-11-11 14:05:59  tv          app-yield            app=3201907018807 n=1 reason=cold caller=org.tizen.litewebappservice op=default sinceReportMs=700
+2026-11-11 14:06:03  tv          app-hidden           
+2026-11-11 14:36:10  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=1 followLagAvgMs=155 followLagMaxMs=155 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 14:57:25  tv          tick-unmatched       name=
+2026-11-11 15:06:12  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 15:36:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 16:00:04  tv          tick-unmatched       name=
+2026-11-11 16:06:15  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 16:36:17  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 17:06:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 17:09:26  tv          tick-unmatched       name=
+2026-11-11 17:36:20  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 18:06:22  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 18:30:43  tv          tick-unmatched       name=
+2026-11-11 18:36:23  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 19:06:25  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 19:33:21  tv          tick-unmatched       name=
+2026-11-11 19:36:26  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 20:06:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 20:36:30  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 20:42:44  tv          tick-unmatched       name=
+2026-11-11 21:06:32  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 21:36:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 22:04:01  tv          tick-unmatched       name=
+2026-11-11 22:06:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-11 22:36:37  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 07:09:32  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-12 07:09:45  tv          remote-activity      
+2026-11-12 07:09:48  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-12 07:09:49  tv          app-hidden           
+2026-11-12 07:22:37  tv          tick-unmatched       name=
+2026-11-12 07:39:40  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=2 followLagAvgMs=652 followLagMaxMs=793 ignored=0 shownFrame=2 shownRandom=1
+2026-11-12 08:09:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 08:39:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 08:43:54  tv          tick-unmatched       name=
+2026-11-12 09:19:07  tv          summary              minutes=39 ticks=34 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 09:49:08  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 10:19:09  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 10:49:12  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 11:19:13  tv          summary              minutes=30 ticks=5 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 11:49:14  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 12:02:29  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-12 12:02:29  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-12 12:02:30  tv          app-start-photo      source=random tickAgeMs=185432
+2026-11-12 12:02:30  tv          app-weather-fetch    ok=True
+2026-11-12 12:02:36  tv          warnings-fetch       ok=True count=0
+2026-11-12 12:06:56  tv          app-hidden           
+2026-11-12 12:17:13  tv          tick-unmatched       name=
+2026-11-12 12:19:16  tv          summary              minutes=30 ticks=37 ticksUnmatched=1 followed=10 followLagAvgMs=365 followLagMaxMs=969 ignored=0 shownFrame=10 shownRandom=1
+2026-11-12 12:49:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 14:01:05  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-12 14:01:06  tv          app-weather-fetch    ok=True
+2026-11-12 14:01:08  tv          app-start-photo      source=random tickAgeMs=
+2026-11-12 14:01:12  tv          remote-activity      
+2026-11-12 14:01:33  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-12 14:01:35  tv          app-hidden           
+2026-11-12 14:11:37  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-12 14:11:38  tv          app-start-photo      source=frame tickAgeMs=363
+2026-11-12 14:11:38  tv          app-weather-fetch    ok=True
+2026-11-12 14:11:42  tv          warnings-fetch       ok=True count=1
+2026-11-12 14:12:09  tv          remote-activity      
+2026-11-12 14:12:09  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-12 14:12:10  tv          app-hidden           
+2026-11-12 14:29:14  tv          tick-unmatched       name=
+2026-11-12 14:31:17  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=3 followLagAvgMs=628 followLagMaxMs=1056 ignored=0 shownFrame=4 shownRandom=1
+2026-11-12 15:01:19  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 15:31:21  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 15:50:31  tv          tick-unmatched       name=
+2026-11-12 16:01:22  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 16:31:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 16:53:10  tv          tick-unmatched       name=
+2026-11-12 17:01:25  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 17:31:27  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 18:01:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-12 18:02:32  tv          tick-unmatched       name=
+2026-11-12 18:31:31  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 14:23:22  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-13 14:23:24  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-13 14:23:25  tv          warnings-fetch       ok=True count=1
+2026-11-13 14:23:29  tv          app-start-photo      source=random tickAgeMs=
+2026-11-13 14:23:29  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-13 14:23:37  tv          remote-activity      
+2026-11-13 14:23:39  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-13 14:23:39  tv          app-hidden           
+2026-11-13 14:53:48  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=1 followLagAvgMs=385 followLagMaxMs=385 ignored=0 shownFrame=1 shownRandom=1
+2026-11-13 15:22:17  tv          tick-unmatched       name=
+2026-11-13 15:23:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 15:53:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 16:23:53  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 16:43:35  tv          tick-unmatched       name=
+2026-11-13 16:53:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 17:13:25  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-13 17:13:27  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-13 17:13:27  tv          app-start-photo      source=random tickAgeMs=1794550407428
+2026-11-13 17:13:28  tv          remote-activity      
+2026-11-13 17:13:31  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-13 17:13:31  tv          warnings-fetch       ok=True count=1
+2026-11-13 17:13:34  tv          app-hidden           
+2026-11-13 17:13:35  tv          app-weather-fetch    ok=False error=Failed to fetch
+2026-11-13 18:06:03  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-13 18:06:05  tv          warnings-fetch       ok=True count=0
+2026-11-13 18:06:05  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-13 18:06:05  tv          app-start-photo      source=random tickAgeMs=
+2026-11-13 18:06:14  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-13 18:06:15  tv          remote-activity      
+2026-11-13 18:06:15  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-13 18:06:16  tv          app-hidden           
+2026-11-13 18:36:25  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=1 followLagAvgMs=443 followLagMaxMs=443 ignored=0 shownFrame=1 shownRandom=2
+2026-11-13 18:55:36  tv          tick-unmatched       name=
+2026-11-13 19:06:27  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 19:36:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 20:06:30  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 20:16:53  tv          tick-unmatched       name=
+2026-11-13 20:49:50  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-13 20:49:52  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-13 20:49:52  tv          app-weather-fetch    ok=True
+2026-11-13 20:49:52  tv          app-start-photo      source=random tickAgeMs=
+2026-11-13 20:49:52  tv          warnings-fetch       ok=True count=0
+2026-11-13 20:49:59  tv          remote-activity      
+2026-11-13 20:50:03  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-13 20:50:04  tv          app-hidden           
+2026-11-13 21:19:33  tv          tick-unmatched       name=
+2026-11-13 21:20:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=1 followLagAvgMs=915 followLagMaxMs=915 ignored=0 shownFrame=1 shownRandom=1
+2026-11-13 21:50:04  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 22:20:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-13 22:28:55  tv          tick-unmatched       name=
+2026-11-14 08:59:42  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-14 08:59:54  tv          remote-activity      
+2026-11-14 08:59:59  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-14 09:00:00  tv          app-hidden           
+2026-11-14 09:08:49  tv          tick-unmatched       name=
+2026-11-14 09:30:01  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=2 followLagAvgMs=632 followLagMaxMs=733 ignored=0 shownFrame=1 shownRandom=1
+2026-11-14 10:00:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 10:30:06  tv          tick-unmatched       name=
+2026-11-14 10:30:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 11:00:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 11:09:35  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-14 11:09:35  tv          app-weather-fetch    ok=True
+2026-11-14 11:09:36  tv          app-start-photo      source=frame tickAgeMs=10253
+2026-11-14 11:09:40  tv          warnings-fetch       ok=True count=0
+2026-11-14 11:09:56  tv          remote-activity      
+2026-11-14 11:09:56  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-14 11:09:57  tv          app-hidden           
+2026-11-14 11:11:33  tv          boot-app             id=111299001912
+2026-11-14 11:17:32  tv          boot-app             id=111299001912
+2026-11-14 11:30:08  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-11-14 11:32:45  tv          tick-unmatched       name=
+2026-11-14 11:32:58  tv          boot-app             id=111299001912
+2026-11-14 11:34:06  tv          boot-app             id=111299001912
+2026-11-14 11:34:28  tv          boot-app             id=111299001912
+2026-11-14 12:00:11  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 12:00:18  tv          boot-app             id=111299001912
+2026-11-14 12:01:41  tv          boot-app             id=111299001912
+2026-11-14 12:12:12  tv          boot-app             id=111299001912
+2026-11-14 12:15:19  tv          boot-app             id=111299001912
+2026-11-14 12:16:14  tv          boot-app             id=111299001912
+2026-11-14 12:16:33  tv          boot-app             id=111299001912
+2026-11-14 12:17:06  tv          boot-app             id=111299001912
+2026-11-14 12:22:21  tv          boot-app             id=111299001912
+2026-11-14 12:23:11  tv          boot-app             id=111299001912
+2026-11-14 12:25:53  tv          boot-app             id=111299001912
+2026-11-14 12:28:31  tv          boot-app             id=111299001912
+2026-11-14 12:30:11  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 12:30:37  tv          boot-app             id=111299001912
+2026-11-14 12:38:18  tv          boot-app             id=111299001912
+2026-11-14 12:42:07  tv          tick-unmatched       name=
+2026-11-14 12:56:51  tv          boot-app             id=3201901017640
+2026-11-14 13:00:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 13:01:44  tv          boot-app             id=3201901017640
+2026-11-14 13:11:02  tv          boot-app             id=3201901017640
+2026-11-14 13:12:55  tv          boot-app             id=3201901017640
+2026-11-14 13:21:55  tv          boot-app             id=3201901017640
+2026-11-14 13:30:14  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 13:31:17  tv          boot-app             id=3201901017640
+2026-11-14 14:41:21  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-14 14:41:22  tv          remote-activity      
+2026-11-14 14:41:23  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-14 14:41:23  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-14 14:41:23  tv          app-start-photo      source=random tickAgeMs=
+2026-11-14 14:41:24  tv          warnings-fetch       ok=True count=0
+2026-11-14 14:41:24  tv          app-hidden           
+2026-11-14 14:41:26  tv          app-weather-fetch    ok=False error=Failed to fetch
+2026-11-14 15:06:00  tv          tick-unmatched       name=
+2026-11-14 15:11:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=1
+2026-11-14 15:41:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 16:11:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-14 16:15:22  tv          tick-unmatched       name=
+2026-11-14 21:50:06  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-14 21:50:08  tv          app-weather-fetch    ok=True
+2026-11-14 21:50:40  tv          remote-activity      
+2026-11-14 21:50:40  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-14 21:50:40  tv          app-hidden           
+2026-11-14 22:12:39  tv          tick-unmatched       name=
+2026-11-14 22:20:23  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=2 followLagAvgMs=637 followLagMaxMs=748 ignored=0 shownFrame=2 shownRandom=1
+2026-11-15 07:05:29  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-15 07:05:32  tv          remote-activity      
+2026-11-15 07:05:33  tv          app-start-photo      source=random tickAgeMs=
+2026-11-15 07:05:33  tv          warnings-fetch       ok=True count=0
+2026-11-15 07:05:34  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-15 07:05:38  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-15 07:05:39  tv          app-hidden           
+2026-11-15 07:35:54  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=1 followLagAvgMs=649 followLagMaxMs=649 ignored=0 shownFrame=1 shownRandom=1
+2026-11-15 07:49:54  tv          tick-unmatched       name=
+2026-11-15 08:05:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 08:35:57  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 08:52:32  tv          tick-unmatched       name=
+2026-11-15 09:05:59  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 11:16:33  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-15 11:16:37  tv          remote-activity      
+2026-11-15 11:17:13  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-15 11:17:14  tv          app-hidden           
+2026-11-15 11:23:10  tv          tick-unmatched       name=
+2026-11-15 11:41:32  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-15 11:41:36  tv          app-weather-fetch    ok=False error=Failed to fetch
+2026-11-15 11:41:41  tv          app-start-photo      source=frame tickAgeMs=18360
+2026-11-15 11:41:42  tv          warnings-fetch       ok=True count=0
+2026-11-15 11:41:53  tv          remote-activity      
+2026-11-15 11:41:55  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-15 11:41:56  tv          app-hidden           
+2026-11-15 11:47:00  tv          summary              minutes=30 ticks=40 ticksUnmatched=1 followed=4 followLagAvgMs=399 followLagMaxMs=749 ignored=0 shownFrame=4 shownRandom=2
+2026-11-15 12:17:02  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 12:25:51  tv          tick-unmatched       name=
+2026-11-15 12:47:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 13:17:05  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 13:35:13  tv          tick-unmatched       name=
+2026-11-15 19:08:19  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-15 19:08:52  tv          remote-activity      
+2026-11-15 19:08:52  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-15 19:08:53  tv          app-hidden           
+2026-11-15 19:32:27  tv          tick-unmatched       name=
+2026-11-15 19:38:39  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=2 followLagAvgMs=498 followLagMaxMs=682 ignored=0 shownFrame=2 shownRandom=1
+2026-11-15 20:08:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 20:38:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 20:41:50  tv          tick-unmatched       name=
+2026-11-15 20:59:44  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-15 20:59:45  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-15 20:59:46  tv          warnings-fetch       ok=True count=1
+2026-11-15 20:59:46  tv          app-start-photo      source=random tickAgeMs=
+2026-11-15 20:59:46  tv          app-weather-fetch    ok=True
+2026-11-15 20:59:52  tv          app-hidden           
+2026-11-15 20:59:54  tv          app-visible          caller=org.tizen.litewebappservice op=default
+2026-11-15 20:59:55  tv          app-hidden           
+2026-11-15 21:29:57  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=1
+2026-11-15 21:59:58  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 22:03:07  tv          tick-unmatched       name=
+2026-11-15 22:14:33  tv          boot-app             id=3201907018807
+2026-11-15 22:30:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 23:00:02  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-15 23:05:45  tv          tick-unmatched       name=
+2026-11-16 07:11:19  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-16 07:11:20  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-16 07:11:22  tv          app-weather-fetch    ok=True
+2026-11-16 07:11:22  tv          app-start-photo      source=random tickAgeMs=
+2026-11-16 07:16:15  tv          warnings-fetch       ok=True count=0
+2026-11-16 07:21:43  tv          tick-unmatched       name=
+2026-11-16 07:22:01  tv          app-hidden           
+2026-11-16 07:41:22  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=22 followLagAvgMs=440 followLagMaxMs=965 ignored=0 shownFrame=22 shownRandom=0
+2026-11-16 08:20:13  tv          summary              minutes=39 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 08:50:15  tv          summary              minutes=30 ticks=5 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 09:20:17  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 09:45:36  tv          tick-unmatched       name=
+2026-11-16 09:53:24  tv          summary              minutes=33 ticks=10 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 10:23:26  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 10:53:27  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 11:23:30  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 11:53:30  tv          summary              minutes=30 ticks=39 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 12:16:19  tv          tick-unmatched       name=
+2026-11-16 12:23:32  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 12:53:34  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 13:18:57  tv          tick-unmatched       name=
+2026-11-16 13:23:35  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 13:53:37  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 14:23:39  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 14:28:19  tv          tick-unmatched       name=
+2026-11-16 14:53:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 15:23:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 15:49:37  tv          tick-unmatched       name=
+2026-11-16 15:53:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 16:56:59  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-16 16:57:01  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-16 16:57:01  tv          warnings-fetch       ok=True count=1
+2026-11-16 16:57:04  tv          app-weather-fetch    ok=True
+2026-11-16 16:57:05  tv          app-start-photo      source=random tickAgeMs=
+2026-11-16 16:57:06  tv          remote-activity      
+2026-11-16 16:57:10  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-16 16:57:10  tv          app-hidden           
+2026-11-16 17:27:23  tv          summary              minutes=30 ticks=59 ticksUnmatched=0 followed=1 followLagAvgMs=611 followLagMaxMs=611 ignored=0 shownFrame=1 shownRandom=1
+2026-11-16 17:45:09  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-16 17:45:10  tv          app-start-photo      source=frame tickAgeMs=10686
+2026-11-16 17:45:11  tv          app-weather-fetch    ok=True
+2026-11-16 17:45:14  tv          warnings-fetch       ok=True count=1
+2026-11-16 17:47:12  tv          remote-activity      
+2026-11-16 17:57:25  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=23 followLagAvgMs=467 followLagMaxMs=973 ignored=0 shownFrame=24 shownRandom=0
+2026-11-16 18:01:34  tv          tick-unmatched       name=
+2026-11-16 18:05:10  tv          warnings-fetch       ok=True count=1
+2026-11-16 18:05:11  tv          app-weather-fetch    ok=True
+2026-11-16 18:15:34  tv          remote-activity      
+2026-11-16 18:15:38  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-16 18:15:38  tv          app-hidden           
+2026-11-16 18:27:26  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=36 followLagAvgMs=533 followLagMaxMs=975 ignored=0 shownFrame=36 shownRandom=0
+2026-11-16 18:57:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 20:05:50  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-16 20:05:52  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-16 20:05:52  tv          app-weather-fetch    ok=True
+2026-11-16 20:05:53  tv          warnings-fetch       ok=True count=0
+2026-11-16 20:05:53  tv          app-start-photo      source=random tickAgeMs=
+2026-11-16 20:06:42  tv          remote-activity      
+2026-11-16 20:06:42  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-16 20:06:42  tv          app-hidden           
+2026-11-16 20:25:34  tv          tick-unmatched       name=
+2026-11-16 20:35:53  tv          summary              minutes=30 ticks=59 ticksUnmatched=1 followed=2 followLagAvgMs=551 followLagMaxMs=689 ignored=0 shownFrame=2 shownRandom=3
+2026-11-16 21:05:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 21:34:56  tv          tick-unmatched       name=
+2026-11-16 21:35:57  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-16 22:05:59  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 07:27:10  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-17 07:27:12  tv          app-start-photo      source=random tickAgeMs=
+2026-11-17 07:27:13  tv          remote-activity      
+2026-11-17 07:27:17  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-11-17 07:27:18  tv          app-hidden           
+2026-11-17 07:57:13  tv          summary              minutes=30 ticks=59 ticksUnmatched=0 followed=1 followLagAvgMs=432 followLagMaxMs=432 ignored=0 shownFrame=1 shownRandom=1
+2026-11-17 17:05:05  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-17 17:05:11  tv          app-start-photo      source=random tickAgeMs=
+2026-11-17 17:05:11  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-17 17:05:12  tv          warnings-fetch       ok=True count=0
+2026-11-17 17:05:20  tv          remote-activity      
+2026-11-17 17:05:23  tv          app-launch           kind=app id=MCmYXNxgcu.DisneyPlus
+2026-11-17 17:05:24  tv          app-hidden           
+2026-11-17 17:35:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=1 followLagAvgMs=284 followLagMaxMs=284 ignored=0 shownFrame=1 shownRandom=2
+2026-11-17 17:45:20  tv          tick-unmatched       name=
+2026-11-17 18:05:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 18:35:31  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 18:54:42  tv          tick-unmatched       name=
+2026-11-17 19:05:33  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 19:35:34  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 20:05:36  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 20:15:59  tv          tick-unmatched       name=
+2026-11-17 20:35:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 21:05:40  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 21:18:38  tv          tick-unmatched       name=
+2026-11-17 21:35:41  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 22:05:43  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-17 22:28:00  tv          tick-unmatched       name=
+2026-11-17 22:35:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 11:17:29  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-18 11:17:29  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-18 11:17:31  tv          app-start-photo      source=random tickAgeMs=1794961050184
+2026-11-18 11:17:34  tv          warnings-fetch       ok=True count=0
+2026-11-18 11:17:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 11:31:50  tv          tick-unmatched       name=
+2026-11-18 11:37:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 11:37:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 11:47:51  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=59 followLagAvgMs=519 followLagMaxMs=997 ignored=0 shownFrame=59 shownRandom=2
+2026-11-18 11:57:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 11:57:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 12:17:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 12:17:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 12:17:53  tv          summary              minutes=30 ticks=57 ticksUnmatched=0 followed=57 followLagAvgMs=507 followLagMaxMs=993 ignored=0 shownFrame=57 shownRandom=3
+2026-11-18 12:37:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 12:37:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 12:41:12  tv          tick-unmatched       name=
+2026-11-18 12:47:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=58 followLagAvgMs=467 followLagMaxMs=973 ignored=0 shownFrame=58 shownRandom=0
+2026-11-18 12:57:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 12:57:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 13:17:30  tv          warnings-fetch       ok=True count=0
+2026-11-18 13:17:43  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 13:17:56  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=494 followLagMaxMs=973 ignored=0 shownFrame=58 shownRandom=0
+2026-11-18 13:18:44  tv          app-hidden           
+2026-11-18 13:47:58  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=2 followLagAvgMs=19 followLagMaxMs=35 ignored=0 shownFrame=2 shownRandom=0
+2026-11-18 14:02:29  tv          tick-unmatched       name=
+2026-11-18 14:18:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 14:48:01  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 15:05:08  tv          tick-unmatched       name=
+2026-11-18 15:18:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 15:48:05  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 16:14:30  tv          tick-unmatched       name=
+2026-11-18 16:18:07  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 16:48:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 17:18:10  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 17:35:48  tv          tick-unmatched       name=
+2026-11-18 17:48:11  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 18:18:44  tv          summary              minutes=31 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 18:38:26  tv          tick-unmatched       name=
+2026-11-18 18:48:46  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 19:18:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 19:47:48  tv          tick-unmatched       name=
+2026-11-18 19:48:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 20:17:25  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-18 20:17:25  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-18 20:17:29  tv          app-start-photo      source=random tickAgeMs=
+2026-11-18 20:17:32  tv          app-weather-fetch    ok=False error=The user aborted a request.
+2026-11-18 20:17:38  tv          remote-activity      
+2026-11-18 20:17:41  tv          app-launch           kind=app id=org.tizen.primevideo
+2026-11-18 20:17:42  tv          app-hidden           
+2026-11-18 20:47:52  tv          summary              minutes=30 ticks=59 ticksUnmatched=0 followed=1 followLagAvgMs=604 followLagMaxMs=604 ignored=0 shownFrame=1 shownRandom=1
+2026-11-18 21:09:08  tv          tick-unmatched       name=
+2026-11-18 21:17:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 21:47:56  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 22:11:46  tv          tick-unmatched       name=
+2026-11-18 22:17:57  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-18 22:47:59  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 07:13:16  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-19 07:13:16  tv          app-weather-fetch    ok=True
+2026-11-19 07:13:18  tv          app-start-photo      source=random tickAgeMs=
+2026-11-19 07:13:32  tv          remote-activity      
+2026-11-19 07:13:38  tv          app-launch           kind=app id=9Ur5IzDKqV.TizenYouTube
+2026-11-19 07:13:38  tv          app-hidden           
+2026-11-19 07:43:16  tv          summary              minutes=30 ticks=59 ticksUnmatched=0 followed=1 followLagAvgMs=534 followLagMaxMs=534 ignored=0 shownFrame=1 shownRandom=1
+2026-11-19 07:48:59  tv          tick-unmatched       name=
+2026-11-19 08:13:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 08:43:19  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 08:51:38  tv          tick-unmatched       name=
+2026-11-19 09:13:21  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 09:43:23  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 10:01:00  tv          tick-unmatched       name=
+2026-11-19 10:13:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 10:43:26  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 11:13:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 11:22:17  tv          tick-unmatched       name=
+2026-11-19 11:43:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 12:13:31  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 12:24:56  tv          tick-unmatched       name=
+2026-11-19 12:43:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 13:13:34  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 13:34:18  tv          tick-unmatched       name=
+2026-11-19 13:43:36  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 14:13:37  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 14:43:39  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 14:55:35  tv          tick-unmatched       name=
+2026-11-19 15:13:41  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 15:43:43  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 15:58:14  tv          tick-unmatched       name=
+2026-11-19 16:13:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-19 18:41:42  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-19 18:41:43  tv          app-weather-fetch    ok=False error=Failed to fetch
+2026-11-19 18:41:43  tv          app-start-photo      source=random tickAgeMs=
+2026-11-19 18:42:35  tv          summary              minutes=1 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=957 followLagMaxMs=957 ignored=0 shownFrame=1 shownRandom=2

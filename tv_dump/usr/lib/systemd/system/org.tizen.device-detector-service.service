@@ -1,0 +1,15 @@
+[Unit]
+Description=Start Device Dtector daemon
+After=dbus.service buxton2.service tvs_deamon.service bluetooth-frwk-service.service org.tizen.tv.automation-service.service factory-init.service display-manager.service
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+ExecStart=/usr/bin/qdinfo-daemon
+RestartSec=5
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=starter.target.wants

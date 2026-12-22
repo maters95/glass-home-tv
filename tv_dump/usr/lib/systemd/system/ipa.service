@@ -1,0 +1,13 @@
+[Unit]
+Description=Intelligent preloading of applications based on their hits/usage
+Requires=context-aware-service.service
+After=context-aware-service.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/ipa
+
+[Install]
+WantedBy=multi-user.target

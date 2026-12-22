@@ -1,0 +1,16 @@
+[Unit]
+Description=WiFi H/W Module Monitoring Daemon
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/wifi-monitor
+Restart=on-failure
+SuccessExitStatus=0
+Capabilities=cap_net_admin,cap_dac_override=i 
+SecureBits=keep-caps
+
+
+[Install]
+WantedBy=sysinit.target

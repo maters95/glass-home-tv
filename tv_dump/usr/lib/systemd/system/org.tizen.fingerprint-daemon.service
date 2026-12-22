@@ -1,0 +1,14 @@
+[Unit]
+Description=FingerPrintDaemonNotify
+DefaultDependencies=no
+After=tvs_deamon.service org.tizen.tv.factory-service.service ac.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/fingerprint-daemon 
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Intelligent Network Monitoring service
+
+[Service]
+Type=dbus
+BusName=net.inm_manager
+SmackProcessLabel=System
+ExecStart=/usr/bin/inm-manager
+User=network_fw
+Group=network_fw
+Capabilities=cap_net_admin,cap_net_raw=i
+SecureBits=keep-caps

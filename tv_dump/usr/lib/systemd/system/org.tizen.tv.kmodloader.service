@@ -1,0 +1,37 @@
+[Unit]
+Description=Kernel Driver Loader
+DefaultDependencies=false
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/media/usb/uvc/uvcvideo.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/core/snd-hwdep.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/core/snd-rawmidi.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/core/seq/snd-seq-midi-event.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/usb/snd-usbmidi-lib.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/core/seq/snd-seq-midi.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/sound/usb/snd-usb-audio.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/input/ff-memless.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-apple.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-chicony.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-microsoft.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-multitouch.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-generic.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/leds/led-class.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-amazon.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-nvidia.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-xpadneo.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-playstation.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-logitech.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/hid/hid-sony.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/drivers/input/joystick/xpad.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/iaxxx-mfd-core.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/iaxxx-card-driver.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/iaxxx-codec-driver.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/iaxxx-odsp-driver.ko
+ExecStart=-/sbin/insmod /lib/modules/linux/kernel/iaxxx-tunnel-driver.ko
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Securestorage path unit config
+DefaultDependencies=false
+
+[Path]
+PathExists=/tmp/smack_early_ready
+PathExists=/tmp/trustzone_ready
+Unit=securestorage.service
+
+[Install]
+WantedBy=sysinit.target
+

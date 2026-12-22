@@ -1,0 +1,21 @@
+[Unit]
+Description=Start the samsung health daemon service
+DefaultDependencies=no
+ConditionPathExists=!/opt/usr/share/systemd/system/samsunghealth-service-tv
+ConditionPathExists=/opt/usr/apps/com.samsung.tv.samsung-health
+
+
+[Service]
+User=owner
+Group=users
+Type=simple
+Restart=always
+RestartSec=1800
+Environment="CMD=regularjob"
+Environment="VAL=regularjob"
+EnvironmentFile=-/tmp/.shealthconf
+ExecStart=/usr/bin/app_launcher -s samsunghealth-service-tv $CMD $VAL
+
+[Install]
+WantedBy=multi-user.target
+

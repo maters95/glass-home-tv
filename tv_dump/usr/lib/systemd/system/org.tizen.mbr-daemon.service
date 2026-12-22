@@ -1,0 +1,17 @@
+[Unit]
+Description=Start MBR daemon
+ConditionPathExists=!/run/.standalone
+After=dbus.service tvs_deamon.service bluetooth-frwk-service.service irbctrl-service.service factory-init.service deviced.service
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+ExecStart=/usr/bin/mbr-daemon
+RestartSec=0
+Restart=always
+User=owner
+Group=users
+
+
+[Install]
+WantedBy=sysinit.target

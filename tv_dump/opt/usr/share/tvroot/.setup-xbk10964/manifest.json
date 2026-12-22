@@ -1,0 +1,16 @@
+{
+  "block": 512,
+  "carrier_block": 1608704,
+  "carrier_len": 776,
+  "carrier_offset": 823656448,
+  "carrier_sha256": "effe97f8ec948a15962fc8a1b85a4e1e446352b8c5caae703e1ed0684425e33c",
+  "device": "/dev/mmcblk0p19",
+  "enable_file": "/opt/usr/share/tvroot/enable",
+  "hook_file": "/opt/usr/share/tvroot/boot",
+  "hook_line_sha256": "e44d0f0625850b6ec9a57fb8d9a04ea76ec6bc8596c18df0b464de0beef2073f",
+  "hook_sha256": "0a3f818fcd26d3e2c2d3658d3b394b39f62503b1fe975f5424cd20ed7b5c94c8",
+  "patch_sha256": "6f20fe91f56c355ec0035fb46c02076a16398f5e9286be6832691bfbb3efe2cf",
+  "schema": 1,
+  "window_blocks": 2,
+  "window_sha256": "7d0f116e201ba20692cab9e34d52231fb0dbceddcf51aa2ceb2c8b2a2346b98f"
+}

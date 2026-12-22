@@ -1,0 +1,11 @@
+[Unit]
+Description=Service for mde-framework
+
+[Service]
+ExecStart=/usr/bin/launch_app com.samsung.tv.mde-framework
+Restart=no
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-PNP-starter.target.wants

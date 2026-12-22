@@ -1,0 +1,14 @@
+[Unit]
+Description=vd-net-config service
+DefaultDependencies=no
+
+[Service]
+Type=dbus
+
+BusName=net.netvdconfig
+
+ExecStart=/usr/sbin/vd-net-config
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Path activation for background update
+
+[Path]
+PathExists=/run/.pkgmgr_ready
+
+[Install]
+WantedBy=default.target

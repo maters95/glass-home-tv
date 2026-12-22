@@ -1,0 +1,8 @@
+[Unit] 
+Description=DBUS1: org.tizen.system.deviced 
+Documentation=man:systemd 
+DefaultDependencies=no
+[BusName]
+Name=org.tizen.system.deviced 
+Service=deviced.service 
+AllowWorld=talk 

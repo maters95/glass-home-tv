@@ -1,0 +1,9 @@
+[Unit]
+Description=AI ABR Model Downloader service.
+
+[Timer]
+OnBootSec=100
+Unit=ai-abr-download-manager.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Remote Server service
+After=dbus.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/remote-server
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target
+

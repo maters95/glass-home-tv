@@ -1,0 +1,14 @@
+[Unit]
+Description=Register Device service
+After=dbus.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/register-device
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=starter.target
+

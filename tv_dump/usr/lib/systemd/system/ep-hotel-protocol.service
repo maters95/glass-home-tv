@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the EP Hotel Proto Daemon Service
+After= factory-init.service
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/ep-hotel-protocol/bin/ep-hotel-protocol
+Restart=on-failure
+
+[Install]
+WantedBy=basic.target

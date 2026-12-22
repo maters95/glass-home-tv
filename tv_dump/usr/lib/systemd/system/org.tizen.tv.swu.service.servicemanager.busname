@@ -1,0 +1,8 @@
+[Unit]
+Description=DBUS: org.tizen.tv.swu.service.servicemanager
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.swu.service.servicemanager
+Service=swu-service.service
+AllowWorld=talk

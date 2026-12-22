@@ -1,0 +1,27 @@
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Permit User Session for UID 5001
+After=sysinit.target
+
+[Service]
+TimeoutStartSec=2min
+User=owner
+Group=users
+Type=simple
+ExecStart=-/usr/lib/systemd/systemd --user
+SmackProcessLabel=User
+Slice=user-5001.slice
+KillMode=mixed
+Delegate=yes
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Environment=XDG_RUNTIME_DIR=/run/user/5001
+Capabilities=cap_mac_admin,cap_mac_override,cap_setgid=i
+SecureBits=keep-caps
+KillSignal=SIGABRT
+Restart=on-failure

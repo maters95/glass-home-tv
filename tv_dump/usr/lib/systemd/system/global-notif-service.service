@@ -1,0 +1,13 @@
+[Unit]
+Description=global-notif-service
+DefaultDependencies=no
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/global-notif-service/bin/global-notif-service
+Type=simple
+Restart=always
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

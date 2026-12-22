@@ -1,0 +1,16 @@
+[Unit]
+Description=Smart Traffic Control Iptables
+Before=stc-manager.service
+
+[Service]
+Type=dbus
+BusName=net.stc.iptables
+User=network_fw
+Group=network_fw
+SmackProcessLabel=System
+ExecStart=/usr/bin/stc-iptables
+Capabilities=cap_net_bind_service,cap_net_raw,cap_net_admin=i
+SecureBits=keep-caps
+
+[Install]
+WantedBy=multi-user.target

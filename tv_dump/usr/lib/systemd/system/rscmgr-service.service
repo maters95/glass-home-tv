@@ -1,0 +1,11 @@
+[Unit]
+Description=service for resource manager
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStartPre=/usr/bin/gen_rm_msgq
+ExecStart=/usr/bin/rscmgr-service
+Restart=always
+RestartSec=0

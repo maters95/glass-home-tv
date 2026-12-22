@@ -1,0 +1,9 @@
+[Unit]
+Description=Making Tizen ID
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/tizen_id
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=System Update Mode
+ConditionPathExists=/system_update
+ConditionPathExists=!/run/.standalone
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl isolate system-update.target
+

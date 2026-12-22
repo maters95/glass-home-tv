@@ -1,0 +1,16 @@
+[Unit]
+Description=Start the Home data control service
+After=org.tizen.tv.factory-service.service deviced.service securestorage.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+Environment=DISPLAY=:0
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/apps/org.tizen.homedatacontrol-service/bin/homedatacontrol-service
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=starter.target.wants

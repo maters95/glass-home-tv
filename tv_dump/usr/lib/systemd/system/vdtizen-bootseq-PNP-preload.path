@@ -1,0 +1,5 @@
+[Unit]
+Description=This path will tell you prelaunch applications while PNP setup
+
+[Path]
+PathExists=/tmp/.default_disclaimer_ready

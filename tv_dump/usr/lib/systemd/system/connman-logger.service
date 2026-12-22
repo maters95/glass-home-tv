@@ -1,0 +1,10 @@
+[Unit]
+Description=Connman logger service
+DefaultDependencies=no
+
+[Service]
+ExecStart=/usr/sbin/connman-logger
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

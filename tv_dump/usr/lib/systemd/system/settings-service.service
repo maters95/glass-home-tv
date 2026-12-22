@@ -1,0 +1,15 @@
+[Unit]
+Description=SettingsService
+After=dbus.service buxton2.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+Restart=always
+RestartSec=2
+ExecStart=/usr/bin/settings-service
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+
+[Install]
+WantedBy=starter.target

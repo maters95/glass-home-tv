@@ -1,0 +1,15 @@
+[Unit]
+Description=Start the psa-init(start after secure-storage is ready)
+Requires=securestorage.service
+After=securestorage.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/psa-init
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+

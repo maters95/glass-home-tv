@@ -1,0 +1,14 @@
+#RPAC=_GXTEeR}eIq]cBkS[viRpRRCLLlji]NUnFHWnqjhI^L~INjAJEjInvmDOTjvMMOQIYmukFmzJqL{MaO^LUlao~KQHZowhtNjlhoqJAovIaOijcOWlGjzNPlXoFJzJKJfMdjfoViKm}j{hlnVmRKOJbIghFktLGK^k{HZMCkdI]o{ndOWmgi~kUllIMoSofJNnrhyidhoipNqIUkGlcmynDIANuOLJCho{Qvk
+[Unit]
+Description=FreeRDP client
+DefaultDependencies=no
+
+[Service]
+Type=forking
+User=root
+ExecStart=/usr/bin/zone-template-launcher -n rdpzone -c /usr/apps/org.tizen.remotepc//bin/remotepc_manager -pi -m rw:/opt/zone/template/securedata/rdpzone/opt/usr/apps/org.tizen.remotepc:/opt/usr/apps/org.tizen.remotepc -e ELM_PROFILE=tv -e ELM_DISPLAY=wl -e ELM_ACCEL=gl -e ELM_ENGINE=gl -e ELM_MODULES=access_output_tts>access/api:utility>utility/api:cursor>win/api:focus_anim>focus_anim/api -e ELM_CLOUSEAU=1 -e ECORE_IMF_INPUT_PANEL_ENABLED=1 -e ECORE_INPUT_TIMEOUT_FIX=0 -e ECORE_EVAS_COMP_NOSYNC=1 -e ECORE_VSYNC_DRM_ALL=1 -e ECORE_EVAS_GL_SYNC_DRAW_DONE=1 -e ECORE_WL_INPUT_KEY_CONVERSION_DISABLE=1 -e ECORE_EVAS_DEICONIFY_RENDER_UPDATE=1 -e EVAS_FONT_DPI=72 -e EVAS_GL_NO_BLACKLIST=1 -e ECTOR_BACKEND=default -e EVAS_GL_PARTIAL_DISABLE=1 -e EVAS_SHM_FLUSH=1 -e WAYLAND_DISPLAY=wayland-0 -e EINA_LOG_DLOG_ENABLE=1 -e EINA_LOG_SYSLOG_ENABLE=0 -e EINA_LOG_ABORT=0 -e EINA_LOG_ABORT_LEVEL=0 -e ELM_FOCUS_MOVE_POLICY=0 -e ECORE_EVAS_ENGINE=wayland_egl
+PIDFile=/tmp/rdpzone.pid
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Start the Event System Daemon
+Requires=buxton2.service
+After=buxton2.service
+
+[Service]
+User=app_fw
+Group=app_fw
+Type=dbus
+SmackProcessLabel=System
+BusName=tizen.system.event.app2esd
+ExecStart=/usr/bin/esd
+Restart=on-failure
+RestartSec=0
+
+[Install]
+WantedBy=multi-user.target

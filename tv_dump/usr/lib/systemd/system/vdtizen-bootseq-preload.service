@@ -1,0 +1,8 @@
+[Unit]
+Description=preload target launcher
+Requires=vdtizen-bootseq-preload.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo Start preload target; ewaiter -d /tmp/preload_target_start'

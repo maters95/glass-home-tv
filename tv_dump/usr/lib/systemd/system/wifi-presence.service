@@ -1,0 +1,15 @@
+[Unit]
+Description=com.samsung.tv.wifi-presence
+DefaultDependencies=no
+
+[Service]
+User=owner
+Group=users
+Environment=LD_USE_LOAD_BIAS=1
+Type=simple
+ExecStart=/usr/bin/com.samsung.tv.wifi-presence
+Restart=always
+RestartPreventExitStatus=125
+
+[Install]
+WantedBy=multi-user.target

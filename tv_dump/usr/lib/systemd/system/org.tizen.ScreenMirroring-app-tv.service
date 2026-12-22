@@ -1,0 +1,24 @@
+[Unit]
+Description=Start TV viewer
+Before=graphical.target
+After=dbus.service wfd-manager.service wpa_supplicant.service ac.service ac.socket systemd-udevd.service display-manager.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+Environment=DISPLAY=:0
+Environment=ELM_SCALE=2.0
+Environment=ECORE_IMF_MODULE=isf
+Environment=ELM_ACCEL=gl
+Environment=ELM_FINGER_SIZE=0
+Environment=EVAS_FONT_DPI=72
+Environment=EVAS_GL_NO_BLACKLIST=1
+EnvironmentFile=-/run/tizen-system-env
+ExecStart=/bin/true
+#ExecStart=/usr/bin/app_launcher -s org.tizen.ScreenMirroring-app-tv
+#Restart=always
+#RestartSec=0
+
+[Install]
+WantedBy=graphical.target

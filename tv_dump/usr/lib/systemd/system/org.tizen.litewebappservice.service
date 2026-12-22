@@ -1,0 +1,24 @@
+[Unit]
+Description=Start litewebappservice
+#After=ac.service vd_wrt_launchpad_daemon@app.service security-server.service sef.service sef_mounter.service
+#Requires=ac.service vd_wrt_launchpad_daemon@app.service security-server.service sef.service sef_mounter.service
+#Wants=comss.service
+
+After=ac.service launchpad-process-pool.service
+Requires=ac.service launchpad-process-pool.service
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.litewebappservice.server
+User=owner
+Group=users
+#Restart=always
+#RestartSec=10
+
+#ExecStart=/usr/apps/org.tizen.litewebappservice/bin/litewebappservice
+ExecStart=/usr/bin/app_launcher -f org.tizen.litewebappservice
+
+#[Install]
+#WantedBy=multi-user.target
+
+

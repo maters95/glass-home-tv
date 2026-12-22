@@ -1,0 +1,8 @@
+[Unit]
+Description=Pre-Delayed target launcher
+Requires=vdtizen-bootseq-predelayed.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo Start Pre-Delayed target; ewaiter -d /tmp/predelayed_target_start'

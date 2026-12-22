@@ -1,0 +1,8 @@
+[Unit]
+Description=Multi-Channel Speaker boot Mode Launcher
+Requires=vdtizen-bootseq-MCS-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'MCS boot Start'

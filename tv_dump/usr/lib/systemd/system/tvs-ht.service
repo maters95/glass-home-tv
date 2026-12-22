@@ -1,0 +1,11 @@
+[Unit]
+Description=Start the HT service
+DefaultDependencies=no
+ConditionPathExists=!/tmp/tvsHTServiceFlagFile
+[Service]
+User=owner
+Group=users
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/tvs-ht-service
+Restart=always

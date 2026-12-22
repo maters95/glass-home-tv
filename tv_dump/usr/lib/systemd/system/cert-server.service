@@ -1,0 +1,8 @@
+[Unit]
+Description=cert server for cert-svc managing root ssl certs
+
+[Service]
+ExecStart=/usr/bin/cert-server
+User=security_fw
+Group=security_fw
+SmackProcessLabel=System

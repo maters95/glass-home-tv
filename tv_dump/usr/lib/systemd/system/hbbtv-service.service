@@ -1,0 +1,17 @@
+
+[Unit]
+Description=Start the hbbtv service daemon
+DefaultDependencies=no
+
+[Service]
+User=owner
+Group=users
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+Type=simple
+#ExecStart=/usr/bin/hbbtv_service
+#ExecStart=/usr/bin/launch_app org.tizen.hbbtv-service
+ExecStart=/usr/bin/app_launcher -s org.tizen.hbbtv-service
+Environment=LD_USE_LOAD_BIAS=1 
+
+[Install]
+WantedBy=multi-user.target.wants

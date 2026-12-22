@@ -1,0 +1,12 @@
+[Unit]
+Description=The Wfd-manager Socket
+DefaultDependencies=no
+
+[Socket]
+ListenStream=/tmp/wfd_client_socket
+SocketMode=0777
+SmackLabelIPIn=wifi_direct_manager
+SmackLabelIPOut=wifi_direct_manager
+
+[Install]
+WantedBy=sockets.target

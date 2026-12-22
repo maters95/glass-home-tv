@@ -1,0 +1,3 @@
+[Unit]
+Description=factory production boot mode for early services
+ConditionPathExists=/tmp/FACTORY_PRODCUTION

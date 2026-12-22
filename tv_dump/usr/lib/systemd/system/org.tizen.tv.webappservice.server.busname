@@ -1,0 +1,8 @@
+[Unit]
+Description=DBUS: org.tizen.tv.webappservice
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.webappservice.server
+Service=org.tizen.webappservice.service
+AllowWorld=talk

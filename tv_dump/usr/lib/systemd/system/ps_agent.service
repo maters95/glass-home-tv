@@ -1,0 +1,17 @@
+#RPAC=BW~zeHP|Jaes{vhOQsuBmLMkh|OtkDmuORNKl~M|LoOAndKKotigJtOUlNOpIxhtnDl{kqlXhcO_huIBj}kQlznVhWJKiJORocJWmANJOAKtHDOZNShDHco]OiOFkjKymfHdM[ohomjeHtOIoglFIWKcoQnck|hgMdJinYnCJdJjmbL]KUmkglVR
+
+[Unit]
+Description=Privileged daemon
+
+[Service]
+ExecStart=/usr/apps/privileged-service/bin/ps_agent
+Restart=on-failure
+RestartSec=100ms
+Type=dbus
+ExecStartPost=/usr/bin/ewaiter -d /run/ps_agent.pid
+ExecStopPost=/usr/bin/ewaiter -r /run/ps_agent.pid
+BusName=com.safe.ps_agent
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,16 @@
+#RPAC=[lQm|]PdIyYBBm~Zwg}pR|bilhHm]OtjeHTJPoiI~I^ImJcoGkHkVHFOvJVlLkQMzLWjFh{JSm[lak|luLaj|npLZjtItKJmknqjCNViakjKajVMDNZkShuieoMhONkiCkeKdMolzJLKioJiEO~jbibhGo~JRkcHOi{Kckwn]o]jeoCMbHUNuixHhjuNColNsLxIGILLPKqIVNdlCizJfmaoujLNCMZWNLq
+[Unit]
+Description=AOT Manager Service
+ConditionPathExists=/opt/usr/home/owner/share/need_to_reaot.txt
+
+[Service]
+Type=idle
+User=root
+Group=root
+SmackProcessLabel=System
+Capabilities=cap_chown,cap_dac_override,cap_fowner=i
+SecureBits=keep-caps
+ExecStart=/usr/bin/dotnet-aot-manager
+
+[Install]
+WantedBy=default.target

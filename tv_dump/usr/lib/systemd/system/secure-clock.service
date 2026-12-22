@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the Secure Clock init instance (It need start after tzdaemon)
+Requires=security-tzdaemon.service
+After=security-tzdaemon.service
+
+[Service]
+ExecStart=/usr/bin/sc_init_instance
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

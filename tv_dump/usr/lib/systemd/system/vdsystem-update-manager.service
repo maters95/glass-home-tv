@@ -1,0 +1,14 @@
+[Unit]
+Description=VDSystem Update Manager
+After=appbinary-manager.service
+Requires=appbinary-manager.service
+
+[Service]
+User=owner
+Group=users
+Capabilities=cap_mac_admin=i
+SecureBits=keep-caps
+Type=simple
+ExecStart=/usr/bin/vdsystem-update-manager
+Restart=always
+RestartSec=86400

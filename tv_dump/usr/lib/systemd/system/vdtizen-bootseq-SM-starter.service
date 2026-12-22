@@ -1,0 +1,8 @@
+[Unit]
+Description=Screen Mirroring Mode Launcher
+Requires=vdtizen-bootseq-SM-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'Screen Mirroring Start'

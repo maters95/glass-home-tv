@@ -1,0 +1,8 @@
+[Unit]
+Description=Boot mode selector
+Requires=basic.target
+After=basic.target
+AllowIsolate=yes
+
+[Install]
+Alias=default.target

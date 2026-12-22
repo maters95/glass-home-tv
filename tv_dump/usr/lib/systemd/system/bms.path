@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for starting bms-service
+DefaultDependencies=false
+
+[Path]
+PathExists=/tmp/tvplus_ready
+PathExists=/run/user/5001/bms_ready
+PathExists=/run/.wm_ready
+PathChanged=/opt/usr/share/systemd/system/bms

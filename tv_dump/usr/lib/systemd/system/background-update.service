@@ -1,0 +1,15 @@
+#RPAC=lVK[NOeIyyfCg[{VGsqRqbHniJL|OvjFiwosnki~m]loncoGkjKtIEnvKUhMnRHzMuNemXoQixhaj~htIAk]kRI[JTMwoilJOSJAJulaoIjcnVlDn[KpHnMgOTOlowmGJqkdhEIZkVjjjbHuNlKeLfMdj}nUnBmNiYlgNPn{JvHdKCIBIzkrM[lJoemukXHghChbiSlwkBmVn[oGLrlEmxOVoeWWer 
+[Unit]
+Description=Background Update Service
+Before=package-recovery.service
+ConditionPathExists=/run/.pkgmgr_ready
+
+[Service]
+#User=app_fw
+#Group=app_fw
+#SmackProcessLabel=System
+#Capabilities=cap_chown,cap_dac_override,cap_fowner=i
+#SecureBits=keep-caps
+ExecStart=/usr/bin/background_update
+Restart=on-failure
+RestartSec=3

@@ -1,0 +1,20 @@
+[Unit]
+Description=Software Upgrade Auto Upgrade daemon
+After=deviced.service
+ConditionPathExists=!/mnt/backup/OS_UPGRADE_FLAG
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.swu.otascheduler.otascheduler
+ExecStart=/usr/bin/SWUAutoUpgrade
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Environment=DBUS_SYSTEM_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/0-system/bus;unix:path=/run/dbus/system_bus_socket
+Restart=on-failure
+#RestartPreventExitStatus=0 prevents restarting service by watchdog if it is terminated with result 0.
+RestartPreventExitStatus=0
+User=owner
+Group=users
+
+
+[Install]
+RequiredBy=swu-factory-usb-upgrade.target

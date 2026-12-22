@@ -1,0 +1,14 @@
+connect    "/usr/sbin/chat -v -s -f /opt/etc/ppp/peers/chat.connect 2> /opt/etc/ppp/logs/chat.connect.log"
+disconnect "/usr/sbin/chat -v -s -f /opt/etc/ppp/peers/chat.disconnect 2> /opt/etc/ppp/logs/chat.disconnect.log"
+#connect    "@TZ_SYS_SBIN@/chat -v -s -f @TZ_SYS_ETC@/ppp/peers/chat.connect 2> @TZ_SYS_ETC@/ppp/logs/chat.connect.log"
+#disconnect "@TZ_SYS_SBIN@/chat -v -s -f @TZ_SYS_ETC@/ppp/peers/chat.disconnect 2> @TZ_SYS_ETC@/ppp/logs/chat.disconnect.log"
+115200
+debug
+nodetach
+noauth
+user
+modem
+noipdefault
+defaultroute
+usepeerdns
+maxfail 40

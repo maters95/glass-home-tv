@@ -1,0 +1,11 @@
+[Unit]
+Description=NotificationServiceApp
+After=pushd.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -f com.samsung.tv.notification-serviceapp firstboot launch
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=This path will tell you prelaunch applications are launched
+After=org.tizen.tv.factory-service.service tvs_deamon.service context-manager.service
+
+[Path]
+PathExists=/tmp/TIMER_BOOT_mode

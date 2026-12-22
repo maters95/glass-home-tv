@@ -1,0 +1,18 @@
+[Unit]
+Description=Remote Management
+After= context-manager.service storaged.service bluetooth-frwk-service.service
+# Start if seamless connections
+ConditionPathExists=|/opt/usr/apps/org.tizen.remote-management/tmp/RMStateFile
+# Allow on-demand DBus start triggered by UI
+ConditionPathExists=|/tmp/rmDaemonRun
+
+[Service]
+Type=dbus
+BusName=org.tizen.GDBus.RemoteManagement
+Environment="DISPLAY=:0"
+ExecStart=/usr/bin/rmdemon
+ExecStartPost=/bin/rm -f /tmp/rmDaemonRun
+Restart=no
+
+[Install]
+WantedBy=starter.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=app2sd server
+
+[Service]
+SmackProcessLabel=System
+ExecStartPre=-/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-mod.ko
+ExecStartPre=-/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-crypt.ko
+ExecStart=/bin/app2sd-server
+CapabilityBoundingSet=~CAP_MAC_OVERRIDE

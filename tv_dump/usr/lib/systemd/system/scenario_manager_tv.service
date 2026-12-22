@@ -1,0 +1,8 @@
+#RPAC=~GqiYdM]YugDhui_cJe[vaCprwBMOIHH}otkfmujsNkh_I^iMocOdKHjTiGOuNvHOoshyMVKDiyNPHzMak~iViBJ^JsHYOvLujihIOQNaJWlANIJaOuHGJyoShkhBK|knKMifNEJGi_M[KvJHOYhVKDHcmBikjYHVOsK~MUJajtj]KYLdjQibhAKSLQNGkMkCNlLFhooQHwMwOnhpjvhcmFlCHkLWoWJBMnMXOE{NNY
+
+[Unit]
+Description=scenario_manager_tv
+
+[Service]
+ExecStart=/usr/bin/scenario-mgr-tv
+Restart=on-failure

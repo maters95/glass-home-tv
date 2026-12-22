@@ -1,0 +1,17 @@
+[Unit]
+Description=Start com.samsung.tv.coss service
+After=tmp.mount
+ConditionPathExists=/run/.wm_ready
+
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/coss-service.sh
+#ExecStart=/usr/bin/launch_app com.samsung.tv.coss
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

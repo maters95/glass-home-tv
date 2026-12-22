@@ -1,0 +1,17 @@
+#Some clues regarding systemd can be found here: http://www.freedesktop.org/software/systemd/man/systemd.html
+[Unit]
+Description=Software Upgrade Core TV daemon
+Requisite=swu-verifier-tv.service deviced.service
+After=swu-verifier-tv.service deviced.service
+ConditionPathExists=!/mnt/backup/OS_UPGRADE_FLAG
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/SWUCoreTV --idle-timeout 30
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Environment=DBUS_SYSTEM_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/0-system/bus;unix:path=/run/dbus/system_bus_socket
+Restart=no
+
+
+[Install]
+RequiredBy=swu-factory-usb-upgrade.target

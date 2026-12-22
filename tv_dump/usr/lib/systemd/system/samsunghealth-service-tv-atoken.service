@@ -1,0 +1,19 @@
+[Unit]
+Description=samsung health sevice for renew access token
+DefaultDependencies=no
+ConditionPathExists=!/opt/usr/share/systemd/system/samsunghealth-service-tv
+ConditionPathExists=/opt/usr/apps/com.samsung.tv.samsung-health
+ConditionPathExists=/tmp/launch_samsunghealth-service-tv
+
+[Service]
+User=owner
+Group=users
+Type=simple
+Environment="CMD=renew"
+Environment="VAL=atoken"
+EnvironmentFile=-/tmp/launch_samsunghealth-service-tv
+ExecStart=/usr/bin/app_launcher -s samsunghealth-service-tv $CMD $VAL
+
+[Install]
+WantedBy=multi-user.target
+

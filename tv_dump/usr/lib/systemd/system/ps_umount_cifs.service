@@ -1,0 +1,15 @@
+#RPAC=ag~[ULqelgEHRCraAzZVaBPS{blMiim^JWOfLtOSKhI]H|mlnBogJjjWMdnvKVIMjrlZiUNdm[JqhYLAj}LVICo|OQMYoTiVkjlinRnAkVMBNhOaOvlEoZoRIdiAn|OIKDJkkKMCLNOzOCinOJJqkcmBhmnajSmYnZo]mhkbkjJ~JJiAo~KQIGNQh{iIjTnakoMdhSnbhUisoNMPOtnNsp
+
+[Unit]
+Description=Privileged umount daemon for samba
+Requires=ps_agent.target
+After=ps_agent.target
+
+[Service]
+ExecStart=/bin/true
+ExecStop=/bin/true
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target ps_agent.target
+

@@ -1,0 +1,13 @@
+#RPAC=CHOGrQDitlFANN[wN^qR[bhMIKH}junDlUJsnjl}l_IloCoFOJkUlgNVktmlNqlYItkemZnsl{mCK|IUmaK]Nph{ntIUjHmHJpNAjthAkJNBNuIDoZopMhhGjuiLjOnvJNMDI_hZkkNONHlwogMCHGMDOViGOZjXmXIAozJ[J~LAkAkbhGKTI[mhkwWyLw
+[Unit]
+Description=Common Interface daemon
+DefaultDependencies=no
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=root
+Group=root
+OOMScoreAdjust=-1000
+ExecStart=/usr/bin/ci-daemon
+Type=simple
+Restart=on-failure

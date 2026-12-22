@@ -1,0 +1,7 @@
+[Unit]
+Description=Launch dlogutil service
+After=vddebugmenu.service
+
+[Path]
+PathExists=/tmp/fb_insmod_done
+Unit=dlogutil.service

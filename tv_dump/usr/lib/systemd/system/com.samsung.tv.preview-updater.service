@@ -1,0 +1,14 @@
+[Unit]
+Description=Start com.samsung.tv.preview-updater service
+After=vd-sc-client.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/preview-updater.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

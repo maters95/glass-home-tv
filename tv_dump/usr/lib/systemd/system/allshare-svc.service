@@ -1,0 +1,13 @@
+[Unit]
+Description=AllShare Service
+Before=viola.service
+
+[Service]
+ExecStart=/usr/bin/allshare-svc
+Type=simple
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=starter.target.wants

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for starting happycast-service
+DefaultDependencies=false
+
+[Path]
+PathChanged=/opt/usr/apps/CSZ7AKfkDZ
+PathChanged=/opt/usr/share/systemd/system/happycast-service
+

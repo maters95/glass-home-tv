@@ -1,0 +1,6 @@
+[Unit]
+Description=delayed target for Hawk-P
+
+[Timer]
+OnActiveSec=5
+Unit=vdtizen-bootseq-delayed.service

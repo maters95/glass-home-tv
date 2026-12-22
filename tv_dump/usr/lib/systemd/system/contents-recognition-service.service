@@ -1,0 +1,14 @@
+[Unit]
+Description=Start the contents analysis service
+After=dbus.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/contents-recognition-service &
+Restart=always
+RestartSec=0
+
+[Install]
+WantedBy=multi-user.target.wants
+WantedBy=vdtizen-bootseq-delayed.target.wants

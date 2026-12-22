@@ -1,0 +1,18 @@
+[Unit]
+Description=Start com.samsung.tv.multiscreen service
+ConditionPathExists=!/home/owner/share/multiviewnotsupport
+ConditionPathExists=!/tmp/multiview_disable_preloading
+
+[Service]
+Type=simple
+User=owner
+Group=users
+#ExecStart=/usr/bin/launch_app com.samsung.tv.multiscreen launchstyle background
+#ExecStart=/usr/bin/multiscreenstart.sh
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.multiscreen launchstyle background __LAUNCH_APP_MODE__ SYNC
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+WantedBy=vdtizen-bootseq-PNP-after.target

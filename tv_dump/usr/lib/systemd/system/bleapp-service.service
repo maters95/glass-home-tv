@@ -1,0 +1,13 @@
+[Unit]
+Description=Bluetooth Low Energy
+After= bluetooth-frwk-service.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/bin/sh -c /usr/apps/org.tizen.bleapp/bin/fms_bleapp_launch.sh
+Restart=always
+RestartSec=2
+RestartPreventExitStatus=0
+[Install]
+WantedBy=multi-user.target vdtizen-bootseq-SM-starter.target vdtizen-bootseq-PNP-sysinit.target

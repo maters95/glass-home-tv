@@ -1,0 +1,9 @@
+[Unit]
+Description=Start the ondevice-voice
+ConditionPathExists=/tmp/AFTER_PRODUCTION
+ConditionPathExists=!/opt/usr/share/systemd/system/com.samsung.tv.ondevice-voice
+
+[Service]
+User=owner
+Group=users
+ExecStart = /usr/bin/app_launcher -s com.samsung.tv.ondevice-voice 

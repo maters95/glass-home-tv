@@ -1,0 +1,6 @@
+[Unit]
+Description=Path Activation for HybridAOTManager
+
+[Path]
+PathExistsGlob=/tmp/hybridAOT/\[App*
+Unit=com.samsung.tv.hybrid-aot-manager.service

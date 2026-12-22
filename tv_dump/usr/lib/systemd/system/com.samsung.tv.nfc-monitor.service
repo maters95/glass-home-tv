@@ -1,0 +1,15 @@
+[Unit]
+Description=NFC Monitor
+After=bluetooth-frwk-service.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/apps/com.samsung.tv.nfc-monitor/bin/nfc-monitor
+Restart=always
+RestartSec=2
+RestartPreventExitStatus=125
+
+[Install]
+WantedBy=sysinit.target

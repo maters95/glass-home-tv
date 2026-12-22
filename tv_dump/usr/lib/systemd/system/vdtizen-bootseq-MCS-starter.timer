@@ -1,0 +1,6 @@
+[Unit]
+Description=MCS start target timer
+
+[Timer]
+OnActiveSec=3
+Unit=vdtizen-bootseq-MCS-starter.path

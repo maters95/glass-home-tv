@@ -1,0 +1,16 @@
+[Unit]
+Description=Media controller
+Wants=wait-mount@opt-usr.service
+After=wait-mount@opt-usr.service
+
+[Service]
+User=multimedia_fw
+Group=multimedia_fw
+SmackProcessLabel=System
+ExecStart=/usr/bin/mediacontroller
+Restart=on-failure
+RestartSec=0
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

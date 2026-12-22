@@ -1,0 +1,161 @@
+#!/bin/sh
+# tiz0wn rollback - put the vendor carrier back, verified.
+#
+# Invoked by the setup (from a trigger) or by hand as root. Reads the run
+# manifest, verifies the backup before disarming the hook or writing, restores
+# the backed-up blocks, and verifies the restore again after writing.
+set -u
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 022
+
+prefix_only=0
+if [ "${1:-}" = '--prefix-only' ]; then
+    prefix_only=1
+    shift
+fi
+RUN=${1:-}
+[ -n "$RUN" ] && [ "$#" -eq 1 ] || {
+    printf 'usage: rollback.sh [--prefix-only] <run-dir>\n' >&2
+    exit 64
+}
+[ -d "$RUN" ] || { printf 'rollback: no such run dir: %s\n' "$RUN" >&2; exit 66; }
+
+MAN="$RUN/manifest.json"
+BACK="$RUN/backup"
+D=${TIZ0WN_DIR:-/opt/usr/share/tvroot}
+
+[ -f "$MAN" ] || { printf 'rollback: missing manifest\n' >&2; exit 66; }
+[ -d "$BACK" ] || { printf 'rollback: missing backup\n' >&2; exit 66; }
+
+# The manifest is pretty-printed, so each key sits on its own line. Match the
+# quoted key exactly and ignore surrounding indentation.
+json_str() { sed -n "s/^ *\"$1\": *\"\([^\"]*\)\".*/\1/p" "$MAN" | head -n 1; }
+json_num() { sed -n "s/^ *\"$1\": *\([^,}]*\).*/\1/p" "$MAN" | head -n 1 | sed 's/ *$//'; }
+
+dev=$(json_str device)
+block=$(json_num carrier_block)
+blocks=$(json_num window_blocks)
+want=$(json_str carrier_sha256)
+window_want=$(json_str window_sha256)
+len=$(json_num carrier_len)
+
+bad() { printf 'manifest: %s %s\n' "$1" "$2" >&2; exit 65; }
+hash64() {
+    case "$2" in *[!0123456789abcdef]*) bad "$1" 'must be 64 lowercase hex characters' ;; esac
+    [ "${#2}" -eq 64 ] || bad "$1" 'must be 64 lowercase hex characters'
+}
+positive() {
+    case "$2" in ''|*[!0-9]*) bad "$1" 'must be a positive decimal integer' ;; esac
+    [ -n "$(printf '%s' "$2" | sed 's/^0*//')" ] || bad "$1" 'must be positive'
+}
+check_manifest() {
+    case "$dev" in
+        /dev/mmcblk0p*)
+            suffix=${dev#/dev/mmcblk0p}
+            case "$suffix" in ''|*[!0-9]*) bad device 'invalid path' ;; esac
+            ;;
+        /w/*.img)
+            name=${dev#/w/}
+            name=${name%.img}
+            case "$name" in ''|*[!A-Za-z0-9._-]*) bad device 'invalid path' ;; esac
+            ;;
+        *) bad device 'invalid path' ;;
+    esac
+    [ ! -L "$dev" ] || bad device 'must not be a symlink'
+    positive carrier_block "$block"
+    positive window_blocks "$blocks"
+    positive carrier_len "$len"
+    block=$(printf '%s' "$block" | sed 's/^0*//')
+    blocks=$(printf '%s' "$blocks" | sed 's/^0*//')
+    len=$(printf '%s' "$len" | sed 's/^0*//')
+    [ "${#block}" -le 10 ] && [ "$block" -le 2147483647 ] ||
+        bad carrier_block 'must be 1..2147483647'
+    case "$blocks" in 1|2) : ;; *) bad window_blocks 'must be 1..2' ;; esac
+    [ "${#len}" -le 4 ] && [ "$len" -le 1024 ] && [ "$len" -le "$((blocks * 512))" ] ||
+        bad carrier_len 'must be 1..1024 and fit window_blocks'
+    hash64 carrier_sha256 "$want"
+    if [ -n "$window_want" ] || grep -q '^ *"window_sha256":' "$MAN"; then
+        hash64 window_sha256 "$window_want"
+    fi
+}
+check_manifest
+
+# Preflight the complete backup before disarming or touching the device.
+count=0
+while [ "$count" -lt "$blocks" ]; do
+    n=$(printf '%03d' "$count")
+    part="$BACK/block-$n.bin"
+    [ ! -L "$part" ] || { printf 'rollback: symlink backup %s\n' "$part" >&2; exit 66; }
+    [ -f "$part" ] || { printf 'rollback: missing or non-regular backup %s\n' "$part" >&2; exit 66; }
+    size=$(wc -c <"$part" 2>/dev/null) || { printf 'rollback: cannot read backup %s\n' "$part" >&2; exit 1; }
+    [ "$size" -eq 512 ] || { printf 'rollback: backup size mismatch for %s (got %d want 512)\n' "$part" "$size" >&2; exit 1; }
+    count=$((count + 1))
+done
+count=0
+for part in "$BACK"/block-*.bin; do
+    if [ -e "$part" ] || [ -L "$part" ]; then
+        count=$((count + 1))
+    fi
+done
+[ "$count" -eq "$blocks" ] || { printf 'rollback: backup block count mismatch (got %s want %s)\n' "$count" "$blocks" >&2; exit 1; }
+[ "$len" -gt 0 ] && [ "$len" -le "$((blocks * 512))" ] || { printf 'rollback: backup carrier length out of range\n' >&2; exit 1; }
+
+preflight=$(mktemp "${TMPDIR:-/tmp}/tiz0wn-rollback.XXXXXX" 2>/dev/null) || { printf 'rollback: cannot stage backup\n' >&2; exit 1; }
+trap 'rm -f "$preflight"' 0
+trap 'exit 1' HUP INT TERM
+count=0
+while [ "$count" -lt "$blocks" ]; do
+    n=$(printf '%03d' "$count")
+    part="$BACK/block-$n.bin"
+    (cat "$part" >>"$preflight") 2>/dev/null || { printf 'rollback: cannot stage backup\n' >&2; exit 1; }
+    count=$((count + 1))
+done
+got=$(head -c "$len" "$preflight" 2>/dev/null | sha256sum 2>/dev/null | cut -d' ' -f1)
+[ "$got" = "$want" ] || { printf 'rollback: backup hash mismatch (got %s want %s)\n' "$got" "$want" >&2; exit 1; }
+if [ -z "$window_want" ]; then
+    [ "$prefix_only" -eq 1 ] || bad window_sha256 'missing (use --prefix-only for old manifests)'
+else
+    got=$(sha256sum "$preflight" 2>/dev/null | cut -d' ' -f1)
+    [ "$got" = "$window_want" ] || { printf 'rollback: backup window hash mismatch (got %s want %s)\n' "$got" "$window_want" >&2; exit 1; }
+fi
+rm -f "$preflight"
+trap - 0 HUP INT TERM
+
+# Disarm after successful preflight: a partial restore must not run next boot.
+rm -f "$D/enable" 2>/dev/null || true
+
+skip=$((block))
+count=0
+while [ "$count" -lt "$blocks" ]; do
+    n=$(printf '%03d' "$count")
+    part="$BACK/block-$n.bin"
+    [ -f "$part" ] || { printf 'rollback: missing %s\n' "$part" >&2; exit 66; }
+    if ! dd if="$part" of="$dev" bs=512 seek=$((skip + count)) conv=notrunc 2>/dev/null; then
+        printf 'rollback: dd failed at block %s\n' "$((skip + count))" >&2
+        exit 1
+    fi
+    count=$((count + 1))
+done
+
+sync 2>/dev/null || true
+# Without dropping caches the fs serves the old page and the check below lies.
+echo 3 >/proc/sys/vm/drop_caches 2>/dev/null || true
+
+# Verify: re-read the window and compare the carrier bytes at its offset.
+tmp="$RUN/verify.bin"
+dd if="$dev" bs=512 skip="$skip" count="$blocks" of="$tmp" 2>/dev/null || exit 1
+# The carrier may not start on a block boundary inside the window: the window
+# starts at the carrier's own block by construction, so offset 0 is correct.
+got=$(head -c "$len" "$tmp" | sha256sum 2>/dev/null | cut -d' ' -f1)
+rm -f "$tmp"
+
+if [ "$got" = "$want" ]; then
+    printf 'rollback: carrier restored and verified (%s)\n' "$want"
+    printf '%s rollback ok %s\n' \
+        "$(date -u '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || echo unknown)" "$want" >>"$RUN/log" 2>/dev/null || true
+    exit 0
+fi
+
+printf 'rollback: verification FAILED (got %s want %s)\n' "$got" "$want" >&2
+exit 1

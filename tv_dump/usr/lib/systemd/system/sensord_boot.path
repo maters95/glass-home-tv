@@ -1,0 +1,7 @@
+[Unit]
+Description=Launch sensord on boottime
+DefaultDependencies=no
+
+[Path]
+PathExists=/proc/2kframe
+Unit=sensord.service

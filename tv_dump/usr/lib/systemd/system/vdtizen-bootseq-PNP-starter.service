@@ -1,0 +1,8 @@
+[Unit]
+Description=PNP boot Mode Launcher
+Requires=vdtizen-bootseq-PNP-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'PNP boot Start'

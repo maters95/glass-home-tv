@@ -1,0 +1,17 @@
+#RPAC=dHCdIYYvaCP[woipRRBlmLjI]NTKDMuOQJil~L~mmJaJdKhKVMEjTnWmLnPMZlwoDL[jsIxmAO~LwIAN}kQlzOvhtjHlkOpJCKtmbOinCoULeJZOSmvifnFJLocmcn{kdiVmXNhkMjlJrjSogiZndjAkUKZl]Iyhcj{kZJ]KTnHIei]oTlEIlodKBkSkcLZLcLniRnkWZqI
+
+[Unit]
+Description=Device Tracker
+Requires=issue_report_agent.service
+After=dbus.service issue_report_agent.service
+
+[Service]
+Type=simple
+ExecStart=/bin/devicetracker
+Restart=always
+RestartSec=2
+StandardOutput=tty
+TTYPath=/dev/console
+
+[Install]
+WantedBy=multi-user.target

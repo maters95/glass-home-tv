@@ -1,0 +1,17 @@
+#RPAC=Pkrg{udh{DK]CR[wO_qrUcInHjh~kTjEIwjsokM}l~ImkCnenkoTiEkTjVMokPmyHvKeIZkrm{IaJ]HUmAo]ORhZKULtjJhKoQjcnvIaNknBoVHGkxorHSMaN~JiomHdowmChekjOblnjuJPoEKBHehVo]nrOsM~IFnFKfn~k]KEN]KrIyOqHUhnjFMvoxhgMvmEHMKcOVOro]Mbm{kfHWIdnwNGhmM{oomFMvlclRMCIClGMJJ^MyAAAK
+
+[Unit]
+Description=sp-kpi service
+Requires=dbus.service
+After=dbus.service factory-init.service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c '/usr/bin/awaiter 0.1 /tmp/smack_early_ready; /usr/bin/sp-kpi'
+Restart=no
+User=root
+Group=root
+
+[Install]
+WantedBy=sysinit.target

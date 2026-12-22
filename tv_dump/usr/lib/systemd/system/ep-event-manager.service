@@ -1,0 +1,15 @@
+[Unit]
+Description=Start the ep-event-manager daemon
+After=dbus.service vconf-setup.service factory-init.service
+DefaultDependencies=no
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+Environment=TIZEN_CURSOR_ENABLE=1
+ExecStart=/usr/apps/ep-event-manager/bin/ep-event-manager
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

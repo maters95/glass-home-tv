@@ -1,0 +1,2 @@
+dtv-testframework system::use_internet rw----
+system::use_internet dtv-testframework rw----

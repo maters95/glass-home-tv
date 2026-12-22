@@ -1,0 +1,7 @@
+[Unit]
+Description=Launch dlogutil service
+After=vddebugmenu.service
+
+[Timer]
+OnBootSec=30sec
+Unit=dlogutil.service

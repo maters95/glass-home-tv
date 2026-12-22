@@ -1,0 +1,15 @@
+[Unit]
+Description=Daemon for SES(Samsung Experience Service)
+After=app_ready.service com.samsung.tv.built-in-app-upgrader.power-on.service
+Requires=app_ready.service
+
+[Service]
+User=owner
+Group=users
+Type=notify
+SmackProcessLabel=System
+ExecStart=/usr/bin/sesd
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

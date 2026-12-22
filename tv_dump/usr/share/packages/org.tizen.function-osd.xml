@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns="http://tizen.org/ns/packages" package="org.tizen.function-osd" version="0.2.0" api-version="3.0" install-location="internal-only" type="rpm" readonly="true" preload="true" removable="false">
+	<label>function-osd</label>
+	<author email="juyong.li@samsung.com" href="www.samsung.com">DTV BP Team</author>
+	<description>function-osd</description>
+	<ui-application appid="org.tizen.function-osd" exec="/usr/apps/org.tizen.function-osd/bin/function-osd" nodisplay="false" multiple="false" type="capp" taskmanage="true" process-pool="true">
+		<label>function-osd</label>
+		<icon>org.tizen.function-osd.png</icon>
+		<metadata key="http://developer.samsung.com/tizen/metadata/noautoraise"/>
+		<metadata key="http://developer.samsung.com/tizen/metadata/support-aod-rotation" value="landscape|portrait"/>
+	</ui-application>
+	<privileges>
+		<privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+		<privilege>http://tizen.org/privilege/window.priority.set</privilege>
+		<privilege>http://tizen.org/privilege/keygrab</privilege>
+		<privilege>http://tizen.org/privilege/recorder</privilege>
+	</privileges>
+	<app-context appid="org.tizen.function-osd" ui-type="partial">
+		<app-context-rule>
+			<source selector="key">XF86More</source>
+			<condition selector="context" operator="not">tv</condition>
+			<target selector="app" request="launch" args="type:full context:other">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86More</source>
+			<condition selector="app" state="run">org.tizen.wizard</condition>
+			<target selector="app" request="launch" args="type:full context:other">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86More</source>
+			<condition selector="app" state="run">org.tizen.channel-manager</condition>
+			<target selector="app" request="launch" args="type:full context:tv">org.tizen.function-osd</target>
+		</app-context-rule>	
+		<app-context-rule>
+			<source selector="key">XF86NumberPad</source>
+			<condition selector="context">tv</condition>
+			<target selector="app" request="launch" args="type:full context:tv">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86NumberPad</source>
+			<condition selector="context" operator="not">tv</condition>
+			<target selector="app" request="launch" args="type:full context:other">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PlayBack</source>
+			<condition selector="context">tv</condition>
+			<condition selector="app" operator="not" state="run">org.tizen.pvrrecorder</condition>
+			<condition selector="app_type" operator="not" state="run">webapp</condition>
+			<target selector="app" request="launch" args="type:playback">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PlayBack</source>
+			<condition selector="app" state="run">org.tizen.RVUCApp</condition>
+			<target selector="app" request="launch" args="type:playback">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PlayBack</source>
+			<condition selector="app_type" state="run">webapp</condition>
+			<condition selector="context" operator="not">tv</condition>
+			<target selector="app" request="launch" args="type:playback">org.tizen.function-osd</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86Color</source>
+			<condition selector="context" operator="not">tv</condition>
+			<target selector="app" request="launch" args="type:OPT_DEFAULT">org.tizen.function-osd</target>
+		</app-context-rule>
+	</app-context>
+</manifest>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Start comss
+Requires=org.tizen.tv.factory-service.service
+After=net-config.service connman.service ac.service org.tizen.tv.factory-service.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -f comss
+#Restart=always
+RestartSec=20
+
+#[Install]
+#WantedBy=tizen-middleware.target

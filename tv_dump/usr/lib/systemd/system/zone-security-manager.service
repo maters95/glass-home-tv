@@ -1,0 +1,17 @@
+#RPAC=X]S]PeIWAWcobZwJtQRzBMNHJm^KWOGHuOpJkL~m^lOJBjenJkVmeoVKTMooRmXLwKGH{ksMZhAK~lUiao~JRMzKwHwojHJnpkaKwIcKKKanumEJZKQHLKAOnilKCoDoIHGmLJiJsnjOijUjtJBmJnAjfjsOPl]m|lEOtLzKskWKpJCLnNUitoJjZkdjKMBlbHChSLTncNCnPIBMhHdlgkRJAkdi^jyNhmBL[HgLSGGkme{
+[Unit]
+Description=Zone Security Manager Service Daemon
+After=dlogutil.service zone-manager.service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+#EnvironmentFile=/run/tizen-mobile-ui
+ExecStart=/zone/bin/zone-security-manager
+Restart=always
+RestartSec=5
+#StandardOutput=tty
+#TTYPath=/dev/console
+
+[Install]
+WantedBy=sysinit.target

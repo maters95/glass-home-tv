@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the csf content engine service
+
+[Service]
+Type=dbus
+BusName=com.tizen.csf.engine
+User=owner
+Group=users
+ExecStart=/usr/bin/csf-content-engine
+Restart=always
+
+[Install]
+WantedBy=delayed.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=idle target launcher
+Requires=vdtizen-bootseq-idle.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo Start idle target; ewaiter -d /tmp/idle_target_start'

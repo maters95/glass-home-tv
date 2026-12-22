@@ -1,0 +1,15 @@
+[Unit]
+Description=USB Sync Display Solution
+After=dbus.service dbus.socket deviced.service buxton2.service
+
+[Service]
+Type=simple
+Environment="DISPLAY=:0"
+ExecStart=/usr/bin/usdmanagerlauncher
+Restart=always
+RestartSec=2
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-idle.target

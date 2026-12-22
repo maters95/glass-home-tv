@@ -1,0 +1,8 @@
+[Unit]
+Description=This path will tell you prelaunch applications are launched
+
+[Path]
+#PathExists=/tmp/tvs_ready
+#PathExists=/tmp/cb_show
+PathExists=/tmp/firstscreen_ready
+

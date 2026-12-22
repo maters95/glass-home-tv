@@ -1,0 +1,16 @@
+[Unit]
+Description=Start contents information service
+Requires=dbus.service
+After=tvs_deamon.service dbus.service
+
+[Service]
+##2015.11.16 Requested by j-zero.hwang(SWC)
+#Type=dbus
+#BusName=samsung.tizen.CisApi
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/cis
+Restart=on-failure
+RestartSec=90
+

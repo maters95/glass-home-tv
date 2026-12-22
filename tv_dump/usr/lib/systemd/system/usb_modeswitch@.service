@@ -1,0 +1,8 @@
+#RPAC=n_TIfSbiEiR~nbFC{wKZpRTBhMihH]nWNemVnRnKl|L}LmJcoEKHKVLeoUNwLoKSL[IuKel{JrmzhbO|LTmAO]Nqh[otIuoJIioPkAkUlAJIjaNwiDk{kpIPIBo]kIKSMDnAkJMok[OCMoKMKvOlJclRjaOPnPKQm~i|HfO]K]oEKeJGlHLRMfLcMLoJkfO]LDmoIGh]KQNtiPkimFHDC|uN
+
+[Unit]
+Description=USB_ModeSwitch
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/usb_modeswitch_dispatcher --switch-systemd %I

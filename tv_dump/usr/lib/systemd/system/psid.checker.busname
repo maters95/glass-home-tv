@@ -1,0 +1,11 @@
+[Unit] 
+Description=DBUS1: psid.checker
+Documentation=man:systemd 
+[BusName]
+Name=psid.checker
+Service=psid-checker.service
+AllowWorld=talk
+
+#INSTANT-ON
+#NET-CONNECT-DNS
+#vconf=db/menu/smart_hub/homedatacontrol/defaultdisclaimeragree

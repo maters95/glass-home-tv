@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the com.samsung.ep-plateau-agent service
+After=dbus.service tvs_deamon.service vconf-setup.service deviced.service factory-init.service ac.service
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+ExecStart=/usr/bin/app_launcher -s com.samsung.ep-plateau-agent
+User=owner
+Group=users
+
+[Install]
+WantedBy=basic.target
+

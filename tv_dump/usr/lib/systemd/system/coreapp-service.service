@@ -1,0 +1,15 @@
+[Unit]
+Description=coreapp-service
+After=context-manager.service
+After=dbus.service buxton2.service tvs_deamon.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+Restart=always
+RestartSec=2
+ExecStart=/usr/bin/coreapp-service
+
+[Install]
+WantedBy=starter.target

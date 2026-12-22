@@ -1,0 +1,12 @@
+[Unit]
+Description=Bluetooth App
+After=bluetooth-frwk-service.service systemd-udevd.service dbus.service
+
+[Service]
+User=owner
+Group=users
+Restart=on-failure
+RestartSec=5
+ExecStart=/bin/sh -c /usr/apps/org.tizen.btapp/bin/btapp_launch.sh
+[Install]
+WantedBy=starter.target

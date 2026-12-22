@@ -1,0 +1,8 @@
+[Unit]
+Description=Start the TrustZone daemon
+DefaultDependencies=false
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/tzdaemon
+Restart=always

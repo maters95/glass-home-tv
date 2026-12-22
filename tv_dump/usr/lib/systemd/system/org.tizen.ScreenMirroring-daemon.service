@@ -1,0 +1,22 @@
+[Unit]
+Description=Start TV viewer
+Before=graphical.target
+After=dbus.service wfd-manager.service wpa_supplicant.service ac.service ac.socket display-manager.service tbm-drm-auth.service
+
+[Service]
+User=owner
+Group=users
+Environment=DISPLAY=:0
+Environment=ELM_SCALE=2.0
+Environment=ECORE_IMF_MODULE=isf
+Environment=ELM_ENGINE=gl
+Environment=ELM_FINGER_SIZE=0
+Environment=EVAS_FONT_DPI=72
+Environment=EVAS_GL_NO_BLACKLIST=1
+ExecStart=/usr/bin/app_launcher -s org.tizen.ScreenMirroring-daemon
+
+
+[Install]
+WantedBy=graphical.target
+WantedBy=multi-user.target
+

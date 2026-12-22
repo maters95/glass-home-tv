@@ -1,0 +1,17 @@
+[Unit]
+Description=Start the canalysis
+After=dbus.service
+DefaultDependencies=no
+ConditionPathExists=!/opt/usr/share/systemd/system/canalysis-daemon
+
+[Service]
+User=owner
+Group=users
+Type=simple
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/com.samsung.tv.canalysis-service/lib
+ExecStart=/opt/usr/apps/com.samsung.tv.canalysis-service/bin/canalysis-daemon
+Restart=always
+
+[Install]
+WantedBy=multi-user.target.wants
+WantedBy=vdtizen-bootseq-PNP-starter.target.wants

@@ -1,0 +1,19 @@
+#RPAC=XO~VGEhwgrANr[ve~PSqChMmHI_JVKgmWJpNIH_i_iOjAKeOJjTmdnVnThOOsmXITKGH{jQl[MaO|MVlaO}ORmzJWIvnJhjnqnbjviakHkcOviGk[KQLIMajoOjNmICNjKTHwm|ooKkKzOUNbHchmjgJJOVKgI^mpOCOKI|JqiEO_JsIgkRIziHouobOmIgMqjCLuIpnMiQOriscxav
+
+[Unit]
+Description=Software Upgrade Standalone TV daemon
+After=storaged.service
+Requires=storaged.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/systemctl start vddebugmenu.service
+ExecStartPre=/usr/bin/systemctl restart org.tizen.tv.automation-service.path
+ExecStart=/usr/bin/SWUStandalone.sh
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Environment=DBUS_SYSTEM_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/0-system/bus;unix:path=/run/dbus/system_bus_socket
+Environment=DISPLAY=:0
+#Restart=on-failure
+
+[Install]
+WantedBy=swu-standalone.target

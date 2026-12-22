@@ -1,0 +1,31 @@
+#
+#  Systemd script to Launch AMD Session agent
+#
+
+[Unit]
+Description=Start the USER Access Control Agent
+DefaultDependencies=no
+After=tizen-generate-env.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+SmackProcessLabel=System::Privileged
+EnvironmentFile=/run/tizen-mobile-env
+Environment=XDG_RUNTIME_DIR=/run/user/5001
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Environment=LD_USE_LOAD_BIAS=1
+Slice=user-5001.slice
+Capabilities=cap_sys_admin,cap_mac_admin,cap_mac_override,cap_setgid=eip
+SecureBits=keep-caps
+Type=forking
+ExecStartPre=-/usr/bin/mkdir -p /run/aul/daemons/5001
+ExecStartPre=-/usr/bin/chmod 0777 /run/aul/daemons/5001
+ExecStartPre=-/usr/bin/mkdir -p /run/aul/apps/5001
+ExecStartPre=-/usr/bin/chmod 0700 /run/aul/apps/5001
+ExecStartPre=-/usr/bin/mkdir -p /run/aul/dbspace/5001
+ExecStartPre=-/usr/bin/chmod 0701 /run/aul/dbspace/5001
+ExecStart=/bin/sh -c '/usr/bin/launchpad-process-pool.sh'
+PIDFile=/run/user/5001/.launchpad.pid
+Restart=always

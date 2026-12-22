@@ -1,0 +1,11 @@
+[Unit]
+Description=Start Cloud Server Agent Service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/launch_app com.samsung.tv.csa mode init
+
+[Install]
+WantedBy=multi-user.target

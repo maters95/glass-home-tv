@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for starting multi-assistant-service
+DefaultDependencies=false
+
+
+[Path]
+PathExists=/home/owner/share/.voice/voice_app_enable
+

@@ -1,0 +1,16 @@
+[Unit]
+Description=com.samsung.tv.audio-share
+ConditionPathExists=/tmp/AFTER_PRODUCTION
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.ffaudio
+ExecStart=/usr/apps/com.samsung.tv.audio-share/bin/audio-share
+RestartSec=5
+Restart=always
+User=owner
+Group=users
+SupplementaryGroups=soundpath
+
+[Install]
+WantedBy=multi-user.target.wants

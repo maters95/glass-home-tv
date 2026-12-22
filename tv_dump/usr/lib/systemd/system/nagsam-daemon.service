@@ -1,0 +1,18 @@
+#RPAC=DOTHdhTCwaMN[WJVpr[clLmji]nWOeivOpnhM|I]iNNaNgjJkUhfoWnThmOQMzHUJel{JRlyMan}IWIck}jRHZjvlUoHIKjqjaJTiAnJKBjuidNzJql]OeouNnOdLDoqibM]mzoHHMoHMeJKkcl[keOzkWocI|LRkbkIi]O~kTOJmDH]jvigiMOGnbjpncHzHCLMLqn~JH~v  
+[Unit]
+Description=NagSam Middleware daemon
+
+DefaultDependencies=no
+
+[Service]
+User=root
+Group=root
+ExecStartPost=-/bin/sh -c '/usr/bin/find /opt/usr/apps/org.tizen.nagsam/op -exec /usr/bin/chsmack -a "System::Shared" "{}" \;'
+ExecStartPost=-/bin/sh -c '/usr/bin/find /opt/usr/apps/org.tizen.nagsam/op -type d -exec /usr/bin/chsmack -t "{}" \;'
+ExecStart=/usr/bin/nagsam-daemon
+Type=simple
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target
+

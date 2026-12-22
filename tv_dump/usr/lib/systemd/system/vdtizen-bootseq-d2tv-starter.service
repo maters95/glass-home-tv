@@ -1,0 +1,10 @@
+[Unit]
+Description=D2TV Starter Launcher
+ConditionPathExists=/tmp/d2tv_mode
+Requires=net-config.service connman.service vdtizen-bootseq-d2tv-starter.target
+After=net-config.service connman.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'D2TV Start'

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns="http://tizen.org/ns/packages" package="org.tizen.5-way-function" version="2.0.0" api-version="5.0" install-location="internal-only" type="rpm" readonly="true" preload="true" removable="false">
+	<label>TV App DualView</label>
+	<author email="xxx@samsung.com" href="www.samsung.com">XXX</author>
+	<description>TV App DualView</description>
+	<ui-application appid="org.tizen.5-way-function" exec="/usr/apps/org.tizen.5-way-function/bin/5-way-function" nodisplay="false" multiple="false" type="capp" taskmanage="true">
+		<label>TV App DualView</label>
+		<icon/>
+		<metadata key="vip_app" value="1"/>
+		<metadata key="http://developer.samsung.com/tizen/metadata/support-aod-rotation" value="landscape|portrait"/>
+	</ui-application>
+	<privileges>
+    <privilege>http://tizen.org/privilege/keygrab</privilege>
+	<privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+	<privilege>http://tizen.org/privilege/window.priority.set</privilege>
+	<privilege>http://tizen.org/privilege/appmanager.kill</privilege>
+	<privilege>http://developer.samsung.com/privilege/was</privilege> 
+	</privileges>
+	<app-context appid="org.tizen.5-way-function">
+		<app-context-rule>
+			<source selector="key">XF86PanelEnter</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelEnter">org.tizen.5-way-function</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PanelExit</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelEnter">org.tizen.5-way-function</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PanelUp</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelUp">org.tizen.5-way-function</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PanelDown</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelDown">org.tizen.5-way-function</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PanelPlus</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelPlus">org.tizen.5-way-function</target>
+		</app-context-rule>
+		<app-context-rule>
+			<source selector="key">XF86PanelMinus</source>
+			<condition selector="app" state="alive" operator="not">org.tizen.5-way-function</condition>
+			<target selector="app" request="force-launch" args="cmd:XF86PanelMinus">org.tizen.5-way-function</target>
+		</app-context-rule>
+	</app-context>
+</manifest>

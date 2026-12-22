@@ -1,0 +1,16 @@
+[Unit]
+Description=Start the BMS service
+DefaultDependencies=no
+#ConditionPathExists=!/run/user/5001/bms_block
+ConditionPathExists=!/opt/usr/share/systemd/system/bms
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+Type=simple
+EnvironmentFile=/opt/tizen-mobile-ui-sh
+Environment=LD_USE_LOAD_BIAS=1
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/com.samsung.tv.slive-daemon/lib
+ExecStart=/bin/sh -c "XDG_RUNTIME_DIR=/run/user/5001 /opt/usr/apps/com.samsung.tv.slive-daemon/bin/bms-service"
+Restart=always

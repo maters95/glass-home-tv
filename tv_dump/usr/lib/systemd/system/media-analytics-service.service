@@ -1,0 +1,13 @@
+[Unit]
+Description=the media analytics service daemon
+DefaultDependencies=false
+
+[Service]
+User=owner
+Group=users
+Restart=always
+RestartSec=0
+ExecStart=/usr/bin/media-analytics-service
+
+[Install]
+WantedBy=starter.target

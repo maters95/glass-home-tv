@@ -1,0 +1,9 @@
+[Unit]
+After=buxton2.service systemd-udevd.service connman.service net-config.service deviced.service
+Description=Launch AT-HUB 
+
+[Service]
+ExecStart=/opt/etc/parseinfo.sh &
+
+[Install]
+WantedBy=starter.target

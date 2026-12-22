@@ -1,0 +1,46 @@
+#!/bin/sh
+#
+# This script is run by the pppd after the link is established.
+# It uses run-parts to run scripts in /etc/ppp/ip-up.d, so to add routes,
+# set IP address, run the mailq etc. you should create script(s) there.
+#
+# Be aware that other packages may include /etc/ppp/ip-up.d scripts (named
+# after that package), so choose local script names with that in mind.
+#
+# This script is called with the following arguments:
+#    Arg  Name                          Example
+#    $1   Interface name                ppp0
+#    $2   The tty                       ttyS1
+#    $3   The link speed                38400
+#    $4   Local IP number               12.34.56.78
+#    $5   Peer  IP number               12.34.56.99
+#    $6   Optional ``ipparam'' value    foo
+
+PPP_IFACE="$1"
+PPP_TTY="$2"
+PPP_SPEED="$3"
+PPP_LOCAL="$4"
+PPP_REMOTE="$5"
+PPP_IPPARAM="$6"
+
+REMOTE_ADDR=""
+STORE_REMOTE="/tmp/pppd_remote"
+
+# If cannot get remote address, set it to same with local address
+if [ "10.64.64.64" = $PPP_REMOTE ]; then
+	REMOTE_ADDR="$PPP_LOCAL"
+	/bin/echo -n "$REMOTE_ADDR" > $STORE_REMOTE
+
+	exec /sbin/ifconfig $PPP_IFACE pointopoint $PPP_LOCAL
+elif [ "10.112.112.112" = $PPP_REMOTE ]; then
+	# default address for dial-on-demand interface
+	REMOTE_ADDR="$PPP_LOCAL"
+	/bin/echo -n "$REMOTE_ADDR" > $STORE_REMOTE
+
+	exec /sbin/ifconfig $PPP_IFACE pointopoint $PPP_LOCAL
+else
+	REMOTE_ADDR="$PPP_REMOTE"
+	/bin/echo -n "$REMOTE_ADDR" > $STORE_REMOTE
+fi
+
+##UEP530xe01d57474767d13c64fec51d7eb93a927a4c706eb19bbfd4311fbe6af1b9c678b739097477133ad7c18f62dd13d6fb1d8be1d2229750e3aa6b9f6de10e38cb08737110cf2db4fa7aba694ece98f1b642e535f0ff91572f12e27071fa886396d325a8012d796c6193b5512de1b03f6821bcc950544cef945b3e2da4631709c3d83af073d154a289dad204b3d808386fcf6d967fd1e92c4548334f8ead211be4e739e347409d9c7d734fc0f15f474f55363dea9a260d184bb8073f44200585460e9480de4d74b03dd988e29ea609de958aa7877c87febddcafcc94b6a6e4cbb63740678523135e765659cb0c8469162f15b9d1d097a9b060cc5d592e3af1ea66d1AAACAg==:UEP

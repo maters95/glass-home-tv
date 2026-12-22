@@ -1,0 +1,12 @@
+[Unit]
+Description=PVOD APP Service
+After=network.target tvs_deamon.service org.tizen.webappservice.service
+[Service]
+Environment=LD_USE_LOAD_BIAS=1
+User=owner
+Group=users
+Restart=always
+RestartSec=1
+ExecStart=/usr/apps/pvod-appfw/bin/pvodservice
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

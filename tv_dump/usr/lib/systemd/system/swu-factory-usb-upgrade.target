@@ -1,0 +1,7 @@
+[Unit]
+Description=Factory USB Auto Upgrade
+AllowIsolate=yes
+Requires=swu-verifier-tv.service
+
+[Install]
+Alias=default.target

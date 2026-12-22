@@ -1,0 +1,15 @@
+[Unit]
+Description=Start the ep-boot-manager daemon
+After=dbus.service factory-init.service
+DefaultDependencies=no
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+ExecStartPre=/usr/bin/awaiter 0.1 /tmp/smack_early_ready
+ExecStart=/usr/apps/org.tizen.ep-boot-manager/bin/ep-boot-manager
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

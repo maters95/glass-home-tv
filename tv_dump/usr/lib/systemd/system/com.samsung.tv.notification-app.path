@@ -1,0 +1,5 @@
+[Unit]
+Description=Path activation for com.samsung.tv.notification-app
+
+[Path]
+PathExists=/tmp/.pnp_wizard_actual_ready

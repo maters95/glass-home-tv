@@ -1,0 +1,14 @@
+[Unit]
+Description=Start the MTV service
+
+[Service]
+Environment=DISPLAY=:0
+Environment=GST_DEBUG=7
+
+User=app
+Group=app
+SmackProcessLabel=bmplayer
+
+Type=simple
+ExecStart=/usr/apps/org.tizen.bmplayer/bin/bmplayer
+

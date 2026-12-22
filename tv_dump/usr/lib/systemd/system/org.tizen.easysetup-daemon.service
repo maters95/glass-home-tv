@@ -1,0 +1,13 @@
+[Unit]
+Description=org.tizen.easysetup-daemon
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/app_launcher -s org.tizen.easysetup-daemon
+Restart=always
+
+[Install]
+WantedBy=vdtizen-bootseq-PNP-sysinit.target
+WantedBy=multi-user.target

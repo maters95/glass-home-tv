@@ -1,0 +1,18 @@
+[Unit]
+Description=Start the TV service daemon
+DefaultDependencies=no
+
+[Service]
+TimeoutStartSec=0
+CPUAffinity=0 1 2 3
+Environment=KDBUS_MEMORY_POOL_SIZE=1M
+Environment=LD_USE_LOAD_BIAS=1
+Environment=LD_LIBRARY_PATH=/usr/lib:/usr/local/BM/EW/lib:/usr/local/BM/qt5.5.1/lib
+Type=simple
+
+ExecStart=/usr/local/BM/EW/bin/launch_ew.sh
+
+StandardOutput=tty-force
+StandardInput=tty-force
+StandardError=tty-force
+TTYPath=/dev/console

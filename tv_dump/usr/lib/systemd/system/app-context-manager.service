@@ -1,0 +1,17 @@
+#RPAC=tLyDh[K~BAY[wKIPSXcmNHhi}jTKgLVKsKkh_I|hNkBoFnHkTifjwJVilKRhxITjGlzKrM{lAo^MVMaN}JPhZKvHwkJMkKsKCJTibJkkajVmdjznPMBMgOsnjo{LAKioVhVH[jCMlngmUJKKFhjnfKnISkGNYMYOQnEH~KCmfK]nBLlJTIpiHojJdo_HGLlKRiwMUKNisjuibLEIbhkmTnuOcHMiZJDy|JJ
+[Unit]
+Description=Application context manager for handling complex application interaction scenarios.
+DefaultDependencies=no
+After=dbus.service factory-init.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Environment=LD_USE_LOAD_BIAS=1
+Type=simple
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+ExecStart=/bin/sh -c '/usr/bin/awaiter 0.01 /run/.wm_ready; /usr/bin/awaiter 0.01 /tmp/vconf_ready; exec /usr/bin/tvctx-manager /etc/tvctx-manager/appctx-config.json /etc/tvctx-manager/launcher'
+Restart=always
+NotifyAccess=all
+
+[Install]
+WantedBy=basic.target

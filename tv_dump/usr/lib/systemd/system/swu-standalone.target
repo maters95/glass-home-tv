@@ -1,0 +1,7 @@
+[Unit]
+Description=SWU Standalone
+Requires=sysinit.target
+Conflicts=shutdown.target
+After=sysinit.target
+Before=shutdown.target
+AllowIsolate=yes

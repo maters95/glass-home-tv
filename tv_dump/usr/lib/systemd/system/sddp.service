@@ -1,0 +1,17 @@
+[Unit]
+Description=SDDP service
+Requires=dbus.service
+After=dbus.service buxton2.service net-config.service org.tizen.sddp.service
+ConditionPathExists=!/tmp/SDDP_NOT_SUPPORTED
+
+[Service]
+Type=simple
+ExecStart=/usr/apps/org.tizen.sddp/bin/SDDP
+Restart=always
+User=owner
+Group=users
+OOMScoreAdjust=-900
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target
+

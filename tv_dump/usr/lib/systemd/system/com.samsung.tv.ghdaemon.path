@@ -1,0 +1,7 @@
+[Unit]
+Description=Samsung gaming hub daemon service
+DefaultDependencies=false
+
+[Path]
+PathChanged=/opt/usr/share/systemd/system/com.samsung.tv.ghdaemon
+

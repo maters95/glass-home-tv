@@ -1,0 +1,13 @@
+[Unit]
+Description=Start Content DB Provider service
+After=dbus.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+Environment=DISPLAY=:0
+ExecStart=/usr/bin/content-db-provider
+
+[Install]
+WantedBy=starter.target

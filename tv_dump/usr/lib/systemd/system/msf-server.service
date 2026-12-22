@@ -1,0 +1,14 @@
+[Unit]
+Description=msf server
+After=remote-server.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/msf-server
+Restart=always
+RestartSec=1
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

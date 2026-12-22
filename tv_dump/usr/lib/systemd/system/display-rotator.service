@@ -1,0 +1,11 @@
+[Unit]
+Description=Display-rotator Daemon
+DefaultDependencies=no
+
+[Service]
+User=display
+Group=display
+Type=notify
+SmackProcessLabel=System
+ExecStart=/usr/bin/display-rotatord
+MemoryLimit=20M

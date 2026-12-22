@@ -1,0 +1,8 @@
+[Socket]
+ListenStream=/tmp/.cert-server.socket
+SocketUser=security_fw
+SocketGroup=security_fw
+SocketMode=0777
+
+[Install]
+WantedBy=sockets.target

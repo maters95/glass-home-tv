@@ -1,0 +1,9 @@
+#RPAC=UecAGVS]WEeHwzv]MyzViYpRqBloiKh~KWjdMVnrJjm]m]LoOAkDjIouLEkVNuhlkshXhwNfHzKsmzLAj^IvhaK]nqlZkUHTJjmjjqkANVIAjinaJwldnyoSIHiGkmINJljGNFnWltH]OzjmkJHwjWOGHhoAKtHtNJn}ITjQNaO[o|Maj]oslOowmhojkvoAOwhFmfOBl~HQn]OUkHOULShbH[KVJJOgHWhZkCICHNiClLIrLCIBIHK]mGjPothGO}oGNPIgIoL{nTDkU}
+
+[Unit]
+Description=Airplay setcap service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "if [ -e /opt/usr/apps/com.samsung.tv.airplay-app/bin/daemon_cl ]; then /usr/sbin/setcap cap_net_bind_service=eip /opt/usr/apps/com.samsung.tv.airplay-app/bin/daemon_cl; fi"
+ExecStart=/bin/sh -c "if [[ $(fconfigd -g "com.samsung/featureconf/display_rotator_supported") == false ]]; then if [ -e /opt/usr/apps/com.samsung.tv.airplay-app/bin/airplay-service ]; then /usr/sbin/setcap cap_net_bind_service=eip /opt/usr/apps/com.samsung.tv.airplay-app/bin/airplay-service; fi else if [ -e /opt/usr/apps/com.samsung.tv.airplay-app-2/bin/airplay-service-2 ]; then /usr/sbin/setcap cap_net_bind_service=eip /opt/usr/apps/com.samsung.tv.airplay-app-2/bin/airplay-service-2; fi fi"

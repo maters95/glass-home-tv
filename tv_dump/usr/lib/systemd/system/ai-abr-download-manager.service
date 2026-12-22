@@ -1,0 +1,11 @@
+[Unit]
+Description=AI ABR Download service
+After=appbinary-manager.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/model_downloader
+Capabilities=cap_chown,cap_dac_override,cap_mac_admin=i
+SecureBits=keep-caps

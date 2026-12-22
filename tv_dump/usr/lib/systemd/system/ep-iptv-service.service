@@ -1,0 +1,15 @@
+[Unit]
+Description=EPIPTVServiceDaemonNotify
+After=dbus.service factory-init.service
+DefaultDependencies=no
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/ep-iptv-service
+Restart=always
+
+[Install]
+WantedBy=sysinit.target
+

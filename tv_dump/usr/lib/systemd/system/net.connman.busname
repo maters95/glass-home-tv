@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS1: net.connman
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=net.connman
+Service=connman.service
+AllowWorld=talk

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="com.samsung.tv.csfs" version="1.0.3" api-version="5.0" xmlns="http://tizen.org/ns/packages">
+  <profile name="tv" />
+  <description>FirstScreen</description>
+  <ui-application appid="com.samsung.tv.csfs" exec="csfs.dll" multiple="false" nodisplay="false" taskmanage="true" splash-screen-display="true" type="dotnet-inhouse" launch_mode="single">
+    <icon>CSFS.png</icon>
+    <label>csfs</label>
+    <metadata key="http://developer.samsung.com/tizen/metadata/smarthubreset" value="{'value':0,'process_name':'com.samsung.tv.csfs','vconf_key':'db/smarthub/reset/firstscreen','action':'kill'}" />
+    <metadata key="http://developer.samsung.com/tizen/metadata/support-bixby" value="bixby_info.json" />
+    <metadata key="http://samsung.com/tv/metadata/homereturnsupport" />
+    <metadata key="http://tizen.org/metadata/prefer_dotnet_aot" value="true" />	 
+    <metadata key="http://developer.samsung.com/tizen/metadata/bixby/companion-app/version" value="10000"/>
+    <metadata key="http://developer.samsung.com/tizen/metadata/bixby/sdk/version" value="v1.0-beta.1.4"/>
+    <metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="max"/>
+    <metadata key="http://samsung.com/tv/metadata/tvplus/auto.run.tvplus" value="false" />
+  </ui-application>
+  <shortcut-list />
+  <privileges>
+	<privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+	<privilege>http://tizen.org/privilege/network.get</privilege>
+	<privilege>http://tizen.org/privilege/network.set</privilege>
+	<privilege>http://tizen.org/privilege/recorder</privilege>
+	<privilege>http://tizen.org/privilege/network.profile</privilege>
+	<privilege>http://tizen.org/privilege/telephony</privilege>
+	<privilege>http://tizen.org/privilege/packagemanager.info</privilege>
+	<privilege>http://tizen.org/privilege/packagemanager.admin</privilege>
+	<privilege>http://developer.samsung.com/privilege/was.platform</privilege>
+	<privilege>http://developer.samsung.com/privilege/logging</privilege>
+	<privilege>http://developer.samsung.com/privilege/sso.platform</privilege>
+	<privilege>http://developer.samsung.com/privilege/sso.partner</privilege>
+	<privilege>http://tizen.org/privilege/push</privilege>
+	<privilege>http://tizen.org/privilege/notification</privilege>
+	<privilege>http://tizen.org/privilege/datasharing</privilege>
+	<privilege>http://developer.samsung.com/privilege/iot.control</privilege>
+	<privilege>http://tizen.org/privilege/systemsettings.admin</privilege>
+	<privilege>http://developer.samsung.com/privilege/backup_and_restore</privilege>
+	<privilege>http://tizen.org/privilege/keygrab</privilege>
+	<privilege>http://tizen.org/privilege/bluetooth</privilege>
+	<privilege>http://tizen.org/privilege/bluetooth.admin</privilege>
+	<privilege>http://developer.samsung.com/privilege/was</privilege>
+    <privilege>http://tizen.org/privilege/account.read</privilege>
+    <privilege>http://tizen.org/privilege/internet</privilege>
+    <appdefined-privilege>http://com.samsung.tizen.smartthings-client/appdefined/smartthings-client</appdefined-privilege>
+  </privileges>
+  <app-context appid="com.samsung.tv.csfs" ui-type="partial">
+    <app-context-rule>
+      <source selector="key">XF86Home</source>
+      <target selector="app" request="launch" args="entry_point:smarthub_key">com.samsung.tv.csfs</target>
+    </app-context-rule>
+    <app-context-rule>
+      <source selector="key">XF86Display</source>
+      <target selector="app" request="launch" args="entry_point:source_key">com.samsung.tv.csfs</target>
+    </app-context-rule>
+  </app-context>
+</manifest>

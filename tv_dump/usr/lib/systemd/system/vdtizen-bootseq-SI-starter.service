@@ -1,0 +1,10 @@
+[Unit]
+Description=SI Starter Launcher
+ConditionPathExists=/tmp/cb_show
+After=sound-server.service
+Requires=vdtizen-bootseq-SI-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'SI Start'

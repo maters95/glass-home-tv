@@ -1,0 +1,8 @@
+[Unit]
+Description=Start Built In App Upgrader
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.built-in-app-upgrader launch_event usb_mounted __LAUNCH_APP_MODE__ SYNC
+BusName=com.samsung.tv.built-in-app-upgrader.usb-mounted

@@ -1,0 +1,15 @@
+#RPAC=pfbDiqZgaOVZweZPsxbMMIJm|nVoeHUKRjIl_h^MNKAjgjINThFoTNUiOOpixmvOEh{KSLYiAK]MuLbk_KqhZKUMVkkmJkSKCJUHCKHkaNWLFO{nridIAk}nhnfnKKKlBlmkZkbhMojOrkcMBmNkAjUhfk[KxMXiAJzJ[k^HbkboBLGnui[IiOloeN|
+
+[Unit]
+Description=Privileged umount daemon
+Requires=ps_agent.target
+After=ps_agent.target
+
+[Service]
+ExecStart=/bin/true
+ExecStop=/bin/true
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target ps_agent.target
+

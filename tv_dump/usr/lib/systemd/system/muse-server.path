@@ -1,0 +1,7 @@
+[Unit]
+Description=muse server
+DefaultDependencies=no
+
+[Path]
+PathExists=/tmp/tvplus_ready
+

@@ -1,0 +1,12 @@
+[Unit]
+Description=SmartRC Application
+After= bluetooth-frwk-service.service 
+ConditionPathExists=/tmp/PNP_mode
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/apps/org.tizen.SmartRC/bin/SmartRC
+
+[Install]
+WantedBy=vdtizen-bootseq-PNP-sysinit.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Start org.tizen.acr-service-app
+Requires=dbus.service
+After=dbus.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -s org.tizen.acr-service-app
+

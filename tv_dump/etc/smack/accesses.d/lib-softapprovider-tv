@@ -1,0 +1,11 @@
+dtv-softap-provider secure-storage::tethering rw----
+dtv-softap-provider system::dtv-vddebugmenu rwxat-
+dtv-softap-provider system::homedir rwxat-
+dtv-softap-provider system::vconf rwxat-
+dtv-softap-provider system::use_internet rwx---
+dtv-softap-provider wpasupplicant rwx---
+dtv-softap-provider tethering::dbus-access rwx---
+dtv-softap-provider connman rwx---
+dtv-softap-provider dbus rwx---
+system::use_internet dtv-softap-provider rwx---
+dbus dtv-softap-provider rwx---

@@ -1,0 +1,6 @@
+[Unit]
+Description=OnDevice Voice App will be created when the voice app ready
+
+[Path]
+PathExists=/tmp/voice_app_ready
+PathChanged=/opt/usr/share/systemd/system/com.samsung.tv.ondevice-voice

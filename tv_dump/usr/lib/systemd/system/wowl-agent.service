@@ -1,0 +1,15 @@
+#RPAC=eajEoDI]gCaDm[vl_pRvCMmhKi]NVJgmVKpNkh|h~InOajFJikWLDototmMOQlxmwKDmyNsLZIbn|itiAN]KsL{NWlTjhhjJSOAOulaoHoaKVMDjXoQmylAKOMnkfmaKnnfmOnhJ[NLjcktKOkBIDmFo}NqolMOmcIgKGN}OOlan~leHMITMBlKnKJejuBUM]
+[Unit]
+Description=wowl-agent service
+DefaultDependencies=no
+
+[Service]
+Type=dbus
+
+BusName=net.wowlagent
+
+ExecStart=/usr/bin/wowl-agent
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[Socket]
+ListenStream=/tmp/.download-provider.sock
+SocketMode=0777
+PassCredentials=yes
+
+[Install]
+WantedBy=sockets.target

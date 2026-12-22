@@ -1,0 +1,634 @@
+﻿2026-11-28 15:15:41  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-28 15:15:43  tv          warnings-fetch       ok=True count=0
+2026-11-28 15:15:43  tv          app-weather-fetch    ok=True
+2026-11-28 15:15:43  tv          app-mc               n=1 what=servers
+2026-11-28 15:15:43  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-28 15:15:43  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-28 15:15:43  tv          app-start-photo      source=random tickAgeMs=
+2026-11-28 15:15:43  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-28 15:15:44  tv          app-sp-player        what=sdk-loaded
+2026-11-28 15:15:46  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-28 15:15:46  tv          app-sp-player        device=b3c81018… what=ready
+2026-11-28 15:16:23  tv          remote-activity      
+2026-11-28 15:16:29  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-28 15:16:32  tv          app-hidden           
+2026-11-28 15:27:52  tv          boot-app             id=3201907018807
+2026-11-28 15:28:04  tv          boot-app             id=3201907018807
+2026-11-28 15:46:02  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=411 followLagMaxMs=531 ignored=0 shownFrame=2 shownRandom=1
+2026-11-28 16:02:38  tv          tick-unmatched       name=
+2026-11-28 16:16:04  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 16:46:05  tv          summary              minutes=30 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 16:48:59  tv          boot-app             id=3201907018807
+2026-11-28 17:05:47  tv          tick-unmatched       name=
+2026-11-28 17:16:07  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 20:05:04  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-28 20:05:06  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-28 20:05:06  tv          warnings-fetch       ok=True count=0
+2026-11-28 20:05:07  tv          app-mc               n=1 what=servers
+2026-11-28 20:05:07  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-28 20:05:07  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-28 20:05:07  tv          app-start-photo      source=random tickAgeMs=
+2026-11-28 20:05:09  tv          app-sp-player        what=sdk-loaded
+2026-11-28 20:05:10  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-28 20:05:11  tv          app-sp-player        device=b038cf46… what=ready
+2026-11-28 20:07:24  tv          remote-activity      
+2026-11-28 20:07:26  tv          app-launch           kind=app id=org.tizen.primevideo
+2026-11-28 20:07:26  tv          app-hidden           
+2026-11-28 20:16:37  tv          boot-app             id=3201910019365
+2026-11-28 20:35:25  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=5 followLagAvgMs=705 followLagMaxMs=924 ignored=0 shownFrame=5 shownRandom=1
+2026-11-28 20:40:37  tv          tick-unmatched       name=
+2026-11-28 20:54:19  tv          boot-app             id=3201910019365
+2026-11-28 21:05:26  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 21:20:56  tv          boot-app             id=3201910019365
+2026-11-28 21:35:28  tv          summary              minutes=30 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 21:51:01  tv          tick-unmatched       name=
+2026-11-28 22:05:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-28 22:19:56  tv          boot-app             id=3201910019365
+2026-11-29 07:46:40  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-29 07:46:42  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-29 07:46:45  tv          app-sp-player        what=sdk-loaded
+2026-11-29 07:46:47  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-29 07:46:47  tv          app-sp-player        device=efc5a868… what=ready
+2026-11-29 07:47:01  tv          remote-activity      
+2026-11-29 07:47:03  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-29 07:47:05  tv          app-hidden           
+2026-11-29 08:07:44  tv          boot-app             id=3201907018807
+2026-11-29 08:15:43  tv          boot-app             id=3201907018807
+2026-11-29 08:16:50  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=890 followLagMaxMs=1103 ignored=0 shownFrame=2 shownRandom=1
+2026-11-29 08:29:49  tv          boot-app             id=3201907018807
+2026-11-29 08:35:30  tv          tick-unmatched       name=
+2026-11-29 08:46:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 09:10:41  tv          boot-app             id=3201907018807
+2026-11-29 09:11:41  tv          boot-app             id=3201907018807
+2026-11-29 09:14:05  tv          boot-app             id=3201907018807
+2026-11-29 09:16:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 09:46:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 09:56:47  tv          tick-unmatched       name=
+2026-11-29 10:16:57  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 10:46:58  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 10:59:57  tv          tick-unmatched       name=
+2026-11-29 11:17:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 11:47:02  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 12:10:21  tv          tick-unmatched       name=
+2026-11-29 12:17:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 12:47:05  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 13:17:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 13:31:38  tv          tick-unmatched       name=
+2026-11-29 13:47:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 14:17:10  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 14:34:47  tv          tick-unmatched       name=
+2026-11-29 14:47:11  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 15:17:13  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 15:45:11  tv          tick-unmatched       name=
+2026-11-29 15:47:14  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 16:17:16  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 16:47:18  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 17:06:29  tv          tick-unmatched       name=
+2026-11-29 17:17:19  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 17:47:21  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 18:09:38  tv          tick-unmatched       name=
+2026-11-29 18:17:23  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 18:47:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 19:17:26  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 19:20:02  tv          tick-unmatched       name=
+2026-11-29 19:47:27  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 20:17:29  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 20:32:10  tv          boot-app             id=3201907018807
+2026-11-29 20:41:19  tv          tick-unmatched       name=
+2026-11-29 20:47:04  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-29 20:47:05  tv          app-weather-fetch    ok=True
+2026-11-29 20:47:05  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-29 20:47:05  tv          app-mc               n=1 what=servers
+2026-11-29 20:47:05  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-29 20:47:06  tv          app-start-photo      source=random tickAgeMs=
+2026-11-29 20:47:06  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-29 20:47:07  tv          app-sp-player        what=sdk-loaded
+2026-11-29 20:47:09  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-29 20:47:10  tv          app-sp-player        device=ac925637… what=ready
+2026-11-29 20:47:30  tv          remote-activity      
+2026-11-29 20:47:32  tv          app-launch           kind=app id=org.tizen.primevideo
+2026-11-29 20:47:32  tv          app-hidden           
+2026-11-29 21:10:04  tv          boot-app             id=3201910019365
+2026-11-29 21:17:32  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=597 followLagMaxMs=615 ignored=0 shownFrame=2 shownRandom=1
+2026-11-29 21:43:08  tv          boot-app             id=3201910019365
+2026-11-29 21:44:29  tv          tick-unmatched       name=
+2026-11-29 21:47:34  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 22:17:36  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-29 23:01:30  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-29 23:01:33  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-29 23:01:34  tv          app-sp-player        what=sdk-loaded
+2026-11-29 23:01:35  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-29 23:01:35  tv          app-sp-player        device=c0c38891… what=ready
+2026-11-29 23:01:58  tv          remote-activity      
+2026-11-29 23:01:59  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-29 23:02:01  tv          app-hidden           
+2026-11-29 23:31:39  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=414 followLagMaxMs=520 ignored=0 shownFrame=2 shownRandom=1
+2026-11-29 23:33:45  tv          boot-app             id=3201907018807
+2026-11-30 03:14:53  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-30 03:14:55  tv          app-sp-player        what=sdk-loaded
+2026-11-30 03:14:56  tv          warnings-fetch       ok=True count=0
+2026-11-30 03:14:56  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-30 03:14:56  tv          app-mc               n=1 what=servers
+2026-11-30 03:14:56  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-30 03:14:56  tv          app-weather-fetch    ok=True
+2026-11-30 03:14:57  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 03:14:57  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-30 03:14:57  tv          app-sp-player        device=7c298530… what=ready
+2026-11-30 03:17:08  tv          remote-activity      
+2026-11-30 03:17:08  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-30 03:17:08  tv          app-hidden           
+2026-11-30 03:45:17  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=5 followLagAvgMs=681 followLagMaxMs=757 ignored=0 shownFrame=5 shownRandom=1
+2026-11-30 03:50:02  tv          boot-app             id=3201907018807
+2026-11-30 03:51:01  tv          tick-unmatched       name=
+2026-11-30 04:15:19  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 04:35:11  tv          boot-app             id=3201907018807
+2026-11-30 04:45:21  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 04:54:10  tv          tick-unmatched       name=
+2026-11-30 05:01:23  tv          boot-app             id=3201907018807
+2026-11-30 05:15:22  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 05:44:49  tv          boot-app             id=3201907018807
+2026-11-30 05:45:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 05:47:55  tv          boot-app             id=3201907018807
+2026-11-30 06:04:35  tv          tick-unmatched       name=
+2026-11-30 06:14:54  tv          boot-app             id=3201907018807
+2026-11-30 06:15:26  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 06:18:03  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-30 06:18:06  tv          app-sp-player        what=sdk-loaded
+2026-11-30 06:18:06  tv          warnings-fetch       ok=True count=0
+2026-11-30 06:18:06  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-30 06:18:07  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-30 06:18:07  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 06:18:07  tv          app-mc               n=1 what=servers
+2026-11-30 06:18:07  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-30 06:18:07  tv          app-weather-fetch    ok=True
+2026-11-30 06:18:07  tv          app-sp-player        device=e591c152… what=ready
+2026-11-30 06:18:27  tv          remote-activity      
+2026-11-30 06:18:29  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-30 06:18:30  tv          app-hidden           
+2026-11-30 06:19:11  tv          boot-app             id=3201907018807
+2026-11-30 06:47:54  tv          boot-app             id=3201907018807
+2026-11-30 06:48:02  tv          summary              minutes=30 ticks=59 ticksUnmatched=0 followed=1 followLagAvgMs=22 followLagMaxMs=22 ignored=0 shownFrame=1 shownRandom=1
+2026-11-30 06:48:17  tv          boot-app             id=3201907018807
+2026-11-30 07:03:54  tv          boot-app             id=3201907018807
+2026-11-30 07:18:04  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 07:25:52  tv          tick-unmatched       name=
+2026-11-30 07:48:06  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 12:10:17  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-30 12:10:18  tv          warnings-fetch       ok=True count=0
+2026-11-30 12:10:18  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-30 12:10:18  tv          app-mc               n=1 what=servers
+2026-11-30 12:10:18  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-30 12:10:18  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 12:10:18  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-11-30 12:10:19  tv          app-sp-player        what=sdk-loaded
+2026-11-30 12:10:21  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-30 12:10:21  tv          app-sp-player        device=680bd60a… what=ready
+2026-11-30 12:11:28  tv          remote-activity      
+2026-11-30 12:11:30  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-30 12:11:31  tv          app-hidden           
+2026-11-30 12:24:22  tv          boot-app             id=3201907018807
+2026-11-30 12:40:31  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=3 followLagAvgMs=709 followLagMaxMs=773 ignored=0 shownFrame=3 shownRandom=1
+2026-11-30 13:10:32  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 13:14:18  tv          boot-app             id=3201907018807
+2026-11-30 13:19:21  tv          tick-unmatched       name=
+2026-11-30 13:23:58  tv          boot-app             id=3201907018807
+2026-11-30 13:40:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 14:10:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 14:40:38  tv          tick-unmatched       name=
+2026-11-30 14:40:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 15:10:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 15:40:40  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 15:43:17  tv          tick-unmatched       name=
+2026-11-30 16:03:06  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-30 16:03:10  tv          app-sp-player        what=sdk-loaded
+2026-11-30 16:03:10  tv          warnings-fetch       ok=True count=0
+2026-11-30 16:03:11  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-30 16:03:11  tv          app-mc               n=1 what=servers
+2026-11-30 16:03:11  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 16:03:11  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-11-30 16:03:11  tv          app-weather-fetch    ok=True
+2026-11-30 16:03:12  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-30 16:03:12  tv          app-sp-player        device=e3673490… what=ready
+2026-11-30 16:03:18  tv          app-hidden           
+2026-11-30 16:33:28  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=1 followLagAvgMs=355 followLagMaxMs=355 ignored=0 shownFrame=1 shownRandom=1
+2026-11-30 16:54:11  tv          tick-unmatched       name=
+2026-11-30 17:03:29  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 17:33:31  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 18:03:33  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 18:15:29  tv          tick-unmatched       name=
+2026-11-30 18:33:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 19:03:36  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 19:18:07  tv          tick-unmatched       name=
+2026-11-30 19:33:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 20:03:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-30 20:25:33  tv          tick-unmatched       name=
+2026-11-30 20:29:13  tv          app-weather-fetch    ok=True
+2026-11-30 20:29:18  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-30 20:29:24  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 20:29:26  tv          warnings-fetch       ok=True count=0
+2026-11-30 20:29:28  tv          app-sp-player        what=sdk-loaded
+2026-11-30 20:29:29  tv          app-start-photo      source=random tickAgeMs=
+2026-11-30 20:29:29  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-11-30 20:29:30  tv          app-sp-player        device=ddad909f… what=ready
+2026-11-30 20:33:44  tv          summary              minutes=30 ticks=36 ticksUnmatched=1 followed=8 followLagAvgMs=742 followLagMaxMs=975 ignored=0 shownFrame=8 shownRandom=1
+2026-11-30 20:49:13  tv          app-weather-fetch    ok=True
+2026-11-30 20:49:22  tv          warnings-fetch       ok=True count=0
+2026-11-30 21:03:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=502 followLagMaxMs=995 ignored=0 shownFrame=58 shownRandom=0
+2026-11-30 21:09:13  tv          app-weather-fetch    ok=True
+2026-11-30 21:09:22  tv          warnings-fetch       ok=True count=0
+2026-11-30 21:29:12  tv          app-weather-fetch    ok=True
+2026-11-30 21:29:22  tv          warnings-fetch       ok=True count=0
+2026-11-30 21:33:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=58 followLagAvgMs=464 followLagMaxMs=957 ignored=0 shownFrame=58 shownRandom=0
+2026-11-30 21:40:16  tv          remote-activity      
+2026-11-30 21:40:16  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-11-30 21:40:19  tv          app-hidden           
+2026-11-30 21:50:23  tv          tick-unmatched       name=
+2026-11-30 22:03:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=13 followLagAvgMs=575 followLagMaxMs=966 ignored=0 shownFrame=13 shownRandom=0
+2026-12-01 06:29:55  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-01 06:29:58  tv          app-hidden           
+2026-12-01 06:30:00  tv          boot-app             id=3201907018807
+2026-12-01 06:37:51  tv          boot-app             id=3201907018807
+2026-12-01 06:53:29  tv          boot-app             id=3201907018807
+2026-12-01 07:00:07  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 07:04:55  tv          boot-app             id=3201907018807
+2026-12-01 07:13:36  tv          tick-unmatched       name=
+2026-12-01 07:16:07  tv          boot-app             id=3201907018807
+2026-12-01 07:17:55  tv          boot-app             id=3201907018807
+2026-12-01 07:19:18  tv          boot-app             id=3201907018807
+2026-12-01 07:30:09  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 08:00:10  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 08:30:12  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 11:41:04  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-01 11:41:04  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-01 11:41:04  tv          app-mc               n=1 what=servers
+2026-12-01 11:41:05  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-12-01 11:41:05  tv          app-weather-fetch    ok=True
+2026-12-01 11:41:05  tv          app-start-photo      source=random tickAgeMs=
+2026-12-01 11:41:08  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-12-01 11:41:09  tv          app-sp-player        what=sdk-loaded
+2026-12-01 11:41:10  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-01 11:41:10  tv          app-sp-player        device=be9479b7… what=ready
+2026-12-01 11:41:14  tv          remote-activity      
+2026-12-01 11:41:14  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-12-01 11:41:16  tv          app-hidden           
+2026-12-01 12:08:43  tv          boot-app             id=3201907018807
+2026-12-01 12:09:47  tv          tick-unmatched       name=
+2026-12-01 12:11:18  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=1 followLagAvgMs=621 followLagMaxMs=621 ignored=0 shownFrame=1 shownRandom=1
+2026-12-01 12:41:20  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 13:11:22  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 13:12:25  tv          tick-unmatched       name=
+2026-12-01 13:15:18  tv          boot-app             id=3201907018807
+2026-12-01 13:16:10  tv          boot-app             id=3201907018807
+2026-12-01 13:16:20  tv          boot-app             id=3201907018807
+2026-12-01 13:41:23  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 14:11:25  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 14:23:20  tv          tick-unmatched       name=
+2026-12-01 14:41:27  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 15:11:28  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 15:41:30  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 15:44:38  tv          tick-unmatched       name=
+2026-12-01 16:08:42  tv          boot-app             id=3201907018807
+2026-12-01 16:11:31  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 16:31:48  tv          boot-app             id=3201907018807
+2026-12-01 16:32:36  tv          boot-app             id=3201907018807
+2026-12-01 16:38:06  tv          boot-app             id=3201907018807
+2026-12-01 16:41:33  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 16:47:16  tv          tick-unmatched       name=
+2026-12-01 16:52:48  tv          boot-app             id=3201907018807
+2026-12-01 17:11:35  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 17:41:36  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 17:58:12  tv          tick-unmatched       name=
+2026-12-01 18:07:48  tv          boot-app             id=3201901017640
+2026-12-01 18:10:33  tv          boot-app             id=3201901017640
+2026-12-01 18:11:38  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 18:14:20  tv          boot-app             id=3201901017640
+2026-12-01 18:41:40  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 19:11:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 19:19:29  tv          tick-unmatched       name=
+2026-12-01 19:25:58  tv          boot-app             id=3201901017640
+2026-12-01 19:29:02  tv          boot-app             id=3201901017640
+2026-12-01 19:33:29  tv          boot-app             id=3201901017640
+2026-12-01 19:41:43  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 20:04:31  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-01 20:04:31  tv          app-weather-fetch    ok=True
+2026-12-01 20:04:32  tv          app-start-photo      source=frame tickAgeMs=1554
+2026-12-01 20:04:35  tv          app-sp-player        what=sdk-loaded
+2026-12-01 20:04:36  tv          warnings-fetch       ok=True count=0
+2026-12-01 20:04:36  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-01 20:04:36  tv          app-sp-player        device=4fb7789e… what=ready
+2026-12-01 20:11:45  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=13 followLagAvgMs=512 followLagMaxMs=992 ignored=0 shownFrame=14 shownRandom=0
+2026-12-01 20:22:07  tv          tick-unmatched       name=
+2026-12-01 20:24:31  tv          app-weather-fetch    ok=True
+2026-12-01 20:24:32  tv          warnings-fetch       ok=True count=0
+2026-12-01 20:29:07  tv          remote-activity      
+2026-12-01 20:29:07  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-12-01 20:29:13  tv          app-hidden           
+2026-12-01 20:30:55  tv          boot-app             id=3201907018807
+2026-12-01 20:41:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=34 followLagAvgMs=537 followLagMaxMs=998 ignored=0 shownFrame=34 shownRandom=0
+2026-12-01 20:53:49  tv          boot-app             id=3201907018807
+2026-12-01 21:11:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 21:33:03  tv          tick-unmatched       name=
+2026-12-01 21:41:50  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 22:11:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-01 22:41:53  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 06:56:30  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-02 06:56:31  tv          app-start-photo      source=random tickAgeMs=
+2026-12-02 06:56:33  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-12-02 06:56:33  tv          app-sp-player        what=sdk-loaded
+2026-12-02 06:56:35  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-02 06:56:35  tv          app-sp-player        device=6e886272… what=ready
+2026-12-02 06:56:36  tv          remote-activity      
+2026-12-02 06:56:41  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-12-02 06:56:42  tv          app-hidden           
+2026-12-02 07:06:38  tv          tick-unmatched       name=
+2026-12-02 07:26:48  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=1 followLagAvgMs=139 followLagMaxMs=139 ignored=0 shownFrame=1 shownRandom=0
+2026-12-02 07:56:50  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 08:17:34  tv          tick-unmatched       name=
+2026-12-02 08:26:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 08:56:53  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 09:26:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 09:32:53  tv          boot-app             id=3201812017479
+2026-12-02 09:38:51  tv          tick-unmatched       name=
+2026-12-02 09:56:35  tv          boot-app             id=3201907018807
+2026-12-02 09:56:56  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 09:57:00  tv          boot-app             id=3201907018807
+2026-12-02 10:06:35  tv          boot-app             id=3201907018807
+2026-12-02 10:26:58  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 10:41:29  tv          tick-unmatched       name=
+2026-12-02 10:46:24  tv          boot-app             id=3201907018807
+2026-12-02 10:57:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 11:01:51  tv          boot-app             id=3201907018807
+2026-12-02 11:03:24  tv          boot-app             id=3201907018807
+2026-12-02 11:12:10  tv          boot-app             id=3201907018807
+2026-12-02 11:23:32  tv          boot-app             id=3201907018807
+2026-12-02 11:27:01  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 11:35:47  tv          boot-app             id=3201907018807
+2026-12-02 11:52:25  tv          tick-unmatched       name=
+2026-12-02 11:57:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 12:27:05  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 12:57:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 13:13:42  tv          tick-unmatched       name=
+2026-12-02 13:26:54  tv          boot-app             id=3201907018807
+2026-12-02 13:27:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 13:36:07  tv          boot-app             id=3201907018807
+2026-12-02 13:45:32  tv          boot-app             id=3201907018807
+2026-12-02 13:57:41  tv          summary              minutes=31 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 14:13:47  tv          boot-app             id=3201907018807
+2026-12-02 14:16:20  tv          tick-unmatched       name=
+2026-12-02 14:23:25  tv          boot-app             id=3201907018807
+2026-12-02 14:27:42  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 14:57:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 14:58:36  tv          boot-app             id=3201907018807
+2026-12-02 15:27:15  tv          tick-unmatched       name=
+2026-12-02 15:27:45  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 15:57:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 16:27:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 16:48:33  tv          tick-unmatched       name=
+2026-12-02 16:57:50  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 17:27:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 17:51:11  tv          tick-unmatched       name=
+2026-12-02 17:57:53  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 18:00:40  tv          boot-app             id=3201907018807
+2026-12-02 18:27:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 18:57:57  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 19:02:06  tv          tick-unmatched       name=
+2026-12-02 19:27:58  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 19:58:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 20:23:24  tv          tick-unmatched       name=
+2026-12-02 20:28:02  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 20:58:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 21:26:02  tv          tick-unmatched       name=
+2026-12-02 21:28:05  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 21:39:57  tv          boot-app             id=3201907018807
+2026-12-02 21:47:00  tv          boot-app             id=3201907018807
+2026-12-02 21:49:25  tv          boot-app             id=3201907018807
+2026-12-02 21:56:01  tv          boot-app             id=3201907018807
+2026-12-02 21:58:07  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-02 22:11:52  tv          boot-app             id=3201907018807
+2026-12-02 22:14:39  tv          boot-app             id=3201907018807
+2026-12-02 22:26:46  tv          boot-app             id=3201907018807
+2026-12-02 22:27:48  tv          boot-app             id=3201907018807
+2026-12-02 22:28:08  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 07:58:52  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-03 07:58:53  tv          remote-activity      
+2026-12-03 07:58:53  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-12-03 07:58:53  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-03 07:58:54  tv          app-weather-fetch    ok=True
+2026-12-03 07:58:54  tv          app-mc               n=1 what=servers
+2026-12-03 07:58:54  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-12-03 07:58:54  tv          app-start-photo      source=random tickAgeMs=
+2026-12-03 07:58:55  tv          app-hidden           
+2026-12-03 08:07:52  tv          boot-app             id=3201812017479
+2026-12-03 08:10:34  tv          tick-unmatched       name=
+2026-12-03 08:29:11  tv          summary              minutes=30 ticks=60 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 08:59:12  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 09:21:29  tv          tick-unmatched       name=
+2026-12-03 09:29:14  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 09:55:17  tv          boot-app             id=3201812017479
+2026-12-03 09:59:16  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 10:29:17  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 10:42:46  tv          tick-unmatched       name=
+2026-12-03 10:59:19  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 11:29:20  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 11:45:25  tv          tick-unmatched       name=
+2026-12-03 11:59:22  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 12:29:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 12:38:45  tv          boot-app             id=3201812017479
+2026-12-03 12:56:20  tv          tick-unmatched       name=
+2026-12-03 12:56:51  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-03 12:56:51  tv          app-weather-fetch    ok=True
+2026-12-03 12:56:52  tv          app-start-photo      source=frame tickAgeMs=1217
+2026-12-03 12:56:55  tv          app-sp-player        what=sdk-loaded
+2026-12-03 12:56:56  tv          warnings-fetch       ok=True count=0
+2026-12-03 12:56:56  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-03 12:56:56  tv          app-sp-player        device=034add79… what=ready
+2026-12-03 12:59:25  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=4 followLagAvgMs=507 followLagMaxMs=979 ignored=0 shownFrame=5 shownRandom=0
+2026-12-03 13:16:10  tv          remote-activity      
+2026-12-03 13:16:12  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-12-03 13:16:12  tv          app-hidden           
+2026-12-03 13:29:27  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=33 followLagAvgMs=558 followLagMaxMs=1003 ignored=0 shownFrame=33 shownRandom=0
+2026-12-03 14:03:39  tv          summary              minutes=34 ticks=23 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 14:06:57  tv          app-weather-fetch    ok=True
+2026-12-03 14:06:57  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-03 14:06:59  tv          app-start-photo      source=random tickAgeMs=186260
+2026-12-03 14:07:02  tv          warnings-fetch       ok=True count=0
+2026-12-03 14:07:04  tv          app-sp-player        what=sdk-loaded
+2026-12-03 14:07:06  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-03 14:07:06  tv          app-sp-player        device=8d82bfd8… what=ready
+2026-12-03 14:07:24  tv          remote-activity      
+2026-12-03 14:07:28  tv          app-launch           kind=app id=org.tizen.netflix-app
+2026-12-03 14:07:31  tv          app-hidden           
+2026-12-03 14:14:43  tv          boot-app             id=3201907018807
+2026-12-03 14:17:39  tv          tick-unmatched       name=
+2026-12-03 14:33:41  tv          summary              minutes=30 ticks=55 ticksUnmatched=1 followed=2 followLagAvgMs=535 followLagMaxMs=955 ignored=0 shownFrame=2 shownRandom=1
+2026-12-03 14:35:16  tv          boot-app             id=3201907018807
+2026-12-03 15:03:42  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 15:20:18  tv          tick-unmatched       name=
+2026-12-03 15:33:44  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 16:03:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 16:31:13  tv          tick-unmatched       name=
+2026-12-03 16:33:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 16:50:44  tv          boot-app             id=111299001912
+2026-12-03 17:03:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 17:33:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 17:52:30  tv          tick-unmatched       name=
+2026-12-03 18:03:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 18:24:52  tv          boot-app             id=3201901017640
+2026-12-03 18:33:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 18:55:09  tv          tick-unmatched       name=
+2026-12-03 19:03:56  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 19:27:35  tv          boot-app             id=3201901017640
+2026-12-03 19:33:56  tv          boot-app             id=3201901017640
+2026-12-03 19:33:57  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 19:48:42  tv          boot-app             id=3201901017640
+2026-12-03 20:00:27  tv          boot-app             id=3201901017640
+2026-12-03 20:03:59  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 20:06:04  tv          tick-unmatched       name=
+2026-12-03 20:34:01  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 20:43:21  tv          boot-app             id=3201907018807
+2026-12-03 20:57:29  tv          boot-app             id=3201907018807
+2026-12-03 21:04:02  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 21:27:22  tv          tick-unmatched       name=
+2026-12-03 21:34:04  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 21:51:19  tv          boot-app             id=3201907018807
+2026-12-03 22:04:06  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-03 22:12:20  tv          boot-app             id=3201907018807
+2026-12-04 06:57:15  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-04 06:57:15  tv          app-mc               n=1 what=servers
+2026-12-04 06:57:15  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-12-04 06:57:15  tv          app-start-photo      source=random tickAgeMs=
+2026-12-04 06:57:16  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-12-04 06:57:16  tv          remote-activity      
+2026-12-04 06:57:17  tv          app-sp-player        what=sdk-loaded
+2026-12-04 06:57:19  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-04 06:57:20  tv          app-sp-player        device=11d0e5d6… what=ready
+2026-12-04 06:57:20  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-12-04 06:57:22  tv          app-hidden           
+2026-12-04 07:27:21  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=2 followLagAvgMs=17 followLagMaxMs=29 ignored=0 shownFrame=1 shownRandom=1
+2026-12-04 07:57:22  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 08:11:54  tv          tick-unmatched       name=
+2026-12-04 08:27:24  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 08:57:26  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 11:46:43  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-04 11:46:44  tv          warnings-fetch       ok=True count=0
+2026-12-04 11:46:44  tv          tick-unmatched       name=
+2026-12-04 11:46:44  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-04 11:46:44  tv          app-mc               n=1 what=servers
+2026-12-04 11:46:44  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-12-04 11:46:44  tv          app-weather-fetch    ok=True
+2026-12-04 11:46:45  tv          app-start-photo      source=random tickAgeMs=
+2026-12-04 11:46:47  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-12-04 11:46:48  tv          app-sp-player        what=sdk-loaded
+2026-12-04 11:46:49  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-04 11:46:50  tv          app-sp-player        device=90435d13… what=ready
+2026-12-04 11:46:54  tv          remote-activity      
+2026-12-04 11:47:12  tv          app-launch           kind=app id=mWK87Xghap.ABCiview
+2026-12-04 11:47:12  tv          app-hidden           
+2026-12-04 12:16:44  tv          summary              minutes=30 ticks=59 ticksUnmatched=1 followed=1 followLagAvgMs=854 followLagMaxMs=854 ignored=0 shownFrame=1 shownRandom=1
+2026-12-04 12:46:46  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 12:49:22  tv          tick-unmatched       name=
+2026-12-04 13:16:47  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 13:19:08  tv          boot-app             id=3201812017479
+2026-12-04 13:46:49  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 14:00:18  tv          tick-unmatched       name=
+2026-12-04 14:16:51  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 14:46:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 15:16:54  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 15:21:35  tv          tick-unmatched       name=
+2026-12-04 15:46:55  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 16:16:57  tv          summary              minutes=30 ticks=56 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 16:24:13  tv          tick-unmatched       name=
+2026-12-04 16:46:58  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 17:17:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 17:23:49  tv          boot-app             id=3201812017479
+2026-12-04 17:35:08  tv          tick-unmatched       name=
+2026-12-04 21:15:49  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-12-04 21:15:50  tv          warnings-fetch       ok=True count=0
+2026-12-04 21:15:50  tv          app-weather-fetch    ok=True
+2026-12-04 21:15:50  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-04 21:15:51  tv          app-mc               n=1 what=servers
+2026-12-04 21:15:51  tv          app-mc               name=rJeHak5zRg.Spotify state=STOP title=You'll Be In My Heart (From "Tarzan") - Music Box Version artist=Sleepyheadz album=Lullaby Music Box : Lullabies of Disney Movie Songs pic=https://i.scdn.co/image/ab67616d0000b2735d8cd5b294ebf30059224c71 dur=259655 pos=62738 can= state what=server
+2026-12-04 21:15:51  tv          app-start-photo      source=random tickAgeMs=
+2026-12-04 21:15:51  tv          app-sp-player        error=HTTP 0 what=no-token
+2026-12-04 21:15:52  tv          app-sp-player        what=sdk-loaded
+2026-12-04 21:15:54  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-04 21:15:54  tv          app-sp-player        device=5b649b19… what=ready
+2026-12-04 21:35:41  tv          app-weather-fetch    ok=True
+2026-12-04 21:35:45  tv          warnings-fetch       ok=True count=0
+2026-12-04 21:46:12  tv          summary              minutes=30 ticks=60 ticksUnmatched=0 followed=59 followLagAvgMs=512 followLagMaxMs=998 ignored=0 shownFrame=59 shownRandom=1
+2026-12-04 21:55:41  tv          app-weather-fetch    ok=True
+2026-12-04 21:55:45  tv          warnings-fetch       ok=True count=0
+2026-12-04 22:15:17  tv          tick-unmatched       name=1796382907437.jpeg
+2026-12-04 22:15:41  tv          app-weather-fetch    ok=True
+2026-12-04 22:15:45  tv          warnings-fetch       ok=True count=0
+2026-12-04 22:16:13  tv          summary              minutes=30 ticks=56 ticksUnmatched=1 followed=57 followLagAvgMs=493 followLagMaxMs=984 ignored=0 shownFrame=57 shownRandom=4
+2026-12-04 22:32:52  tv          tick-unmatched       name=
+2026-12-04 22:35:41  tv          app-weather-fetch    ok=True
+2026-12-04 22:35:45  tv          warnings-fetch       ok=True count=0
+2026-12-04 22:44:42  tv          app-hidden           
+2026-12-04 22:54:38  tv          summary              minutes=38 ticks=49 ticksUnmatched=1 followed=47 followLagAvgMs=479 followLagMaxMs=973 ignored=0 shownFrame=47 shownRandom=24
+2026-12-04 23:24:40  tv          summary              minutes=30 ticks=5 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-04 23:54:40  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 00:24:42  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 00:54:44  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 01:24:45  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 01:54:47  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 02:04:49  tv          tick-unmatched       name=
+2026-12-05 02:29:29  tv          summary              minutes=35 ticks=7 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 02:59:29  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 03:29:32  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 03:59:34  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 04:29:36  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 04:59:37  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 05:29:39  tv          summary              minutes=30 ticks=5 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 05:59:40  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 06:29:43  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 06:59:44  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 07:29:46  tv          summary              minutes=30 ticks=6 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 07:55:51  tv          app-weather-fetch    ok=True
+2026-12-05 07:55:57  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-12-05 07:55:59  tv          app-start-photo      source=frame tickAgeMs=19845
+2026-12-05 07:56:00  tv          app-sp-player        what=sdk-loaded
+2026-12-05 07:56:03  tv          warnings-fetch       ok=True count=0
+2026-12-05 07:56:04  tv          app-hidden           
+2026-12-05 07:56:04  tv          app-sp-player        ok=True frame=https://sdk.scdn.co/embedded/index.html allow=encrypted-media; autoplay what=connect
+2026-12-05 07:56:05  tv          app-sp-player        device=e506682b… what=ready
+2026-12-05 07:59:17  tv          tick-unmatched       name=
+2026-12-05 07:59:47  tv          summary              minutes=30 ticks=16 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-12-05 08:29:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 08:59:50  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 09:13:58  tv          boot-app             id=111299001912
+2026-12-05 09:18:12  tv          boot-app             id=111299001912
+2026-12-05 09:20:23  tv          boot-app             id=111299001912
+2026-12-05 09:21:58  tv          boot-app             id=111299001912
+2026-12-05 09:22:07  tv          tick-unmatched       name=
+2026-12-05 09:29:52  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 09:41:37  tv          boot-app             id=111299001912
+2026-12-05 09:59:53  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 10:24:46  tv          tick-unmatched       name=
+2026-12-05 10:29:55  tv          summary              minutes=30 ticks=57 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 10:48:09  tv          boot-app             id=111299001912
+2026-12-05 10:59:56  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 11:05:11  tv          boot-app             id=111299001912
+2026-12-05 11:21:16  tv          boot-app             id=111299001912
+2026-12-05 11:29:58  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 11:35:41  tv          tick-unmatched       name=
+2026-12-05 12:00:00  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 12:30:02  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 12:58:32  tv          tick-unmatched       name=
+2026-12-05 13:00:03  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:13:10  tv          boot-app             id=111299001912
+2026-12-05 13:13:21  tv          boot-app             id=111299001912
+2026-12-05 13:14:32  tv          boot-app             id=111299001912
+2026-12-05 13:29:41  tv          summary              minutes=30 ticks=57 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:30:46  tv          summary              minutes=1 ticks=2 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:43:31  tv          summary              minutes=13 ticks=23 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:43:55  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:44:16  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 13:44:39  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 14:01:20  tv          tick-unmatched       name=
+2026-12-05 14:13:33  tv          boot-app             id=111299001912
+2026-12-05 14:14:46  tv          summary              minutes=30 ticks=58 ticksUnmatched=1 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 14:18:43  tv          boot-app             id=111299001912
+2026-12-05 14:44:48  tv          summary              minutes=30 ticks=58 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-12-05 15:01:50  tv          summary              minutes=17 ticks=30 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0

@@ -1,0 +1,6 @@
+[Unit]
+Description=This path will tell you PNP boot services are launched
+After=dbus.service display-manager.service
+
+[Path]
+PathExists=/tmp/PNP_mode

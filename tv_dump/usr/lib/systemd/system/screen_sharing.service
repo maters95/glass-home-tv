@@ -1,0 +1,19 @@
+[Unit]
+Description=Screen Sharing Service
+Requires=dbus.service
+After=dbus.service remote-server.service buxton2.service net-config.service vd_dmr.service org.tizen.ScreenMirroring-daemon.service
+ConditionPathExists=!/tmp/ScreenSharing_NOT_SUPPORTED
+
+[Service]
+ExecStart=/usr/apps/screen_sharing/bin/screen_sharing
+Type=simple
+Restart=always
+User=owner
+Group=users
+OOMScoreAdjust=-900
+
+[Install]
+#WantedBy=multi-user.target
+#WantedBy=vdtizen-bootseq-idle.target
+
+

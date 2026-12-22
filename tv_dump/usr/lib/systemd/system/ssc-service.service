@@ -1,0 +1,17 @@
+[Unit]
+Description=ssc-service
+Requires=dbus.service hdmicec-service.service
+After=hdmicec-service.service
+
+[Service]
+Type=simple
+
+User=owner
+Group=users
+
+ExecStart=/usr/bin/ssc-service
+#WatchdogSec=75
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

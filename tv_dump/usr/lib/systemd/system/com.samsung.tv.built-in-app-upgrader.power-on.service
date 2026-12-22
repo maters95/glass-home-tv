@@ -1,0 +1,15 @@
+[Unit]
+Description=Start Built In App Upgrader
+
+[Service]
+User=owner
+Group=users
+ExecStartPre=-/bin/sh -c 'if [ ! -e /opt/usr/home/owner/share/flashreset.flag ]; then exit; fi; /usr/bin/vconftool set -t int db/built-in-app-upgrader/reset 3 -f; cat /etc/data_backup/blacklist.txt | xargs -L1 basename | xargs -L1 pkgcmd -u -n > /tmp/flashreset.log; rm /opt/usr/home/owner/share/flashreset.flag; sync;'
+ExecStartPre=-/bin/sh -c 'if [ ! -e /opt/usr/home/owner/share/osupgrade.flag ]; then exit; fi; /usr/bin/vconftool set -t int db/built-in-app-upgrader/reset 4 -f; rm /opt/usr/home/owner/share/osupgrade.flag; sync;'
+ExecStartPre=-/bin/sh -c 'if [ ! -e /opt/usr/home/owner/share/entry_smart_blacklist.txt ]; then exit; fi; /usr/bin/basic_model_checker; if [ $? -ne 0 ]; then rm /opt/usr/home/owner/share/entry_smart_blacklist.txt; exit; fi; cat /opt/usr/home/owner/share/entry_smart_blacklist.txt | xargs -L1 pkgcmd -u -n > /tmp/set_entry_env.log; mv /opt/usr/home/owner/share/entry_smart_blacklist.txt /opt/usr/home/owner/apps_rw/com.samsung.tv.built-in-app-upgrader/data/unsupported_package.txt; sync;'
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.built-in-app-upgrader launch_event power_on __LAUNCH_APP_MODE__ SYNC
+TimeoutStartSec=infinity
+BusName=com.samsung.tv.built-in-app-upgrader.power-on
+
+[Install]
+WantedBy=multi-user.target.wants

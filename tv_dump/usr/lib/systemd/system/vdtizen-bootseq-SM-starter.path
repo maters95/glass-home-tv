@@ -1,0 +1,6 @@
+[Unit]
+Description=This path will tell you prelaunch applications are launched
+After=dbus.service display-manager.service
+
+[Path]
+PathExists=/tmp/SM_mode

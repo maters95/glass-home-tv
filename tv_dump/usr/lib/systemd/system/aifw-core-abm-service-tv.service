@@ -1,0 +1,12 @@
+[Unit]
+Description=AI Framework core abm update service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/aifw_core_abm_updater
+Restart=no
+User=owner
+Group=users
+
+[Install]
+WantedBy=multi-user.target

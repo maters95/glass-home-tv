@@ -1,0 +1,10 @@
+[Unit]
+Description=WC Starter Launcher
+ConditionPathExists=/tmp/WC_mode
+After=dbus.service net-config.service buxton2.service
+Requires=vdtizen-bootseq-WC-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'WC Start'

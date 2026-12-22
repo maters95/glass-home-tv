@@ -1,0 +1,13 @@
+#RPAC=AeRaYNGdHsqNAGKzwi_qRqCLnhKL~jVoEmVnQnjH|i~mMOaoGnIjvLGOVnTINnphXluOelzJSiYhaO]huiAJ~KPlyNvlWJhiJkPnbnTiBKJncNtiGNzjRmhMcN~KLoqmcOImDImlZjfIoonnWkChQHrjCOxouO_JZlwIEnVM]njhGNsHbhjUSOL
+
+[Unit]
+Description=System screen manager daemon
+DefaultDependencies=no
+
+[Service]
+ExecStart=/usr/bin/screend
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=sysinit.target

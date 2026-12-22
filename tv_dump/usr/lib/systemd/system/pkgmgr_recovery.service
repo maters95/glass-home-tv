@@ -1,0 +1,10 @@
+[Unit]
+Description=pkgmgr recovery
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/etc/pkgmgr-extension/pkgmgr_upgrade.sh'
+
+[Install]
+WantedBy=multi-user.target
+

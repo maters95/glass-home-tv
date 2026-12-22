@@ -1,0 +1,14 @@
+[Unit]
+Description=dapi provider service
+
+[Service]
+User=service_fw
+Group=service_fw
+SupplementaryGroups=priv_mediastorage
+Type=simple
+SmackProcessLabel=System
+ExecStart=/usr/bin/dapi-provider
+
+[Install]
+WantedBy=graphical.target
+

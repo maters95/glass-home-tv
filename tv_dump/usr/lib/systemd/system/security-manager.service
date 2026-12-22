@@ -1,0 +1,11 @@
+[Unit]
+Description=Start the security manager
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/echo 'empty security-manager service'
+
+[Install]
+WantedBy=sysinit.target

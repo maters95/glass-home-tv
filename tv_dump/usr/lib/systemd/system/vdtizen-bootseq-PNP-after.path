@@ -1,0 +1,5 @@
+[Unit]
+Description=This path will tell you 2~3 pages finished while PNP setup
+
+[Path]
+PathExists=/tmp/PNPAfterStart

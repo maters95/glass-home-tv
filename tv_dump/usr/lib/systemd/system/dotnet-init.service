@@ -1,0 +1,14 @@
+#RPAC=p_gAdkAxPEhxY_ABe[wGpqR]cMnmKH]JtNDMvOPjjH|M]ILOcNGniNTLDkvOuIoOPmYmVnFmxnqMYLAj|HULcn|OpHZjUiVjJijkqOCnVmckKncOuIEJ{ORluMGnLHnnILCjFoEhOI[nLKjnhMgo_IcmgIeNimUkfjXlwKsJ]J[KsHeNMHFMsoQIhkHJpjfNcHblV[eyPN
+[Unit]
+Description=Start dotnet initailize service
+After=network.target e17.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+ExecStart=/usr/bin/dotnet-init.sh
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

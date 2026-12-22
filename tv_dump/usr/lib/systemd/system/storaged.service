@@ -1,0 +1,17 @@
+#RPAC=Rn]fBDEhq{JadxzvA]PsPcLlmKm]JWNfMvOpJKI]l^MnNcJGnhkTLGkUovhlkRmXIuKehzJRh{IbO|iVLAN}NPIznVHTJkmjkrkANUIBKiNAoVmFJYoShImCOAOKNdoGNWMBM}i[jbjmnKkwJijbmghwnAKRJaj~ieHGKIk[JbOfJjibi]nTlXaJIm
+
+[Unit]
+Description=System storage daemon
+After=deviced.service dbus.service
+
+[Service]
+Type=notify
+SmackProcessLabel=System::Privileged
+ExecStart=/usr/bin/storaged
+Restart=always
+RestartSec=0
+KillSignal=SIGUSR1
+NotifyAccess=main
+
+[Install]
+WantedBy=starter.target

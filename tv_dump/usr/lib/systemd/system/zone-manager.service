@@ -1,0 +1,18 @@
+#RPAC=[jaheiqRzaA}ZwbcQS|BMoLHl_kujDhVkQJKi_i]llnCnDkhJUMdJToTllOsl{hWNFH[Kqh[Mak_iWlcn}NqlZKULUjILjNrnajVLakjJCOVlEOYOQINoCjLHMkaNgKHLgLLOHJkINoyNWKChBh[kFkPJtKaJ~LdleKjHmKJLbnpMBlAKQIWlNJYiDkxhBIBlClVAV|E
+[Unit]
+Description=Zone Manager Service Daemon
+After=dlogutil.service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+#EnvironmentFile=/run/tizen-mobile-ui
+ExecStartPre=-/bin/sh -c "if [ -e /lib/modules/3.10.30/kernel/fs/ecryptfs/ecryptfs.ko && -z $(lsmod | grep ecryptfs) ]; then /usr/sbin/insmod /lib/modules/3.10.30/kernel/fs/ecryptfs/ecryptfs.ko; fi"
+ExecStart=/usr/bin/zone-manager
+Restart=always
+RestartSec=5
+#StandardOutput=tty
+#TTYPath=/dev/console
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,12 @@
+#RPAC=owkIQMEI]ABbEa[VdbPRsCMLmih]nvJEMTksJHl_i^LMjAOEoknUhfOuNWhLOQMzhTjDH{JsmzlCn_hUHaJ|oSI{KVmtohhiJPnAKUIcNinAJTiFO{oRhXLDjeKlNImBOAkjIan{kbmNNoOrJ}IbhblJJBNUJJm]l^HaJfj]NzKiOVObhMHumcIMJMkAoNkSLyldLOhpkqhtoeiBLxneMaOuNMnbMWuDAS
+
+[Unit]
+Description=Get notification whitelist
+
+[Service]
+User=root
+Group=root
+ExecStart=/usr/sbin/get_noti_code_list.sh
+
+[Install]
+WantedBy=multi-user.target

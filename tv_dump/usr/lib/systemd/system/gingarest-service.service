@@ -1,0 +1,16 @@
+[Unit]
+Description=Ginga rest service
+After=network-online.target
+
+[Service]
+User=owner
+Group=users
+RestartPreventExitStatus=99 # if return code is 99, service does NOT restart
+# ConditionFeatureConfigBoolean=com.samsung/featureconf/broadcasting.support_ginga_ibb # For Tizen 6.0 and above
+# ExecStart=/bin/bash -c "/usr/apps/org.tizen.gingarest/bin/gingarest"
+ExecStart=/usr/bin/app_launcher -s org.tizen.gingarest-service
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target.wants

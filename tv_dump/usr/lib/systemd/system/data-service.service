@@ -1,0 +1,12 @@
+[Unit]
+Description=Start data-service daemon
+
+[Service]
+Type=dbus
+Environment=LD_USE_LOAD_BIAS=1
+BusName=org.tizen.tv.logger
+User=owner
+Group=users
+Restart=always
+RestartSec=0
+ExecStart=/usr/bin/data-service

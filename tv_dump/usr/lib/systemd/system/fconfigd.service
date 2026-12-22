@@ -1,0 +1,13 @@
+#RPAC=PHAjipfM^[dh~rjAmVzWGrQsTBHLlIm|nUkFlVORnjL~h}HljakfJjOwMeNVJwLMnrL[htoGlxOqhzmCJ~Lwmak~jrIZkuiUOkikjSKCnTMaJjNaktHdj[kpI~LDJ]olNFJfjengibiZNyimNCJTkiNcmelTjCkqKaO]LELDnhnYoAOfniLBl~JUhXXExI
+[Unit]
+Description=launch feature config daemon
+DefaultDependencies=false
+
+[Service]
+User=root
+Group=root
+SmackProcessLabel=System
+Type=forking
+ExecStart=/usr/bin/fconfigd -d
+PIDFile=/tmp/.fconfigd.pid
+Restart=always

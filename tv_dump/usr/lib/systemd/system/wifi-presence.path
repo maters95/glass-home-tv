@@ -1,0 +1,7 @@
+#RPAC=]j[TATIeH}^ccAPzwO~pStPhsMlhrJoJimEO{jBHCiqI~KshcjnJrhqiAoeKyoGM^H|mbmCKWHPJSogjsiVixnaOOKjhVo[jLNKHeJvHgkbiRNmoAOBKeHhlanAOIJMIDnknDieNjKbKJn{mtjaOcl[IFoXhEkTn[mEMeJgO~KhlCOQlBisiumbminJKEjMoQMXlfmmISKphWKelCHZKdlAKWKmnBlIrZMa 
+
+[Unit]
+Description=Path activation for com.samsung.tv.wifi-presence
+
+[Path]
+PathExists=/run/user/5001/.pnp_mobileoobe_start

@@ -1,0 +1,11 @@
+[Unit]
+Description=DBUS: org.tizen.tv.appbinarymanager
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.appbinarymanager
+Service=appbinary-manager.service
+AllowWorld=talk
+#INSTANT-ON
+
+

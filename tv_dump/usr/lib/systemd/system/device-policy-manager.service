@@ -1,0 +1,16 @@
+[Unit]
+Description=Device Policy Manager
+Wants=lbs-server.service net-config.service pulseaudio.service
+After=lbs-server.service net-config.service pulseaudio.service
+
+[Service]
+Type=simple
+#User=root
+#Group=root
+SmackProcessLabel=System
+ExecStart=/usr/bin/device-policy-manager -o 5000
+Restart=on-failure
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

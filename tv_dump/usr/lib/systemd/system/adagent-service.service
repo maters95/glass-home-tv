@@ -1,0 +1,18 @@
+[Unit]
+Description=Start adagent-service Daemon
+ConditionPathExists=!/opt/usr/share/systemd/system/pisa-service
+DefaultDependencies=no
+
+[Service]
+User=owner
+Group=users
+SupplementaryGroups=system_share
+Type=simple
+Environment=LD_LIBRARY_PATH=/opt/usr/apps/com.samsung.tv.pisa-service/lib
+ExecStart=/bin/sh -c '/opt/usr/apps/com.samsung.tv.pisa-service/bin/launch_script.sh'
+Restart=on-failure
+RestartSec=5
+CPUSchedulingPolicy=other
+
+[Install]
+WantedBy=basic.target

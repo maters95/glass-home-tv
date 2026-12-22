@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS1: net.netvdconfig
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=net.netvdconfig
+Service=vd-net-config.service
+AllowWorld=talk

@@ -1,0 +1,4 @@
+[Unit]
+Description=Idle Target
+Conflicts=rescue.target
+AllowIsolate=yes

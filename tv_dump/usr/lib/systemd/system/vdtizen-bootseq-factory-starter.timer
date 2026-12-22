@@ -1,0 +1,6 @@
+[Unit]
+Description=factory start target timer
+
+[Timer]
+OnActiveSec=5
+Unit=vdtizen-bootseq-factory-starter.path

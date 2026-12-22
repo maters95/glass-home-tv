@@ -1,0 +1,8 @@
+[Unit]
+Description=DBUS: org.tizen.tv.gamepadservice
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.gamepadservice
+Service=gamepad-service.service
+AllowWorld=talk

@@ -1,0 +1,10 @@
+[Unit]
+Description=RVU Starter Launcher
+ConditionPathExists=/tmp/rvu_mode
+After=dbus.service net-config.service buxton2.service
+Requires=vdtizen-bootseq-rvu-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'RVU Start'

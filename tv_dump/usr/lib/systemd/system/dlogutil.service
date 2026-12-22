@@ -1,0 +1,12 @@
+[Unit]
+Description=dlogutil to display log into ttyS0
+ConditionPathExists=!/opt/etc/disable_dlogutil
+After=systemd-udevd.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/dlogutil -b system -b main -v kerneltime *:E
+StandardOutput=tty
+TTYPath=/dev/console
+OOMScoreAdjust=-1000

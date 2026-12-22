@@ -1,0 +1,17 @@
+[Unit]
+Description= display capture service
+
+[Service]
+User=owner
+Group=users
+Type=dbus
+BusName=samsung.tizen.dcapture
+Restart=always
+Environment=DISPLAY=:0
+ExecStart=/usr/bin/display-capture-service
+
+#[Install]
+#WantedBy=multi-user.target
+#WantedBy=sysinit.target
+#WantedBy=vdtizen-bootseq-idle.target
+#WantedBy=vdtizen-bootseq-delayed.target

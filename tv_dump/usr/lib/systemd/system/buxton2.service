@@ -1,0 +1,13 @@
+[Unit]
+Description=Buxton2 Configuration Service
+After=systemd-tmpfiles-setup.service
+
+[Service]
+Type=oneshot
+Environment=BUXTON_CYNARA_PERMISSIVE_MODE=1
+ExecStart=/bin/sh -c "/usr/bin/awaiter 0.1 /tmp/vconf_ready"
+User=buxton
+RemainAfterExit=yes
+
+[Install]
+WantedBy=basic.target

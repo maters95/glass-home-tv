@@ -1,0 +1,6 @@
+[Unit]
+Description=This path will tell you prelaunch applications are launched
+After=dbus.service tvs_deamon.service net-config.service
+
+[Path]
+PathExists=/tmp/FACTORY_PRODCUTION

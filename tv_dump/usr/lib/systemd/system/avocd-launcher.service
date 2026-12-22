@@ -1,0 +1,11 @@
+[Unit]
+Description=AvoutputControl-launcher service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/avocd
+Restart=always
+RestartSec=2
+NotifyAccess=all

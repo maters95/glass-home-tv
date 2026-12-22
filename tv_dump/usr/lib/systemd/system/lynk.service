@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the lynk(start after tvs-api)
+After=tvs-api.service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/usr/apps/lynk/lynk_startup
+User=owner
+Group=users
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Path Activation for samsunghealth-service-tv
+
+[Path]
+PathChanged=/opt/usr/apps/com.samsung.tv.samsung-health
+PathChanged=/opt/usr/share/systemd/system/samsunghealth-service-tv
+Unit=samsunghealth-service-tv

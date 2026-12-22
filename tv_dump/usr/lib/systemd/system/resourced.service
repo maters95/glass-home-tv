@@ -1,0 +1,12 @@
+[Unit]
+Description=Resource management daemon
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/resourced
+MemoryLimit=30M
+Restart=on-failure
+RestartSec=0
+
+[Install]
+WantedBy=vdtizen-bootseq-predelayed.target

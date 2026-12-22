@@ -1,0 +1,155 @@
+﻿2026-11-06 11:19:11  frame       service-start        previous=none uptime_ms=4167665
+2026-11-06 11:19:16  frame       sync                 frame=441 sent=0 skipped=0 dates_http=200
+2026-11-06 11:19:39  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:19:41  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:19:52  tv          summary              minutes=0 ticks=0 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=2
+2026-11-06 11:20:54  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:20:56  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:20:57  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:20:57  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 11:20:58  tv          app-weather-fetch    ok=True
+2026-11-06 11:21:12  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=91 followLagMaxMs=91 ignored=0 shownFrame=1 shownRandom=1
+2026-11-06 11:22:03  frame       service-start        previous=2026-11-06T11:19:16.140+1100 sync uptime_ms=4339693
+2026-11-06 11:22:08  frame       sync                 frame=441 sent=0 skipped=0 dates_http=200
+2026-11-06 11:22:26  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:22:28  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:22:29  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:22:29  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 11:22:30  tv          app-weather-fetch    ok=True
+2026-11-06 11:22:34  frame       service-forgot-slide resending
+2026-11-06 11:22:44  frame       service-forgot-slide resending
+2026-11-06 11:22:54  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=351 followLagMaxMs=351 ignored=0 shownFrame=1 shownRandom=3
+2026-11-06 11:23:22  frame       service-start        previous=2026-11-06T11:22:44.766+1100 service-forgot-slide uptime_ms=4418278
+2026-11-06 11:23:26  frame       sync                 frame=441 sent=0 skipped=0 dates_http=200
+2026-11-06 11:23:39  tv          app-hidden           
+2026-11-06 11:23:57  frame       service-start        previous=2026-11-06T11:23:26.684+1100 sync uptime_ms=4453023
+2026-11-06 11:24:01  frame       sync                 frame=441 sent=0 skipped=0 dates_http=200
+2026-11-06 11:28:29  frame       tv-silent-ignored    silent_s=7
+2026-11-06 11:28:36  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:28:36  tv          app-start-photo      source=frame tickAgeMs=25395
+2026-11-06 11:28:37  tv          app-weather-fetch    ok=True
+2026-11-06 11:28:39  tv          app-hidden           
+2026-11-06 11:28:40  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:28:41  tv          app-start-photo      source=frame tickAgeMs=29038
+2026-11-06 11:28:41  tv          app-weather-fetch    ok=True
+2026-11-06 11:28:41  frame       slide-unmatched      media=-7035196031364709768 score=0.19029649
+2026-11-06 11:28:42  tv          tick-unmatched       name=
+2026-11-06 11:31:16  tv          app-hidden           
+2026-11-06 11:31:52  frame       tv-on                off_s=36
+2026-11-06 11:31:52  frame       boot-start           
+2026-11-06 11:31:52  frame       resend               name=1719834742405.jpeg
+2026-11-06 11:32:10  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:32:10  tv          app-start-photo      source=frame tickAgeMs=15562
+2026-11-06 11:32:12  tv          app-weather-fetch    ok=True
+2026-11-06 11:32:15  frame       app-check            at_s=18 result=unknown unanswered=17 ms=4027
+2026-11-06 11:32:52  frame       resend               name=1719834740154.jpeg
+2026-11-06 11:33:07  frame       gh-settled           launches=0 visible_at_s=57 settled_at_s=72
+2026-11-06 11:34:47  tv          app-hidden           
+2026-11-06 11:35:15  frame       tv-on                off_s=28
+2026-11-06 11:35:15  frame       boot-start           
+2026-11-06 11:35:15  frame       resend               name=1719834615121.jpeg
+2026-11-06 11:35:20  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:35:21  tv          app-start-photo      source=frame tickAgeMs=5816
+2026-11-06 11:35:22  tv          app-weather-fetch    ok=True
+2026-11-06 11:35:36  frame       resend               name=1719834613318.jpeg
+2026-11-06 11:35:49  frame       gh-settled           launches=0 visible_at_s=16 settled_at_s=31
+2026-11-06 11:37:57  tv          app-hidden           
+2026-11-06 11:38:16  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:38:17  tv          app-start-photo      source=frame tickAgeMs=26777
+2026-11-06 11:38:18  tv          app-weather-fetch    ok=True
+2026-11-06 11:38:19  frame       tv-silent-ignored    silent_s=12
+2026-11-06 11:38:20  tv          app-hidden           
+2026-11-06 11:38:20  tv          app-start            cold=True version=1.0.0
+2026-11-06 11:38:21  tv          app-start-photo      source=frame tickAgeMs=30344
+2026-11-06 11:38:21  tv          app-weather-fetch    ok=True
+2026-11-06 11:38:25  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:39:30  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:39:33  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:39:33  tv          app-start            cold=True caller=unknown op=default version=1.0.0
+2026-11-06 11:39:33  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 11:39:34  tv          app-weather-fetch    ok=True
+2026-11-06 11:39:38  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=1 followLagAvgMs=509 followLagMaxMs=509 ignored=0 shownFrame=1 shownRandom=1
+2026-11-06 11:39:41  frame       resend               name=1719834485116.jpeg
+2026-11-06 11:39:41  frame       service-forgot-slide resent the current slide
+2026-11-06 11:39:41  tv          app-hidden           
+2026-11-06 11:39:58  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 11:39:59  tv          app-start-photo      source=frame tickAgeMs=4035
+2026-11-06 11:40:00  tv          app-weather-fetch    ok=True
+2026-11-06 11:40:04  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=1 shownRandom=0
+2026-11-06 11:40:19  tv          app-hidden           
+2026-11-06 11:41:35  frame       tv-on                off_s=44
+2026-11-06 11:41:35  frame       boot-start           
+2026-11-06 11:41:36  frame       resend               name=1719834480061.jpeg
+2026-11-06 11:41:43  frame       app-check            at_s=3 result=unknown unanswered=17 ms=4014
+2026-11-06 11:41:51  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 11:41:52  tv          app-start-photo      source=frame tickAgeMs=12599
+2026-11-06 11:41:54  tv          app-weather-fetch    ok=True
+2026-11-06 11:42:30  frame       resend               name=1719834476629.jpeg
+2026-11-06 11:42:39  frame       gh-settled           launches=0 visible_at_s=48 settled_at_s=60
+2026-11-06 11:44:07  tv          summary              minutes=4 ticks=9 ticksUnmatched=0 followed=5 followLagAvgMs=406 followLagMaxMs=588 ignored=0 shownFrame=6 shownRandom=0
+2026-11-06 11:45:05  tv          app-hidden           
+2026-11-06 11:46:03  frame       tv-on                off_s=58
+2026-11-06 11:46:03  frame       boot-start           
+2026-11-06 11:46:03  frame       resend               name=1709351616014.jpeg
+2026-11-06 11:46:16  frame       app-check            at_s=8 result=unknown unanswered=17 ms=4022
+2026-11-06 11:46:22  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:46:24  tv          app-weather-fetch    ok=True
+2026-11-06 11:46:24  tv          app-hidden           
+2026-11-06 11:47:15  frame       app-check            at_s=67 result=unknown unanswered=16 ms=4016
+2026-11-06 11:47:45  frame       app-check            at_s=98 result=3201907018807 ms=4017
+2026-11-06 11:47:45  frame       backoff              reason=user-app app=3201907018807 at_s=95
+2026-11-06 11:48:05  frame       tv-silent-ignored    silent_s=14
+2026-11-06 11:48:48  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0
+2026-11-06 11:49:37  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 11:49:38  frame       tv-on                off_s=34
+2026-11-06 11:49:38  frame       boot-start           
+2026-11-06 11:49:38  tv          app-weather-fetch    ok=True
+2026-11-06 11:49:38  tv          app-start-photo      source=frame tickAgeMs=10012
+2026-11-06 11:49:38  frame       resend               name=1709351476742.jpeg
+2026-11-06 11:49:43  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:49:45  frame       app-check            at_s=3 result=unknown unanswered=17 ms=4014
+2026-11-06 11:50:30  frame       resend               name=1709351475810.jpeg
+2026-11-06 11:50:41  frame       gh-settled           launches=0 visible_at_s=47 settled_at_s=60
+2026-11-06 11:51:56  tv          summary              minutes=3 ticks=9 ticksUnmatched=0 followed=6 followLagAvgMs=376 followLagMaxMs=712 ignored=0 shownFrame=7 shownRandom=0
+2026-11-06 11:52:10  tv          app-hidden           
+2026-11-06 11:53:31  frame       tv-on                off_s=70
+2026-11-06 11:53:31  frame       boot-start           
+2026-11-06 11:53:31  frame       resend               name=1709351473723.jpeg
+2026-11-06 11:53:38  frame       app-check            at_s=3 result=unknown unanswered=17 ms=4014
+2026-11-06 11:53:39  tv          service-start        version=1.0.0 node=v4.4.3 listening=1
+2026-11-06 11:53:43  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 11:53:43  tv          app-weather-fetch    ok=True
+2026-11-06 11:53:43  tv          app-start-photo      source=random tickAgeMs=
+2026-11-06 11:53:44  tv          warnings-fetch       ok=True count=0
+2026-11-06 11:53:57  frame       heartbeat            uptime_ms=6253029
+2026-11-06 11:54:03  frame       slides               count=58 unmatched=1 tiebreaks=0 current=1709351473092.jpeg
+2026-11-06 11:54:20  frame       resend               name=1709351473092.jpeg
+2026-11-06 11:54:32  frame       gh-settled           launches=0 visible_at_s=47 settled_at_s=59
+2026-11-06 11:55:57  tv          summary              minutes=2 ticks=5 ticksUnmatched=0 followed=5 followLagAvgMs=524 followLagMaxMs=980 ignored=0 shownFrame=5 shownRandom=3
+2026-11-06 11:56:11  tv          app-hidden           
+2026-11-06 11:57:03  frame       tv-on                off_s=51
+2026-11-06 11:57:03  frame       boot-start           
+2026-11-06 11:57:03  frame       resend               name=1709351314992.jpeg
+2026-11-06 11:57:08  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 11:57:09  frame       app-check            at_s=1 result=unknown unanswered=16 ms=4013
+2026-11-06 11:57:09  tv          app-start-photo      source=frame tickAgeMs=3911
+2026-11-06 11:57:10  tv          app-weather-fetch    ok=True
+2026-11-06 11:57:49  frame       resend               name=1709351314063.jpeg
+2026-11-06 11:57:58  frame       gh-settled           launches=0 visible_at_s=41 settled_at_s=52
+2026-11-06 11:59:28  tv          summary              minutes=4 ticks=9 ticksUnmatched=0 followed=7 followLagAvgMs=383 followLagMaxMs=726 ignored=0 shownFrame=7 shownRandom=0
+2026-11-06 11:59:45  tv          app-hidden           
+2026-11-06 11:59:57  frame       service-start        previous=2026-11-06T11:57:58.775+1100 gh-settled uptime_ms=6613397
+2026-11-06 12:00:34  frame       tv-on                off_s=36
+2026-11-06 12:00:34  frame       boot-start           
+2026-11-06 12:00:39  tv          app-start            cold=True caller=org.tizen.litewebappservice op=default version=1.0.0
+2026-11-06 12:00:40  tv          app-start-photo      source=frame tickAgeMs=84231
+2026-11-06 12:00:42  frame       app-check            at_s=3 result=unknown unanswered=17 ms=4307
+2026-11-06 12:00:42  tv          app-weather-fetch    ok=True
+2026-11-06 12:01:06  frame       sync                 frame=441 sent=0 skipped=0 dates_http=200
+2026-11-06 12:01:21  frame       resend               name=1709351035359.jpeg
+2026-11-06 12:01:34  frame       gh-settled           launches=0 visible_at_s=42 settled_at_s=57
+2026-11-06 12:02:57  tv          summary              minutes=3 ticks=7 ticksUnmatched=0 followed=7 followLagAvgMs=632 followLagMaxMs=955 ignored=0 shownFrame=8 shownRandom=0
+2026-11-06 12:03:33  tv          remote-activity      
+2026-11-06 12:03:41  tv          app-hidden           
+2026-11-06 12:05:13  tv          summary              minutes=2 ticks=4 ticksUnmatched=0 followed=1 followLagAvgMs=617 followLagMaxMs=617 ignored=0 shownFrame=1 shownRandom=0
+2026-11-06 12:05:30  tv          summary              minutes=0 ticks=1 ticksUnmatched=0 followed=0 followLagAvgMs= followLagMaxMs=0 ignored=0 shownFrame=0 shownRandom=0

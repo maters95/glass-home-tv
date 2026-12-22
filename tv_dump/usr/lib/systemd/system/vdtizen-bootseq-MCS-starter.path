@@ -1,0 +1,7 @@
+[Unit]
+Description=This path will tell you Multi-Channel Speaker boot services are launched
+After=dbus.service
+DefaultDependencies=false
+
+[Path]
+PathExists=/opt/usr/apps/MCS_mode 

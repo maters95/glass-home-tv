@@ -1,0 +1,13 @@
+[Unit]
+Description=Emergency Log Transmitter
+After=dbus.service dbus.socket deviced.service
+ConditionPathExists=!/tmp/eltlaunch.cond
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/emergencyLogTransmitter
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

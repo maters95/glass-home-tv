@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS1: net.netconfig
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=net.netconfig
+Service=net-config.service
+AllowWorld=talk

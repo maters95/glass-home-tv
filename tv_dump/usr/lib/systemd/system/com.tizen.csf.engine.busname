@@ -1,0 +1,8 @@
+[Unit]
+Description=DBUS: com.tizen.csf.engine
+Documentation=man:systemd(1)
+
+[BusName]
+Name=com.tizen.csf.engine
+Service=csf-content-engine.service
+AllowWorld=talk

@@ -1,0 +1,5 @@
+2026-12-05T07:00:40Z stage S0-preflight
+2026-12-05T07:00:40Z uid=0 label=System::Privileged run=/opt/usr/share/tvroot/.setup-xbk10964
+2026-12-05T07:00:40Z stage S1-fetch
+2026-12-05T07:00:40Z stage S2-read
+2026-12-05T07:00:40Z FAIL: window hash mismatch (got 688b55b277a728888ce41d477111127cc0a8bc0e8d23093b4f607264bf12889b want 7d0f116e201ba20692cab9e34d52231fb0dbceddcf51aa2ceb2c8b2a2346b98f)

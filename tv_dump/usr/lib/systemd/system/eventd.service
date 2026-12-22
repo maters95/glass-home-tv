@@ -1,0 +1,11 @@
+[Unit]
+Description=Event daemon for on demand process
+After=deviced.service
+
+[Service]
+User=owner
+Group=users
+Restart=always
+ExecStart=/usr/bin/eventd
+
+

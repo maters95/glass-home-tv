@@ -1,0 +1,15 @@
+[Unit]
+Description=Camera configuration file manager abm update service
+After=appbinary-manager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/camera_conf_mgr_abm_tv
+Restart=no
+User=owner
+Group=users
+Capabilities=cap_chown,cap_dac_override,cap_mac_admin=i
+SecureBits=keep-caps
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Register TV
+After=bluetooth-frwk-service.service buxton2.service net-config.service register-device.service
+
+[Service]
+User=owner
+Group=users
+Restart=always
+RestartSec=0
+Environment=DISPLAY=:0
+Environment=ELM_SCALE=2.0
+Environment=ECORE_IMF_MODULE=isf
+Environment=ELM_ENGINE=gl
+Environment=ELM_ACCEL=gl
+Environment=ELM_FINGER_SIZE=0
+Environment=EVAS_FONT_DPI=72
+Environment=EVAS_GL_NO_BLACKLIST=1
+Type=simple
+ExecStart=/usr/apps/org.tizen.registertv/bin/registertv
+

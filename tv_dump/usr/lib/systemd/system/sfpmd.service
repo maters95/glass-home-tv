@@ -1,0 +1,11 @@
+[Unit]
+Description=Smart Security Product daemon start
+
+[Service]
+Restart=always
+RestartSec=1
+ExecStart=/usr/bin/sfpmd
+
+[Install]
+WantedBy=multi-user.target
+

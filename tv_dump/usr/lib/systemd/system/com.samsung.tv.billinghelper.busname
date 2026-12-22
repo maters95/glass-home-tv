@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: com.samsung.tv.billinghelper
+Documentation=man:systemd(1)
+
+[BusName]
+Name=com.samsung.tv.billinghelper
+Service=com.samsung.tv.billing-helper.service
+AllowWorld=talk
+

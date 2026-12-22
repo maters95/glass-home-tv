@@ -1,0 +1,15 @@
+[Unit]
+Description=SourceService
+After=context-manager.service
+After=tvs_deamon.service
+After=org.tizen.tv.factory-service.service
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/source-service
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=starter.target

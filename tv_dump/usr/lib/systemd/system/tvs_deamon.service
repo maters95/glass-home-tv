@@ -1,0 +1,12 @@
+[Unit]
+Description=Start the TV service daemon
+DefaultDependencies=no
+
+[Service]
+Environment=LD_USE_LOAD_BIAS=1
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+OOMScoreAdjust=-1000
+Type=simple
+ExecStart=/usr/bin/tvs-daemon
+Restart=on-failure
+

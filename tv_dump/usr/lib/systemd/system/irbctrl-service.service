@@ -1,0 +1,14 @@
+#RPAC=jrkEi[CNCmuzVBSprSbmOMhL}KTOfMtJqoki~I~ImnCkFkkkumFKWoTIMORixIuoGI{nrl{hbN~mwIAj]nRhzjUiUKilhKsOajwIAJJnCjTLEn{KqmBKeO[KkorlEnSMGhkh}OUjINmhTkLLsIrJcKyovn]OzMTLFkUI}NhiGnPMbMsLGMBiNjIoGn~LFMohDM]nROVlQJhMDIfX]{|
+
+[Unit]
+Description=irbCtrl-service service
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/IrbCtrlDaemon
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

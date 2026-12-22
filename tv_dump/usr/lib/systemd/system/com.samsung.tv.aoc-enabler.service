@@ -1,0 +1,14 @@
+[Unit]
+Description=aoc-enabler
+ConditionPathExists=/tmp/b2btv_mode
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/launch_app com.samsung.tv.aoc-enabler
+
+[Install]
+WantedBy=multi-user.target
+
+

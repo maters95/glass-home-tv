@@ -1,0 +1,13 @@
+[Unit]
+Description=Connection service
+DefaultDependencies=no
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Type=dbus
+BusName=net.connman
+ExecStart=/usr/sbin/connmand --nodnsproxy --nodaemon --noplugin vpn
+Restart=always
+
+[Install]
+WantedBy=sysinit.target

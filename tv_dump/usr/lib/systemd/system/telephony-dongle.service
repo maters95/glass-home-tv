@@ -1,0 +1,12 @@
+[Unit]
+Description=Telephony module loader
+
+[Service]
+User=root
+Group=root
+Type=simple
+ExecStart=/usr/bin/telephony_init.sh
+
+[Install]
+WantedBy=multi-user.target
+WantedBy=vdtizen-bootseq-PNP-sysinit.target

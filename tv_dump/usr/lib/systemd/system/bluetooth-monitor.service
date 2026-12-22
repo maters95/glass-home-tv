@@ -1,0 +1,13 @@
+# bt-service check previous BT-connection status and re-activate BT when boot.
+
+[Unit]
+Description=Bluetooth Service Monitor
+
+[Service]
+ExecStart=/bin/sh -c '/bin/fms_bt_monitor_launch.sh "com.samsung/featureconf/tizenlite.basicsmart_restrict_service_execution" "/usr/bin/bt-monitor"'
+#ExecStart=/usr/bin/bt-monitor
+Restart=on-abnormal
+RestartSec=2
+
+[Install]
+WantedBy=starter.target.wants

@@ -1,0 +1,9 @@
+[Unit]
+Description=Camera configuration file manager abm update service
+
+[Timer]
+OnBootSec=100
+Unit=camera-conf-mgr-abm-tv.service
+
+[Install]
+WantedBy=timers.target

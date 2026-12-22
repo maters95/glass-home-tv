@@ -1,0 +1,12 @@
+[Unit]
+Description=User Awareness Frwk Manager
+
+[Service]
+Type=dbus
+User=network_fw
+Group=network_fw
+BusName=net.uamd
+SmackProcessLabel=System
+ExecStart=/usr/bin/ua-manager
+Capabilities=cap_net_raw,cap_sys_rawio=i
+SecureBits=keep-caps

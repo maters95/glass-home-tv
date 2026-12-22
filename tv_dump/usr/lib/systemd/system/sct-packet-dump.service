@@ -1,0 +1,15 @@
+#RPAC=JVTh]mZFEiT]oBGO{Wb_PrSchmhjl}NtJFlvoROjh~I}hLkcKDOijVIDKWOvlNkpHYITkgH{OSMXlAj|LtmAO]JsIYouHUjIhjnrkAJwLanHnbKtHeN[jRMhiAN]ooOHIBkkOwH{i}nzJLnqKtjwhBIIkej]NRjCMmL]IBkdo[kQjEjgIDMpMFHcIoNjJFK~iFhLLem}OrOtHpnkiDM}A[qz
+[Unit]
+Description=SmartHub Connection Test Daemon
+After= dbus.service dbus.socket deviced.service
+ConditionPathExists=/opt/usr/apps/org.tizen.smarthub-connection-test/data/service-cond-flag
+[Service]
+Type=dbus
+BusName=org.tizen.GDBus.SmartHubConnectionTest
+ExecStart=/usr/bin/sct-packet-dump
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=vdtizen-bootseq-idle.target

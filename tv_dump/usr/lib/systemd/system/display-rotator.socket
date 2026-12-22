@@ -1,0 +1,12 @@
+[Unit]
+Description=Display-rotator socket
+DefaultDependencies=no
+
+[Socket]
+SocketUser=display
+SocketGroup=display
+ListenStream=/run/.display-rotator.socket
+SocketMode=0777
+PassCredentials=yes
+SmackLabelIPIn=*
+SmackLabelIPOut=@

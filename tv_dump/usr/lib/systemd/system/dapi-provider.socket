@@ -1,0 +1,8 @@
+[Socket]
+ListenStream=/tmp/.dapi-provider.sock
+SocketMode=0777
+PassCredentials=yes
+Accept=false
+
+[Install]
+WantedBy=sockets.target

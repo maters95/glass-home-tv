@@ -1,0 +1,14 @@
+[Unit]
+Description=globoplayapp application Service
+After=network.target tvs_deamon.service org.tizen.webappservice.service
+[Service]
+Type=dbus
+BusName=org.tizen.globoplayservice.dbus
+User=owner
+Group=users
+RestartPreventExitStatus=99
+Restart=always
+RestartSec=5
+ExecStart=/bin/bash -c "source /etc/profile && export WAYLAND_DISPLAY=tv-viewer-compositor && /usr/apps/org.tizen.globoplayapp.service/bin/org.tizen.globoplayapp.service"
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target

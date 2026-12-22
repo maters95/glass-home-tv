@@ -1,0 +1,14 @@
+[Unit]
+Description=WiFi Direct Manager service
+After=net-config.service
+DefaultDependencies=no
+
+[Service]
+ExecStart=/usr/bin/wfd-manager
+Restart=always
+RestartSec=0
+Sockets=wfd-manager.socket
+
+[Install]
+WantedBy=multi-user.target.wants
+

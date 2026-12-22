@@ -1,0 +1,10 @@
+[Unit]
+Description=Display manager setup service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/bin/awaiter 0.1 /run/.wm_ready'
+
+[Install]
+WantedBy=graphical.target

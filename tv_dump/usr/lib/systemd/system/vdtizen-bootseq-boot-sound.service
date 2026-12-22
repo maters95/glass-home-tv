@@ -1,0 +1,8 @@
+[Unit]
+Description=boot sound
+DefaultDependencies=no
+ 
+[Service]
+ExecStart=/usr/bin/boot-sound
+User=owner
+Group=users

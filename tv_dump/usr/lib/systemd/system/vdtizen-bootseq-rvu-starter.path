@@ -1,0 +1,6 @@
+[Unit]
+Description=This path will tell you prelaunch applications are launched
+After=dbus.service net-config.service
+
+[Path]
+PathExists=/tmp/rvu_mode

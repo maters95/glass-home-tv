@@ -1,0 +1,18 @@
+[Unit]
+Description=context-aware-service
+Requires=data-service.service
+After=dbus.service data-service.service
+ConditionPathExists=/tmp/AFTER_PRODUCTION
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.contextaware2
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/context-aware-service
+RestartSec=10
+Restart=always
+User=owner
+Group=users
+
+[Install]
+WantedBy=multi-user.target.wants

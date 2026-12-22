@@ -1,0 +1,10 @@
+#RPAC=MMsJTDHSlKbHMzwaNPrrCLLlIi}nUnDIvosoIL}H~HmJAkgohNwiEnVowiNjRHyMwkghxnPLyMan|lVHcN^jPH{KvlWNHHhkQnbjUMboKOBOwiejXnSicIeorkHOxHAoijTHPhyNBMlNBLvNJOElKMUJ[Luksk_ltOCKVn^JXIFNqmBlbJsHuKZkROAJBibH^IeLcmto}jSNSlGhiMDhE^pyi
+
+[Unit]
+Description=TV application boot manager
+DefaultDependencies=no
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/app-boot-manager

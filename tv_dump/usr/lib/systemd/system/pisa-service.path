@@ -1,0 +1,6 @@
+[Unit]
+Description=Check for starting pisa-service
+DefaultDependencies=false
+
+[Path]
+PathChanged=/opt/usr/share/systemd/system/pisa-service

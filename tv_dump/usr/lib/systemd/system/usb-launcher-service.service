@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the usb-launcher-service
+After=csf-content-engine.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/usb-launcher-service
+Restart=always
+
+[Install]
+WantedBy=delayed.target

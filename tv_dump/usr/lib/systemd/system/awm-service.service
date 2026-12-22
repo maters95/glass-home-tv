@@ -1,0 +1,14 @@
+[Unit]
+Description=awm-app-service
+After=context-aware-service.service
+
+[Service]
+Type=simple
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/sbin/awm-app
+RestartSec=10
+User=owner
+Group=users
+
+[Install]
+WantedBy=multi-user.target.wants

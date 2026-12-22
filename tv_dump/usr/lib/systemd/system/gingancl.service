@@ -1,0 +1,9 @@
+[Unit]
+Description=ginganclapp dbus service
+
+[Service]
+Type=dbus
+BusName=com.samsung.gingancl.gingancl
+User=owner
+Group=users
+ExecStart=/bin/bash -c "source /etc/profile && export WAYLAND_DISPLAY=tv-viewer-compositor && /usr/ug/gingancl/gingancl"

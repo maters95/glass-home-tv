@@ -1,0 +1,14 @@
+[Unit]
+Description=Start the Pvr service
+After=dbus.service
+
+[Service]
+User=owner
+Group=users
+SupplementaryGroups=system_share
+Type=simple
+ExecStart=/usr/bin/pvr-service
+Restart=on-failure
+
+[Install]
+WantedBy=basic.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Tizen SES usb installer
+
+[Service]
+User=owner
+Group=users
+ExecStart=/usr/bin/ses-usb-installer.sh %i

@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate environment from /etc/profile.d
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "/usr/bin/awaiter 0.1 /tmp/tizen-mobile-ui-ready;/bin/ln -sf /opt/tizen-mobile-ui-sh /run/tizen-mobile-ui"
+ExecStartPost=/bin/cp /run/tizen-mobile-ui /run/tizen-mobile-env
+RemainAfterExit=yes

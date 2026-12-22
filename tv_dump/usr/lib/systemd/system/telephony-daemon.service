@@ -1,0 +1,12 @@
+[Unit]
+Description=Telephony daemon
+
+[Service]
+User=telephony
+Group=telephony
+SmackProcessLabel=System
+ExecStart=/usr/bin/telephony-daemon
+Restart=on-failure
+RestartSec=0
+Capabilities=cap_net_raw,cap_net_admin,cap_dac_override=i
+SecureBits=keep-caps

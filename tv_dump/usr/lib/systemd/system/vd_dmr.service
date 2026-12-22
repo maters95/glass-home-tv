@@ -1,0 +1,18 @@
+[Unit]
+Description=DLNA DMR daemon
+Requires=dbus.service register-device.service
+After=dbus.service register-device.service buxton2.service net-config.service
+
+[Service]
+ExecStart=/usr/apps/dmr_service_app/bin/dmr
+Type=simple
+Restart=always
+User=owner
+Group=users
+OOMScoreAdjust=-900
+
+[Install]
+#WantedBy=multi-user.target
+#WantedBy=vdtizen-bootseq-idle.target
+
+

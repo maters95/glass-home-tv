@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: com.samsung.tv.built-in-app-upgrader.power-on
+Documentation=man:systemd(1)
+
+[BusName]
+Name=com.samsung.tv.built-in-app-upgrader.power-on
+Service=com.samsung.tv.built-in-app-upgrader.power-on.service
+AllowWorld=talk
+#INSTANT-ON

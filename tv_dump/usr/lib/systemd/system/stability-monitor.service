@@ -1,0 +1,22 @@
+#RPAC=byW{gDHsvFCljzVizQr~bHMhKM~jtNdlujPJKm_i_MLJAjejjKUhGJuNwhONqlyLtnGIyORMXlaN]IwIak}NsIzoUhWOhLjNqkBNwLAkhkBJTLFK{JshiIBoCKkN]Hfkumeh_K{nmIlnyLUoJJFmYIaKYidOBI|mSjcOhl|nAodJUmfiumwlGMnKfIVOzHDLCmclrhUoBiTnyOELpMdi[jwoT{eqM
+[Unit]
+Description=Launch stability-monitor
+DefaultDependencies=false
+Requires=dbus.service
+After=dbus.service
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+StandardOutput=tty
+TTYPath=/dev/console
+##RemainAfterExit=yes
+ExecStartPre=/bin/sh -c "echo -e '\nLoading stability monitor...\n'"
+ExecStart=/usr/bin/stability-monitor
+EnvironmentFile=/run/tizen-mobile-env
+Environment=XDG_RUNTIME_DIR=/run/user/5001
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=sysinit.target

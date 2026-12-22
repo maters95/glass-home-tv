@@ -1,0 +1,12 @@
+#RPAC=k[lFzOyPskPDHsjBACAzwgsQr_cioMJL}nwOEIWkSnkm^L_lmJBjFjkntIENVOUiokPMYmTOEL{nRhZhaO~IULAO|OSlzkWHvnImiksOakVIAJIOAkvLDo{kRh}LCoannNUhfo[MELoNhjSNLk~lwKLJChpofOchtOlLLibHFkFj~jmIaO|MeMLMtlCLIOKOeKuI}th
+
+[Unit]
+Description=Check integrity of vdca pem file
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/apps/ca-manager/check_vdca.sh
+
+[Install]
+WantedBy=basic.target

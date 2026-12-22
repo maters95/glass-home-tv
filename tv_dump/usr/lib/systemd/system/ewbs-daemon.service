@@ -1,0 +1,14 @@
+[Unit]
+Description=ewbsDaemonNotify
+DefaultDependencies=no
+After=context-manager.service tvs_deamon.service org.tizen.tv.factory-service.service ac.service
+
+[Service]
+User=owner
+Group=users
+Type=simple
+ExecStart=/usr/bin/ewbs-daemon 
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

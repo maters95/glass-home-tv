@@ -1,0 +1,16 @@
+[Unit]
+Description=Start automatic content recognition service
+Requires=dbus.service cis.service
+After=dbus.service cis.service
+
+[Service]
+##2015.11.16 Requested by j-zero.hwang(SWC)
+#Type=dbus
+#BusName=samsung.tizen.acr
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/bin/acr
+SupplementaryGroups=recording
+Restart=on-failure
+RestartSec=90

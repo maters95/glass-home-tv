@@ -1,0 +1,18 @@
+[Unit]
+Description=Start the voice app
+After= sound-server.service
+ConditionPathExists=/tmp/AFTER_PRODUCTION
+ConditionPathExists=!/opt/usr/share/systemd/system/org.tizen.voice-app
+DefaultDependencies=false
+
+[Service]
+Environment=LD_USE_LOAD_BIAS=1
+Type=oneshot
+RemainAfterExit=yes
+User=owner
+Group=users
+Environment=DISPLAY=:0
+ExecStart = /usr/bin/app_launcher -s org.tizen.voice-app
+
+[Install]
+WantedBy=multi-user.target.wants

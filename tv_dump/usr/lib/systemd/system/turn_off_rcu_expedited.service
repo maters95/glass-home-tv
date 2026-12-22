@@ -1,0 +1,5 @@
+[Unit]
+Description=turn off rcu.expedited
+
+[Service]
+ExecStart=/bin/sh -c 'echo 0 > /sys/kernel/rcu_expedited'

@@ -1,0 +1,269 @@
+#!/bin/sh
+# tiz0wn root command agent - turns "root at boot" into "root whenever I ask".
+#
+# Design rules, each deliberate:
+#   * no listener: the TV never opens a port;
+#   * jobs are *content*, executed as `sh -c "$(cat job)"`, so UEP is bypassed
+#     and the same mechanism works for every job;
+#   * a job's output is framed by a start line (written first) and an end line
+#     (written last, carrying rc); the reader keys off the first start and the
+#     last end, so command output that mimics a frame line cannot displace them;
+#   * every job has a deadline and its whole process group is killed on expiry;
+#   * `disabled` makes it idle without a reboot; removing the file re-arms it;
+#   * it never exits, so a stray kill is recovered on the next boot.
+#
+# Boundary note: `in/` is 0777 on purpose. Anything at sdk level can run root
+# commands. On a single-user TV behind a router that is the point; on a shared
+# LAN it is worth stating.
+set -u
+# TIZ0WN_PATH is a test seam only; on the device it is unset.
+PATH=${TIZ0WN_PATH:-/usr/sbin:/usr/bin:/sbin:/bin}
+export PATH
+umask 022
+
+D=${TIZ0WN_DIR:-/opt/usr/share/tvroot}
+IN="$D/cmd/in"
+OUT="$D/cmd/out"
+# Claimed jobs move here before they run. run/ is on persistent /opt, so a job
+# interrupted mid-run (crash, or a job that reboots the set) is found here at the
+# next start and quarantined instead of replaying from in/ on every boot.
+RUN="$D/cmd/run"
+LOG="$D/agent.log"
+DISABLED="$D/cmd/disabled"
+PIDFILE="$D/agent.pid"
+JOB_TIMEOUT=${TIZ0WN_JOB_TIMEOUT:-120}
+OUT_UID=${TIZ0WN_OUT_UID:-901}
+MAX_JOBS=${TIZ0WN_MAX_JOBS:-32}
+MAX_JOB_BYTES=${TIZ0WN_MAX_JOB_BYTES:-65536}
+LOG_BYTES=${TIZ0WN_LOG_BYTES:-65536}
+case $MAX_JOBS in
+    ''|*[!0-9]*) MAX_JOBS=32 ;;
+    *) [ "$MAX_JOBS" -ge 1 ] 2>/dev/null || MAX_JOBS=32 ;;
+esac
+case $MAX_JOB_BYTES in
+    ''|*[!0-9]*) MAX_JOB_BYTES=65536 ;;
+    *) [ "$MAX_JOB_BYTES" -ge 1 ] 2>/dev/null || MAX_JOB_BYTES=65536 ;;
+esac
+case $LOG_BYTES in
+    ''|*[!0-9]*) LOG_BYTES=65536 ;;
+    *) [ "$LOG_BYTES" -ge 1 ] 2>/dev/null || LOG_BYTES=65536 ;;
+esac
+# Both are optional; the watchdog covers the deadline when timeout is absent.
+SETSID=$(command -v setsid 2>/dev/null || true)
+TIMEOUT=$(command -v timeout 2>/dev/null || true)
+
+log() {
+    if [ -f "$LOG" ]; then
+        log_size=$(wc -c <"$LOG" 2>/dev/null) || log_size=0
+        if [ "$log_size" -gt "$LOG_BYTES" ] 2>/dev/null; then
+            [ -d "$LOG.1" ] || {
+                mv -f "$LOG" "$LOG.1" 2>/dev/null && (: >"$LOG") 2>/dev/null || true
+            }
+        fi
+    fi
+    printf '%s %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || echo unknown)" "$*" \
+        >>"$LOG" 2>/dev/null || true
+}
+
+finish_job() {
+    rc=$1
+    mv "$part" "$out" 2>/dev/null || { log "publish $name result failed"; return 1; }
+    printf 'rc=%s utc=%s\n' "$rc" "$(date -u '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || echo unknown)" \
+        >"$done_part" 2>/dev/null && mv "$done_part" "$done" 2>/dev/null || {
+        log "publish $name marker failed"
+        return 1
+    }
+}
+
+# A content-invoked shell has no useful script path in argv. Field 22 of
+# /proc/<pid>/stat distinguishes a surviving agent from a reused PID.
+agent_starttime() {
+    stat_line=$(cat "$2/$1/stat" 2>/dev/null) || return 1
+    stat_tail=${stat_line##*) }
+    [ "$stat_tail" != "$stat_line" ] || return 1
+    starttime=$(printf '%s\n' "$stat_tail" | cut -d ' ' -f 20)
+    case $starttime in ''|*[!0-9]*) return 1 ;; esac
+    printf '%s\n' "$starttime"
+}
+
+agent_identity() {
+    [ -f "$PIDFILE" ] || return 1
+    read -r old_pid old_start extra <"$PIDFILE" || return 1
+    case $old_pid in ''|*[!0-9]*) return 1 ;; esac
+    case $old_start in ''|*[!0-9]*) return 1 ;; esac
+    [ -z "$extra" ] || return 1
+    kill -0 "$old_pid" 2>/dev/null || return 1
+    actual_start=$(agent_starttime "$old_pid" "${TIZ0WN_PROC_ROOT:-/proc}") || return 1
+    [ "$actual_start" = "$old_start" ]
+}
+
+if agent_identity; then
+    exit 0
+fi
+self_start=$(agent_starttime "$$" "${TIZ0WN_PROC_ROOT:-/proc}") || exit 1
+printf '%s %s\n' "$$" "$self_start" >"$PIDFILE" 2>/dev/null || true
+
+mkdir -p "$IN" "$OUT" "$RUN" 2>/dev/null || true
+chmod 0777 "$IN" 2>/dev/null || true
+chmod 0755 "$OUT" 2>/dev/null || true
+chmod 0755 "$RUN" 2>/dev/null || true
+log "agent up (timeout ${JOB_TIMEOUT}s, setsid=${SETSID:-none}, timeout-bin=${TIMEOUT:-none})"
+
+# A detached bridge survives agent restarts. Remove only a dead or unrelated PID.
+if [ -f "$D/bridge.pid" ]; then
+    read -r bridge_pid bridge_port bridge_start bridge_extra <"$D/bridge.pid" || bridge_pid=
+    case $bridge_pid in
+        ''|*[!0-9]*) bridge_stale=1 ;;
+        *)
+            bridge_stale=0
+            if [ -z "${bridge_port:-}" ] || [ -n "${bridge_extra:-}" ] ||
+                ! kill -0 "$bridge_pid" 2>/dev/null; then
+                bridge_stale=1
+            elif [ -n "${bridge_start:-}" ]; then
+                bridge_stat=$(cat "/proc/$bridge_pid/stat" 2>/dev/null) || bridge_stale=1
+                bridge_tail=${bridge_stat##*) }
+                bridge_actual=$(printf '%s\n' "$bridge_tail" | cut -d ' ' -f 20)
+                [ "$bridge_actual" = "$bridge_start" ] || bridge_stale=1
+            fi ;;
+    esac
+    if [ "$bridge_stale" -eq 1 ]; then
+        rm -f "$D/bridge.pid" 2>/dev/null && log "reaped stale bridge pid"
+    fi
+fi
+
+# Reap a previous run's leftovers so a restart is clean.
+for stale in "$IN"/*.tmp "$OUT"/*.part; do
+    [ -e "$stale" ] && rm -f "$stale" 2>/dev/null
+done
+
+# A .sh still in run/ was claimed but never finished: the agent died during it,
+# or the job itself rebooted the set. Quarantine it (never re-run), and publish
+# an interrupted result so the operator sees the job stopped rather than vanished.
+for orphan in "$RUN"/*.sh; do
+    [ -e "$orphan" ] || break
+    oname=$(basename "$orphan" .sh)
+    # A .done already present means the job finished and published its real
+    # result; the agent only died before the cleanup rm. Keep that result and
+    # just clear the claim. Otherwise the job was cut off mid-run: publish an
+    # interrupted result so the operator sees it stopped.
+    if [ ! -e "$OUT/$oname.done" ]; then
+        {
+            printf '<<<TIZ0WN %s start uptime=unknown uid=unknown\n' "$oname"
+            printf '<<<TIZ0WN %s end rc=137 interrupted\n' "$oname"
+        } >"$OUT/$oname.txt" 2>/dev/null
+        chown "$OUT_UID" "$OUT/$oname.txt" 2>/dev/null && chmod 0600 "$OUT/$oname.txt" 2>/dev/null ||
+            chmod 0644 "$OUT/$oname.txt" 2>/dev/null || true
+        printf 'rc=137 utc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || echo unknown)" \
+            >"$OUT/$oname.done" 2>/dev/null || true
+    fi
+    mv -f "$orphan" "$RUN/$oname.sh.interrupted" 2>/dev/null || rm -f "$orphan" 2>/dev/null
+    log "interrupted job $oname quarantined (not replayed)"
+done
+
+while :; do
+    if [ -f "$DISABLED" ]; then
+        sleep 5
+        continue
+    fi
+    # Only complete job files: the writer renames .tmp -> .sh
+    set -- "$IN"/*.sh
+    [ -e "$1" ] || { sleep 2; continue; }
+
+    jobs_done=0
+    jobs_total=$#
+    for job in "$@"; do
+        name=$(basename "$job" .sh)
+        # Claim before running: move the job out of in/ so a crash or reboot
+        # during it leaves a run/ entry (quarantined next start), not a live
+        # in/ job that replays. Same filesystem, so the rename is atomic.
+        claimed="$RUN/$name.sh"
+        mv "$job" "$claimed" 2>/dev/null || { log "claim $name failed"; continue; }
+        out="$OUT/$name.txt"
+        part="$OUT/$name.part"
+        done="$OUT/$name.done"
+        done_part="$OUT/$name.done.part"
+        log "run $name"
+        # A direct re-submission must clear both artifacts of the prior run.
+        rm -f "$out" "$done" "$part" "$done_part" 2>/dev/null
+        {
+            printf '<<<TIZ0WN %s start uptime=%s uid=%s\n' \
+                "$name" "$(cut -d. -f1 /proc/uptime 2>/dev/null || echo unknown)" \
+                "$(id -u 2>/dev/null || echo unknown)"
+        } >"$part" 2>/dev/null
+        if chown "$OUT_UID" "$part" 2>/dev/null && chmod 0600 "$part" 2>/dev/null; then
+            log "output $name owner=$OUT_UID mode=0600"
+        else
+            chmod 0644 "$part" 2>/dev/null || true
+            log "output $name mode=0644 fallback (chown/chmod failed for owner=$OUT_UID)"
+        fi
+
+        job_bytes=$(wc -c <"$claimed" 2>/dev/null) || job_bytes=unknown
+        refusal=
+        if ! [ "$job_bytes" -ge 0 ] 2>/dev/null; then
+            refusal=unreadable
+        elif [ "$job_bytes" -gt "$MAX_JOB_BYTES" ]; then
+            refusal=oversize
+        fi
+        if [ -n "$refusal" ]; then
+            printf '<<<TIZ0WN %s end rc=65 %s\n' "$name" "$refusal" >>"$part" 2>/dev/null
+            finish_job 65 || continue
+            log "refuse $name $refusal bytes=$job_bytes cap=$MAX_JOB_BYTES rc=65"
+            rm -f "$claimed" 2>/dev/null
+            jobs_done=$((jobs_done + 1))
+            if [ "$jobs_done" -ge "$MAX_JOBS" ]; then
+                [ "$jobs_done" -eq "$jobs_total" ] || log "pass limit remainder=$((jobs_total - jobs_done))"
+                break
+            fi
+            continue
+        fi
+
+        # Content invocation (UEP-safe). setsid gives the job its own session so
+        # the deadline can take down the whole tree, not just the direct child;
+        # without setsid only the leader is killed (recorded below).
+        job_sh=$(cat "$claimed")
+        # timeout (when present) bounds the job directly; the watchdog below is
+        # the backstop that also covers a missing timeout binary. Branch rather
+        # than build a command string, so no word splitting is involved.
+        if [ -n "$SETSID" ] && [ -n "$TIMEOUT" ]; then
+            "$SETSID" "$TIMEOUT" -s TERM "$JOB_TIMEOUT" sh -c "$job_sh" >>"$part" 2>&1 &
+        elif [ -n "$SETSID" ]; then
+            "$SETSID" sh -c "$job_sh" >>"$part" 2>&1 &
+        elif [ -n "$TIMEOUT" ]; then
+            "$TIMEOUT" -s TERM "$JOB_TIMEOUT" sh -c "$job_sh" >>"$part" 2>&1 &
+        else
+            sh -c "$job_sh" >>"$part" 2>&1 &
+        fi
+        runner=$!
+        # Watchdog: TERM the group, then KILL it if it lingers.
+        (
+            sleep "$JOB_TIMEOUT"
+            if [ -n "$SETSID" ]; then
+                kill -TERM "-$runner" 2>/dev/null
+            else
+                kill -TERM "$runner" 2>/dev/null
+            fi
+            sleep 3
+            if [ -n "$SETSID" ]; then
+                kill -KILL "-$runner" 2>/dev/null
+            else
+                kill -KILL "$runner" 2>/dev/null
+            fi
+        ) >/dev/null 2>&1 &
+        watchdog=$!
+        wait "$runner" 2>/dev/null
+        rc=$?
+        kill "$watchdog" 2>/dev/null
+        wait "$watchdog" 2>/dev/null || true
+
+        printf '<<<TIZ0WN %s end rc=%s\n' "$name" "$rc" >>"$part" 2>/dev/null
+        finish_job "$rc" || continue
+        log "done $name rc=$rc"
+        rm -f "$claimed" 2>/dev/null
+        jobs_done=$((jobs_done + 1))
+        if [ "$jobs_done" -ge "$MAX_JOBS" ]; then
+            [ "$jobs_done" -eq "$jobs_total" ] || log "pass limit remainder=$((jobs_total - jobs_done))"
+            break
+        fi
+    done
+    sleep 1
+done

@@ -1,0 +1,15 @@
+[Unit]
+Description=Start Reminder Service
+After=org.tizen.tv.factory-service.service
+
+[Service]
+BusName=org.tizen.tv.reminder.service
+User=owner
+Group=users
+Type=dbus
+ExecStart=/usr/apps/reminder-service/bin/reminder-service
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+

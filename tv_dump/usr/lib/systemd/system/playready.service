@@ -1,0 +1,13 @@
+[Unit]
+Description=Init the PlayReady PreCondition (It need to be started after securestorage.service)
+Requires=securestorage.service
+After=securestorage.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/apps/playready/playready_early_init
+User=owner
+Group=users
+
+[Install]
+WantedBy=multi-user.target

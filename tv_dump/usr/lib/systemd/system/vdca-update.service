@@ -1,0 +1,12 @@
+#RPAC=r]beIP^~ADZ{VnCQRwCmNLki}owNFmwnPJjM]m]mojBNGKkNtHeNtNUImjRIYmuNgi[OQi{iaK_IWlbN~JrIZktmwoJmHOsoANulAOKkaJwMgK{Oql]mAkcKlnuLFnymEMoKjJHjJN]oSKIOCh[NDJ|NrnCo~IWjRN]j[nrifKlhgiQOPlIJijpKFjCIBlDETX^
+
+[Unit]
+Description=Check emp update of vdca.pem
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/apps/ca-manager/update_emp_vdca.sh
+
+[Install]
+WantedBy=multi-user.target

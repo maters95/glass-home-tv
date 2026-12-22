@@ -1,0 +1,9 @@
+#RPAC=]GG^kndHpKG~Cd{Wg[qRRBMNmJh}jVkeLwNQOiM]M|IlnCNEKIktmFNwKWmnJpHyiWkdiZjRL[IAO~MwIaJ|NSiXNTHvNkLIOsJbnUManjnAJtMEKYNpIjIDKNhOjNOdOEkUHVi|n[ooKJLwkTogmjKBkuIvnJN]LwoqkanYO~Lao|nqMiiTHJJnjTJDO}HemqNClHlqolnBKYIEMBJGH]JPJLHqMNNYOClcHUJGmsobhriehiO]hgnsKwkpkthcNHHelQL_jfninyIWkWkCiHkDkQFi}W 
+[Unit]
+Description=Start Hybrid AOT Manager
+
+[Service]
+User=root
+Group=root
+Environment="AUL_APPID=com.samsung.tv.hybrid-aot-manager"
+ExecStart=/usr/bin/dotnet-launcher-inhouse --standalone /usr/apps/com.samsung.tv.hybrid-aot-manager/bin/HybridAOTManager.dll

@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: samsung.tizen.dcapture
+Documentation=man:systemd(1)
+
+[BusName]
+Name=samsung.tizen.dcapture
+Service=display-capture-service.service
+AllowWorld=talk
+

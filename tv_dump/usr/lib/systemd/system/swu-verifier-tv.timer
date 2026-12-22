@@ -1,0 +1,6 @@
+[Unit]
+Description=Software Upgrade Auto VerifierTV delayed start timer
+
+[Timer]
+OnActiveSec=1
+Unit=swu-verifier-tv.service

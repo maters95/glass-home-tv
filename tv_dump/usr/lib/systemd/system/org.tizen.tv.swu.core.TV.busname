@@ -1,0 +1,9 @@
+[Unit]
+Description=DBUS: org.tizen.tv.swu.core.TV
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.swu.core.TV
+Service=swu-core-tv.service
+AllowWorld=talk
+

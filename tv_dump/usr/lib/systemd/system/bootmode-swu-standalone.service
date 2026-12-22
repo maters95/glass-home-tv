@@ -1,0 +1,11 @@
+#RPAC=_NxCU|{^cEhwAO]NS{vgmPRSChNMim|NtkfmUnqJhM}i~HOjANfjIKTHEOVoWlOnSMYhUjgh[jpm{LCk|lUlAn^JpMXOUHtnjhhjPoAOVmAkhnaOuidK{KSMNlDJmhNodnDjLlBimK[kbMMjlnvkMkCHIhtobnPJKNZM[hDoehlniIbnwmdMNJUMWkKnnoDJQMcIfobhGkpOaORkjMdldkuhAoQnnnclSm_k}MdIHNehyoCm[MghAWHJ__ms
+
+[Unit]
+Description=System Update Mode
+ConditionPathExists=!/mnt/backup/OS_UPGRADE_FLAG
+ConditionPathExists=/run/.standalone
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl isolate swu-standalone.target
+

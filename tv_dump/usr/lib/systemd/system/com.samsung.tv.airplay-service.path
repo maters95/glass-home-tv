@@ -1,0 +1,5 @@
+[Unit]
+Description=Airplay Service Application
+
+[Path]
+PathChanged=/opt/usr/share/systemd/system/com.samsung.tv.airplay-service

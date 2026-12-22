@@ -1,0 +1,10 @@
+[Unit]
+Description=factory production Early Starter Launcher
+ConditionPathExists=/tmp/FACTORY_PRODCUTION
+After=dbus.service net-config.service buxton2.service
+Requires=vdtizen-bootseq-factory-early.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'factory production early start'

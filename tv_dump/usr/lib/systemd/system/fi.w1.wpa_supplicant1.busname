@@ -1,0 +1,10 @@
+[Unit]
+Description=DBUS1: wpa_supplicant
+Documentation=man:systemd(1)
+DefaultDependencies=no
+
+[BusName]
+Name=fi.w1.wpa_supplicant1
+Service=wpa_supplicant.service
+AllowWorld=talk
+

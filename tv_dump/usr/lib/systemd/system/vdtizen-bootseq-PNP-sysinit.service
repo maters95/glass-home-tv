@@ -1,0 +1,8 @@
+[Unit]
+Description=PNP sysinit Mode Launcher
+Requires=vdtizen-bootseq-PNP-sysinit.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'PNP sysinit Start'

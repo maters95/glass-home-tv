@@ -1,0 +1,8 @@
+[Unit]
+Description=Broad-band channel Mode Launcher
+Requires=vdtizen-bootseq-BB-starter.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/echo -n 'BB chanel boot Start'

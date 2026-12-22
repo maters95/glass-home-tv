@@ -1,0 +1,8 @@
+[Unit]
+Description=DBUS: org.tizen.tv.swu.otascheduler.otascheduler
+Documentation=man:systemd(1)
+
+[BusName]
+Name=org.tizen.tv.swu.otascheduler.otascheduler
+Service=swu-auto-upgrade.service
+AllowWorld=talk

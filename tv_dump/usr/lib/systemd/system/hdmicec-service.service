@@ -1,0 +1,19 @@
+#RPAC=WuIzXPP[]KCeiP~ocFTZVocpsUBmnMJL}juJGLWjsNkH~h]MOjBJEnIOuLFnvjUhojqm{LvJDlZksI[lcn_HuMbo}kRlYoUHwNjmkKqjcNvLaoKOAkwHDo{JSmdOgoaNonMnDOynDhTl{JKnmKqOTkLLSMPobOZoWJ^j[iVMekWl}NJlGjqLbmrHFHBIMOKJDk}ifMlLGm^kQjWhqjkHEMQmRwv
+
+[Unit]
+Description=Start the HdmiCec service
+DefaultDependencies=false
+
+[Service]
+Type=dbus
+BusName=org.tizen.tv.hdmicec
+User=root
+Group=users
+Environment=DISPLAY=:0
+Environment=LD_USE_LOAD_BIAS=1
+ExecStart=/usr/bin/hdmicec-service
+Restart=on-failure
+RestartPreventExitStatus=3
+SupplementaryGroups=system_share
+[Install]
+WantedBy=basic.target

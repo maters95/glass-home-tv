@@ -1,0 +1,23 @@
+[Unit]
+Description=Samsung Easy Support
+After= deviced.service 
+
+ConditionPathExists=|/home/owner/apps_rw/samsung-easy-support/data/sesStateInfo
+ConditionPathExists=|/tmp/sesDaemonRun
+
+[Service]
+User=system_fw
+Group=system_fw
+Type=dbus
+SmackProcessLabel=System
+BusName=org.tizen.ses
+Environment="DISPLAY=:0"
+ExecStart=/usr/bin/ses-service
+#Capabilities=cap_dac_override=+ep
+#SecureBits=keep-caps
+#ExecStartPost='/bin/rm -f /tmp/sesDaemonRun'
+Restart=no
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target
+

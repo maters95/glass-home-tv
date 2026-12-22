@@ -1,0 +1,9 @@
+[Unit]
+Description=VDSystem update Manager delayed start timer.
+
+[Timer]
+OnBootSec=600
+Unit=vdsystem-update-manager.service
+
+[Install]
+WantedBy=multi-user.target

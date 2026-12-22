@@ -1,0 +1,6 @@
+[Unit]
+Description=delayed target
+
+[Timer]
+OnActiveSec=10
+Unit=vdtizen-bootseq-predelayed.service

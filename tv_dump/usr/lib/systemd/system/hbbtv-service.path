@@ -1,0 +1,6 @@
+[Unit]
+Description=Check for starting hbbtv-service
+DefaultDependencies=false
+
+[Path]
+PathExists=/opt/usr/apps/org.tizen.hbbtv/tvkey_supervisor_app_active

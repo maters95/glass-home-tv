@@ -1,0 +1,29 @@
+[Unit]
+Description=Network Deamon
+After=connman.service net-config.service 
+
+[Service]
+User=owner
+Group=users
+
+Capabilities=cap_net_admin,cap_sys_admin=i 
+SecureBits=keep-caps
+
+
+#Type=forking
+Environment=DISPLAY=:0
+Environment=ELM_SCALE=1.0
+Environment=ECORE_IMF_MODULE=isf
+Environment=ELM_ENGINE=gl
+Environment=ELM_FINGER_SIZE=0
+Environment=EVAS_FONT_DPI=72
+Environment=EVAS_GL_NO_BLACKLIST=1
+
+ExecStart=/usr/apps/org.tizen.NW-Daemon/bin/NW-Daemon
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target vdtizen-bootseq-PNP-sysinit.target
+
+

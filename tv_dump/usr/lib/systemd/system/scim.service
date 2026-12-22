@@ -1,0 +1,23 @@
+[Unit]
+Description=Start the input service framework panel
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+User=owner
+Group=users
+SmackProcessLabel=User
+Environment=XDG_RUNTIME_DIR=/run/user/5001
+Environment=DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+Slice=user-5001.slice
+
+Capabilities=cap_mac_admin,cap_mac_override,cap_setgid=i
+SecureBits=keep-caps
+
+ExecStart=/bin/sh -c '/usr/bin/awaiter 0.01 /run/.wm_ready; exec /usr/bin/isf-panel-efl'
+Environment="DISPLAY=:0.0" "HOME=/home/owner" USE_OZONE_WAYLAND_VKB=1 OZONE_WAYLAND_USE_XDG_SHELL='defined'
+EnvironmentFile=/run/tizen-system-env
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=basic.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=bt-settings-external-controller
+Requires=bluetooth-frwk-service.service remote-server.service
+After= bluetooth-frwk-service.service remote-server.service vconf-setup.service
+
+[Service]
+User=owner
+Group=users
+#RestartPreventExitStatus=0
+ExecStart=/bin/sh -c /usr/apps/org.tizen.bt-settings-external-controller/bin/externalcontoller_launcher.sh
+Restart=always
+#ExecStart=/usr/bin/app_launcher -s org.tizen.bt-settings-external-controller
+#OOMScoreAdjust=-900
+
+[Install]
+WantedBy=starter.target

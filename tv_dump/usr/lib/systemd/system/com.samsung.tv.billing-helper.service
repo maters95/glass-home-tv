@@ -1,0 +1,9 @@
+[Unit]
+Description=Start billing-helper for OOBE
+
+[Service]
+Type=dbus
+BusName=com.samsung.tv.billinghelper
+User=owner
+Group=users
+ExecStart=/usr/bin/app_launcher -s com.samsung.tv.billing-helper

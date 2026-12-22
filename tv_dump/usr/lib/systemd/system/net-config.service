@@ -1,0 +1,17 @@
+[Unit]
+Description=Network Configuration service
+DefaultDependencies=no
+ConditionPathExists=!/proc/tztv-bootmode
+
+[Service]
+Type=dbus
+
+BusName=net.netconfig
+
+ExecStart=/usr/sbin/net-config
+Restart=always
+Capabilities=cap_dac_override,cap_net_admin,cap_net_raw=i
+SecureBits=keep-caps
+
+[Install]
+WantedBy=multi-user.target

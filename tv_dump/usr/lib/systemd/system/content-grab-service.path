@@ -1,0 +1,10 @@
+[Unit]
+Description=Check condition for starting content-grab-service
+DefaultDependencies=false
+
+[Path]
+PathExists=/run/user/5001/.cs_keygrab_launch
+Unit=content-grab-service.service
+
+[Install]
+WantedBy=starter.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Software Upgrade Auto Upgrade delayed start timer
+
+[Timer]
+OnActiveSec=60+60
+Unit=swu-auto-upgrade.service
+
+[Install]
+WantedBy=multi-user.target

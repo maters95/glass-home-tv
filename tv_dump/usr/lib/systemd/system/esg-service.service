@@ -1,0 +1,17 @@
+
+[Unit]
+Description=Start the esg service
+DefaultDependencies=no
+ConditionPathExists=!/run/user/5001/esg_block
+
+[Service]
+User=owner
+Group=users
+EnvironmentFile=/etc/sysconfig/tizen-mobile-ui
+Type=simple
+ExecStart=/usr/bin/esg-service
+Restart=always
+Environment=LD_USE_LOAD_BIAS=1 
+
+[Install]
+WantedBy=starter.target

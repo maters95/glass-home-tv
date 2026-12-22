@@ -1,0 +1,16 @@
+[Unit]
+Description=Start webserver services
+After=securestorage.service
+
+[Service]
+Type=simple
+User=owner
+Group=users
+ExecStart=/usr/apps/org.tizen.webserver/bin/webserver
+StandardOutput=tty 
+TTYPath=/dev/console
+Restart=always
+
+[Install]
+WantedBy=vdtizen-bootseq-delayed.target
+WantedBy=vdtizen-bootseq-PNP-starter.target
