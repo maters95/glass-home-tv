@@ -1329,6 +1329,20 @@
   }
 
   // ---------- multitasking ----------
+  // On a Home-triggered (re)launch, let the service's authoritative homeMode decide band vs
+  // full, instead of forcing band and then correcting. Forcing band synchronously starts the
+  // live-TV window (tizen.tvwindow.show), so on a double-press the dock/live-TV can flash before
+  // the photos. Here a RECENT press drives the mode straight (band or full); a stale or absent
+  // press (a blind relaunch, or a cold home screen) falls back to band. Read failure → band.
+  function applyHomeModeOrBand() {
+    if (!photoService) { setBandMode(true); return; }
+    D.tick().then(function (t) {
+      var recent = t && t.homeN && t.homeAt && t.now && (t.now - t.homeAt) < 25000;
+      if (recent) handleHomeIntent(t);
+      else setBandMode(true);
+    }, function () { setBandMode(true); });
+  }
+
   function onVisibility() {
     if (document.hidden) {
       if (photoService) D.event('hidden', {});
@@ -1350,7 +1364,7 @@
     }
     document.documentElement.classList.remove('paused');
     if (photoService) { D.event('visible', { caller: launchCaller() }); stepAsideWatch('visible'); }
-    if (isSmartHubLaunch() || bandRequested()) setBandMode(true);
+    if (isSmartHubLaunch() || bandRequested()) applyHomeModeOrBand();
     setLaunching(false);
     renderClock();
     clearInterval(clockTimer);
@@ -1379,9 +1393,10 @@
     }
     if (smartOrBand) {
       dismissOverlays();
-      setBandMode(true);
+      applyHomeModeOrBand();
+    } else if (photoService) {
+      pollTick(false);
     }
-    if (photoService) pollTick(false);
   }
 
   // ---------- performance guard ----------
@@ -1689,14 +1704,27 @@
       updatePhotos();
       var first = Q.bg ? (/^\d+$/.test(Q.bg) && bundled[+Q.bg] ? bundled[+Q.bg].key : 'w:' + Q.bg) : null;
       if (first || !photoService) { backdrop.start(first); return; }
-      // Open on the photo the frame is showing, not a random one that gets swapped a moment later.
+      // Open on the photo the frame is showing, not a random one that gets swapped a moment
+      // later -- but never hold the screen blank waiting for it. If the frame state is slow
+      // (cold start while the relay is still syncing) start on a photo now, then follow the
+      // frame's photo once the tick finally arrives. The fast path (tick within 1.8s) still
+      // opens directly on the frame's photo with no swap.
+      var started = false;
+      function startOnce(key, source, tickAgeMs) {
+        if (started) return;
+        started = true;
+        if (key) backdrop.follow(key);       // before start: only sets the follow window
+        backdrop.start(key || null);
+        D.event('start-photo', { source: source, tickAgeMs: tickAgeMs == null ? null : tickAgeMs });
+      }
+      var waitTimer = setTimeout(function () { startOnce(null, 'waited', null); }, 1800);
       D.tick().then(function (t) {
+        clearTimeout(waitTimer);
         var key = t && t.id && t.now - t.at < RECENT_TICK_MS ? 'u:' + t.id : null;
         if (t) { lastTick = t.n; tickSeen = true; }
-        if (key) backdrop.follow(key);       // before start: only sets the follow window
-        backdrop.start(key);
-        D.event('start-photo', { source: key ? 'frame' : 'random', tickAgeMs: t ? t.now - t.at : null });
-      }, function () { backdrop.start(null); });
+        if (started) { if (key) backdrop.follow(key); return; }   // already on a placeholder; just follow
+        startOnce(key, key ? 'frame' : 'random', t ? t.now - t.at : null);
+      }, function () { clearTimeout(waitTimer); startOnce(null, 'random', null); });
     });
 
     document.addEventListener('keydown', onKeyDown, true);
