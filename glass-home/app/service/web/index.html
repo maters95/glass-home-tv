@@ -696,7 +696,7 @@ form { display: grid; gap: 10px; }
     var tc = t.getContext('2d');
     tc.imageSmoothingQuality = 'high';
     drawScaled(tc, c, 0, 0, c.width, c.height, 0, 0, 480, 270);
-    return toJpeg(t, 0.8).then(function (b) { release(t); return b; });
+    return toJpeg(t, 0.8).then(function (b) { release(t); return b; }, function (e) { release(t); throw e; });
   }
 
   function sendBlob(method, path, blob, onProgress) {
@@ -744,9 +744,10 @@ form { display: grid; gap: 10px; }
       setProgress('Preparing ' + n + ' of ' + files.length + '…', base);
       var decoded = null;
       var full = null;
+      var c = null;
       decodeFile(file).then(function (d) {
         decoded = d;
-        var c = renderPhoto(d, fitMode);
+        c = renderPhoto(d, fitMode);
         decoded.close();
         decoded = null;
         return toJpeg(c, 0.85).then(function (b) { full = b; return thumbOf(c); })
@@ -770,6 +771,7 @@ form { display: grid; gap: 10px; }
           });
       }).catch(function () {
         if (decoded) { try { decoded.close(); } catch (x) { /* ignore */ } }
+        if (c) { release(c); c = null; }   // release the full-size canvas on the failure path too: on iOS a failed JPEG encode would otherwise leak it and cascade the rest of the batch
         failed.push(file.name || ('photo ' + n));
       }).then(next);
     }
@@ -828,6 +830,11 @@ form { display: grid; gap: 10px; }
     return String(s.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   }
 
+  // Which shortcut's delete is armed for its two-step confirm. Kept here, not
+  // on the button's dataset, so a background icon-poll re-render (which rebuilds
+  // every row) can't wipe the armed state between the two taps.
+  var scArmedId = null;
+  var scArmedTimer = null;
   function renderShortcuts() {
     var list = $('sc-list');
     list.textContent = '';
@@ -861,8 +868,18 @@ form { display: grid; gap: 10px; }
       del.type = 'button';
       del.setAttribute('aria-label', 'Remove');
       del.appendChild(svg('M5 5l10 10M15 5L5 15'));
+      if (s.id === scArmedId) del.classList.add('armed');   // keep the confirm visible across a mid-confirm re-render
       del.addEventListener('click', function () {
-        if (!armed(del)) { toast('Tap × again to remove ' + s.name + '.', 2500); return; }
+        if (scArmedId !== s.id) {                            // first tap: arm, tracked by shortcut id (not on the DOM node)
+          scArmedId = s.id;
+          del.classList.add('armed');
+          clearTimeout(scArmedTimer);
+          scArmedTimer = setTimeout(function () { scArmedId = null; renderShortcuts(); }, 3000);
+          toast('Tap × again to remove ' + s.name + '.', 2500);
+          return;
+        }
+        scArmedId = null;
+        clearTimeout(scArmedTimer);
         api('DELETE', '/api/shortcuts/' + s.id).then(function (r) {
           if (r.status !== 200) return toast('Couldn’t remove it.');
           state.shortcuts = state.shortcuts.filter(function (x) { return x.id !== s.id; });

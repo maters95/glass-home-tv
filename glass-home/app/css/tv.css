@@ -662,6 +662,7 @@ html.ambient #shade-bottom {
    little smaller (transform only), with a lighter shade behind them. */
 #clock { transform-origin: 100% 0; transition: opacity 0.4s ease, transform 1.4s var(--ease); }
 #wx-week { transition: opacity 0.8s ease; }
+html.ambient #wx-week { opacity: 0; }
 html.ambient.keep-clock #clock {
   opacity: 1;
   transform: scale(0.82);
@@ -1177,12 +1178,15 @@ html.lite #panel,
 html.lite #toast,
 html.lite .tile,
 html.lite .tile .play,
-html.lite .cam-panel {
+html.lite #campanel,
+html.lite .sp-devices {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 html.lite #cams { background: rgba(28, 28, 30, 0.64); }
 html.lite #spotify { background: rgba(28, 28, 30, 0.72); }
+html.lite #campanel,
+html.lite .sp-devices,
 html.lite #panel { background: rgba(28, 28, 30, 0.88); }
 html.lite .tile .play { background: rgba(0, 0, 0, 0.62); }
 /* smartHubLaunch (older TVs): frees graphics memory while an app starts, keeping #toast visible. */
@@ -1200,10 +1204,12 @@ html.launching #shade-left,
 html.launching #shade-bottom { display: none !important; }
 
 /* ---------- startup entrance ---------- */
-#stage { animation: stageIn 1.2s ease-out both; }
+/* Use `backwards` (not `both`) so completed entrance keyframes never override
+   later opacity/transform states like html.ambient or #dock.sp-away. */
+#stage { animation: stageIn 1.2s ease-out backwards; }
 @keyframes stageIn { from { opacity: 0; } to { opacity: 1; } }
-#clock { animation: slideIn 0.8s var(--ease) 0.3s both; }
-#dock { animation: dockIn 0.7s var(--ease) 0.5s both; }
+#clock { animation: slideIn 0.8s var(--ease) 0.3s backwards; }
+#dock { animation: dockIn 0.7s var(--ease) 0.5s backwards; }
 @keyframes slideIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 @keyframes dockIn { from { opacity: 0; transform: translateX(-50%) translateY(24px); } to { opacity: 1; transform: translateX(-50%); } }
 

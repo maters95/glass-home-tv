@@ -143,7 +143,13 @@ Store.prototype.save = function () {
   } finally {
     fs.closeSync(fd);
   }
-  try { if (fs.existsSync(this.file)) fs.writeFileSync(this.file + '.bak', fs.readFileSync(this.file)); } catch (e) { /* keep going */ }
+  try {
+    if (fs.existsSync(this.file)) {
+      // 0600 to match state.json: the .bak mirrors the password hash and session hashes, so it must not be laxer than the file it copies.
+      fs.writeFileSync(this.file + '.bak', fs.readFileSync(this.file), { mode: 384 });   // 0600
+      try { fs.chmodSync(this.file + '.bak', 384); } catch (e) { /* { mode } only applies at creation; also downgrade a pre-existing 0644 .bak where the FS supports chmod */ }
+    }
+  } catch (e) { /* keep going */ }
   fs.renameSync(tmp, this.file);
 };
 

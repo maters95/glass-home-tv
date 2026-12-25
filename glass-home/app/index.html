@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080, user-scalable=no">
 <title>Glass Home</title>
+<!-- Critical paint: show the Glass Home dark frame the instant the document
+     renders, before tv.css loads, so a cold start looks like Glass Home
+     coming up rather than a loading spinner on a blank screen. -->
+<style>html,body{margin:0;padding:0;background:#04080b;overflow:hidden}</style>
 <link rel="stylesheet" href="css/tv.css">
 </head>
 <body>
@@ -77,22 +81,30 @@
 
   <div id="toast"></div>
 </div>
-<script src="js/local-key.js"></script>
-<script src="js/config.js"></script>
-<script src="js/weather.js"></script>
-<script src="$WEBAPIS/webapis/webapis.js"></script>
-<script src="js/ambient.js"></script>
-<script src="js/ytparse.js"></script>
-<script src="js/platform.js"></script>
-<script src="js/data.js"></script>
-<script src="js/backdrop.js"></script>
-<script src="js/vendor/flv.min.js"></script>
-<script src="js/softcam.js"></script>
-<script src="js/cams.js"></script>
-<script src="js/campanel.js"></script>
-<script src="js/spotifyplayer.js"></script>
-<script src="js/spotify.js"></script>
-<script src="js/home.js"></script>
-<script src="js/notes.js"></script>
+<!--
+  All scripts are `defer`: the document parses and paints the Glass Home
+  frame first, then scripts run in order. The home screen's own code
+  (clock, dock, photos) comes first so it paints fast on a cold start; the
+  heavy camera engine (flv ~144 KB) and Spotify are loaded last, after
+  first paint, and slot in when ready (cams calls GH.rebuildDock on load).
+-->
+<script defer src="js/local-key.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/weather.js"></script>
+<script defer src="$WEBAPIS/webapis/webapis.js"></script>
+<script defer src="js/ambient.js"></script>
+<script defer src="js/ytparse.js"></script>
+<script defer src="js/platform.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/backdrop.js"></script>
+<script defer src="js/home.js"></script>
+<script defer src="js/notes.js"></script>
+<!-- heavy subsystems: loaded after first paint -->
+<script defer src="js/vendor/flv.min.js"></script>
+<script defer src="js/softcam.js"></script>
+<script defer src="js/cams.js"></script>
+<script defer src="js/campanel.js"></script>
+<script defer src="js/spotifyplayer.js"></script>
+<script defer src="js/spotify.js"></script>
 </body>
 </html>

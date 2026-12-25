@@ -377,9 +377,14 @@ Cameras.prototype.live = function (n, q, req, res, send) {
   req.on('close', function () { closed = true; finish(); });
   res.on('close', function () { closed = true; finish(); });
   this._openLive(n, q).then(function (s) {
+    // The client may have disconnected while the hub was waking (battery
+    // cameras take 10-20s). finish() already ran then, but with upstream
+    // still null it could not abort this connection, so abort it here
+    // instead of storing it and leaving the hub stream open; do not bump
+    // L.open (finish() already balanced liveOpen).
+    if (finished) { try { s.req.abort(); } catch (e) { /* client already gone */ } return; }
     upstream = s;
     L.open++;
-    if (closed) return finish();
     L.firstByteMs = Date.now() - t0;
     res.writeHead(200, { 'Content-Type': 'video/x-flv', 'Cache-Control': 'no-store' });
     s.up.on('data', function (c) { L.bytes += c.length; });

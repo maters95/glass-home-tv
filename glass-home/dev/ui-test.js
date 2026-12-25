@@ -105,12 +105,13 @@ async function tvState(p) {
     s = await tvState(tv);
     check('Move left puts it back', s.label === 'Wikipedia' && s.focus === firstShortcut, s);
 
-    // Short press on an app: preview shows what would open.
+    // Short press on the last app: preview shows what would open.
     await tv.key(K.LEFT);
+    const lastAppName = (await tvState(tv)).label;
     await tv.key(K.ENTER);
     await sleep(400);
     s = await tvState(tv);
-    check('OK on Internet opens it (preview toast)', /would open Internet/.test(s.toast), s.toast);
+    check('OK on last app opens it (preview toast)', Boolean(lastAppName) && s.toast.indexOf('would open ' + lastAppName) >= 0, s.toast);
 
     // Hide an app, then bring it back from the + panel.
     await tv.key(K.ENTER, { hold: 900 });
@@ -155,10 +156,11 @@ async function tvState(p) {
     check('New password shows a different password', after !== before && /^[a-z]+-[a-z]+-[a-z]+-\d\d$/.test(after), [before, after]);
     const stored = await tv.eval(`Object.keys(localStorage).filter((k) => [${JSON.stringify(before)}, ${JSON.stringify(after)}].some((pw) => (localStorage.getItem(k) || '').indexOf(pw) >= 0))`);
     check('the password is not written to localStorage', stored.length === 0, stored);
-    // YouTube link mode switch (bottom row)
+    // YouTube link mode switch (second small button on bottom row, after "Glass Home dock view")
     await tv.key(K.DOWN);
+    await tv.key(K.RIGHT);
     await tv.key(K.ENTER);
-    const ytm = await tv.eval(`document.querySelector('#panel .pbtn.small').textContent`);
+    const ytm = await tv.eval(`document.querySelector('#panel .pbtn.small.focused').textContent`);
     check('YouTube link mode switch cycles', /payload \+ URL/.test(ytm), ytm);
     await tv.key(K.ENTER);
     await tv.key(K.ENTER);                 // back to watch URL (the default)
@@ -210,7 +212,7 @@ async function tvState(p) {
     check('no photo service: Live TV and installed apps only', JSON.stringify(await kinds(tvOld)) === JSON.stringify(['input', ...apps]), s);
     for (let i = 0; i < total; i++) await tvOld.key(K.RIGHT);
     s = await tvState(tvOld);
-    check('no photo service: the last tile is an app', s.label === 'Internet', s.label);
+    check('no photo service: the last tile is an app', s.label === lastAppName, s.label);
     await tvOld.key(K.ENTER, { hold: 900 });
     s = await tvState(tvOld);
     check('no photo service: app menu has no Hide', JSON.stringify(s.menuItems) === JSON.stringify(['Move left*', 'Move right(x)', 'Cancel']), s.menuItems);
@@ -266,16 +268,24 @@ async function tvState(p) {
     // Screensaver (?idle shortens the delay) and evening dimming.
     const tvAmb = await browser.newPage({ width: 1920, height: 1080 });
     await tvAmb.goto(base + '&focus=0&bg=nature-06.jpg&idle=1500&night=1', 3000);
-    await sleep(2200);
-    const amb1 = await tvAmb.eval(`({ amb: document.documentElement.classList.contains('ambient'), night: document.documentElement.classList.contains('night') })`);
+    await sleep(3400);
+    const amb1 = await tvAmb.eval(`({
+      amb: document.documentElement.classList.contains('ambient'),
+      night: document.documentElement.classList.contains('night'),
+      dockOpacity: parseFloat(getComputedStyle(document.getElementById('dock')).opacity),
+      weekOpacity: parseFloat(getComputedStyle(document.getElementById('wx-week')).opacity),
+      clockOpacity: parseFloat(getComputedStyle(document.getElementById('clock')).opacity)
+    })`);
     check('screensaver starts after the idle time', amb1.amb === true, amb1);
+    check('screensaver actually fades dock and 7-day forecast while keeping clock', amb1.dockOpacity < 0.05 && amb1.weekOpacity < 0.05 && amb1.clockOpacity > 0.95, amb1);
     check('evening dimming on with ?night=1', amb1.night === true, amb1);
     const before1 = (await tvState(tvAmb)).focus;
     await tvAmb.key(K.RIGHT);
-    await sleep(300);
-    const woke = await tvAmb.eval(`document.documentElement.classList.contains('ambient')`);
+    await sleep(450);
+    const wokeState = await tvAmb.eval(`({ amb: document.documentElement.classList.contains('ambient'), dockOpacity: parseFloat(getComputedStyle(document.getElementById('dock')).opacity) })`);
+    const woke = wokeState.amb;
     const after1 = (await tvState(tvAmb)).focus;
-    check('first press only wakes the screen (focus does not move)', woke === false && after1 === before1, { woke, before1, after1 });
+    check('first press only wakes the screen (focus does not move, dock returns)', woke === false && wokeState.dockOpacity > 0.9 && after1 === before1, { wokeState, before1, after1 });
     await tvAmb.key(K.RIGHT);
     await sleep(300);
     check('the next press works normally', (await tvState(tvAmb)).focus === before1 + 1);

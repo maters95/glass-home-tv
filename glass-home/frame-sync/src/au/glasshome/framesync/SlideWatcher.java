@@ -60,9 +60,10 @@ final class SlideWatcher implements Runnable {
         report();                                       // the photo showing right now
         while (true) {
             Process p = null;
+            BufferedReader r = null;
             try {
                 p = Runtime.getRuntime().exec(new String[] { "logcat", "-v", "brief", "-T", "1", "Bitmap:W", "*:S" });
-                BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
+                r = new BufferedReader(new InputStreamReader(p.getInputStream()));
                 long last = 0;
                 String line;
                 while ((line = r.readLine()) != null) {
@@ -77,7 +78,14 @@ final class SlideWatcher implements Runnable {
                 Log.w(SyncService.TAG, "slide watcher: " + e.getMessage());
                 EventLog.error("slide watcher", e);
             } finally {
-                if (p != null) p.destroy();
+                // destroy() does not close the child pipes on API 23; close them so each
+                // logcat re-exec does not leak the stdin/stdout/stderr FDs.
+                if (r != null) try { r.close(); } catch (Exception ignored) {}
+                if (p != null) {
+                    try { p.getErrorStream().close(); } catch (Exception ignored) {}
+                    try { p.getOutputStream().close(); } catch (Exception ignored) {}
+                    p.destroy();
+                }
             }
             SystemClock.sleep(15000);
         }
@@ -119,9 +127,10 @@ final class SlideWatcher implements Runnable {
     /** KEY_MEDIA_ID of the resumed (on-screen) photo page, or null. */
     static String currentMediaId() {
         Process p = null;
+        BufferedReader r = null;
         try {
             p = Runtime.getRuntime().exec(new String[] { "dumpsys", "activity", "top" });
-            BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            r = new BufferedReader(new InputStreamReader(p.getInputStream()));
             int state = -1;
             String line;
             String found = null;
@@ -138,7 +147,15 @@ final class SlideWatcher implements Runnable {
             Log.w(SyncService.TAG, "dumpsys: " + e.getMessage());
             return null;
         } finally {
-            if (p != null) p.destroy();
+            // Process.destroy() does not close the child's stdin/stdout/stderr pipes on API 23;
+            // left unclosed they leak FDs on every call (currentMediaId runs on each slide change,
+            // up to 4x via report()'s retry), eventually exhausting the process FD limit.
+            if (r != null) try { r.close(); } catch (Exception ignored) {}
+            if (p != null) {
+                try { p.getErrorStream().close(); } catch (Exception ignored) {}
+                try { p.getOutputStream().close(); } catch (Exception ignored) {}
+                p.destroy();
+            }
         }
     }
 

@@ -209,7 +209,8 @@ async function checkSoftcamWebGlSafety() {
   }
   let lastWorker = null;
   function FakeWorker() {
-    this.postMessage = () => {};
+    this.messages = [];
+    this.postMessage = m => { this.messages.push(m); };
     this.terminate = () => { this.terminated = true; };
     lastWorker = this;
   }
@@ -248,6 +249,8 @@ async function checkSoftcamWebGlSafety() {
   drawContextLost = true;
   lastWorker.onmessage({ data: { type: 'frame', w: 4, h: 4, data: new Uint8Array(24).buffer } });
   assert.deepEqual(states2, [['playing', undefined], ['failed', 'webgl-draw-failed']]);
+  assert(lastWorker.messages.some(m => m && m.type === 'stop'), 'worker receives graceful stop message');
+  await new Promise(resolve => setTimeout(resolve, 80));
   assert.equal(lastWorker.terminated, true);
   assert.deepEqual(removed, ['webglcontextlost']);
 }

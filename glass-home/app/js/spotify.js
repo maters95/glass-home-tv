@@ -379,24 +379,35 @@
     var playing = /^PLAY/i.test(pinfo(s).state);
     var action = { toggle: playing ? 'PAUSE' : 'PLAY', play: 'PLAY', pause: 'PAUSE', next: 'NEXT', previous: 'PREV' }[c];
     return new Promise(function (resolve) {
+      // The native media controller may invoke neither callback (unresponsive
+      // or backgrounded media server, dropped IPC). Without a timeout the
+      // Promise would never settle, so cmd()'s commandPending flag would stay
+      // set and ALL Spotify controls (buttons + remote keys) would silently
+      // stop for the rest of the session. settle() fires exactly once.
+      var settled = false;
+      var to = setTimeout(function () {
+        mcLog('cmd-timeout', { action: action });
+        settle({ ok: false, error: 'TV' });
+      }, 5000);
+      function settle(r) { if (settled) return; settled = true; clearTimeout(to); resolve(r); }
       try {
         if (s.sendPlaybackAction) {                                          // Tizen 5.5+
-          s.sendPlaybackAction(action, function () { resolve({ ok: true }); }, function (e) {
+          s.sendPlaybackAction(action, function () { settle({ ok: true }); }, function (e) {
             mcLog('cmd-error', { action: action, msg: String(e && e.message).slice(0, 100) });
-            resolve({ ok: false, error: 'TV' });
+            settle({ ok: false, error: 'TV' });
           });
         } else if (s.sendPlaybackState) {
           s.sendPlaybackState(action, function () {
             mcLog('cmd-ok', { action: action, state: pinfo(s).state });
-            resolve({ ok: true });
+            settle({ ok: true });
           }, function (e) {
             mcLog('cmd-error', { action: action, state: pinfo(s).state, name: e && e.name, msg: String((e && e.message) || e).slice(0, 150) });
-            resolve({ ok: false, error: 'TV' });
+            settle({ ok: false, error: 'TV' });
           });
-        } else resolve({ ok: false, error: 'TV' });
+        } else settle({ ok: false, error: 'TV' });
       } catch (e) {
         mcLog('cmd-throw', { action: action, msg: String(e && e.message).slice(0, 100) });
-        resolve({ ok: false, error: 'TV' });
+        settle({ ok: false, error: 'TV' });
       }
     });
   }

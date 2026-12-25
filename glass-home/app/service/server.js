@@ -1396,6 +1396,7 @@ function createService(opts) {
     listening = [];
     hosts.forEach(function (host) {
       var attempt = 0;
+      var bound = false;                 // an EADDRINUSE retry calls listen() again, adding a 2nd 'listening' handler; run the success body once
       var srv = http.createServer(handle);
       srv.timeout = 120000;
       srv.keepAliveTimeout = 5000;
@@ -1407,6 +1408,8 @@ function createService(opts) {
         attempt += 1;
         srv.once('error', onError);
         srv.listen(cfg.port, host, function () {
+          if (bound) return;
+          bound = true;
           srv.removeListener('error', onError);
           srv.on('error', function (e) { note('server error: ' + e.message); });
           servers.push(srv);
@@ -1481,6 +1484,7 @@ function createService(opts) {
   var intLastHome = 0;
   var intHomeSeq = 0;
   var intLastToken = '';
+  var intLastCsfsPid = 0;
   function findCsfsPid() {
     try {
       var dirs = fs.readdirSync('/proc');
@@ -1515,15 +1519,33 @@ function createService(opts) {
     var isSource = csfs.cmd.indexOf('source_key') !== -1;
     if (isSource) return;
 
-    try { process.kill(csfs.pid, 'SIGKILL'); intDiag.kills++; intDiag.killMethod = 'SIGKILL'; } catch (e) {
+    // Dedupe on PID: once we have acted on a given csfs PID, don't act again. When the
+    // kill succeeds the PID is gone, so the next Home press spawns a fresh PID we handle
+    // normally. When the kill FAILS (EPERM — SMACK denies this service killing csfs, the
+    // common case when the root shell interceptor and its volatile SMACK rules are
+    // absent), the PID survives; without this guard intTick would fire a phantom
+    // home-press every 250 ms against the same immortal PID (the 400+ loop bug).
+    if (csfs.pid === intLastCsfsPid) return;
+
+    var killed = false;
+    try { process.kill(csfs.pid, 'SIGKILL'); killed = true; intDiag.kills++; intDiag.killMethod = 'SIGKILL'; } catch (e) {
       intDiag.lastErr = 'SIGKILL ' + csfs.pid + ': ' + e.message;
-      try { process.kill(csfs.pid, 'SIGTERM'); intDiag.kills++; intDiag.killMethod = 'SIGTERM'; } catch (e2) {
+      try { process.kill(csfs.pid, 'SIGTERM'); killed = true; intDiag.kills++; intDiag.killMethod = 'SIGTERM'; } catch (e2) {
         intDiag.lastErr += ' / SIGTERM: ' + e2.message;
-        try { process.kill(csfs.pid); intDiag.kills++; intDiag.killMethod = 'default'; } catch (e3) {
+        try { process.kill(csfs.pid); killed = true; intDiag.kills++; intDiag.killMethod = 'default'; } catch (e3) {
           intDiag.lastErr += ' / default: ' + e3.message;
         }
       }
     }
+
+    // Record the PID regardless of outcome, so a surviving (unkillable) PID is not
+    // re-triggered on the next tick.
+    intLastCsfsPid = csfs.pid;
+
+    // EPERM abort: if every kill failed, csfs is still drawing over us — reporting a
+    // Home press would be a lie and would loop. Bail; the root shell interceptor
+    // (diag.sh) is the real handler when this service lacks permission to kill csfs.
+    if (!killed) return;
 
     var nowMs = Date.now();
     var nowSec = Math.floor(nowMs / 1000);
@@ -1534,6 +1556,7 @@ function createService(opts) {
     if (prev > 0 && diff <= 1500) { mode = 'full'; intLastHome = 0; }
     intHomeSeq += 1;
     var tok = process.pid + ':' + intHomeSeq;
+    intLastToken = tok;
 
     try {
       var hpDir = ghDir;
@@ -1541,6 +1564,11 @@ function createService(opts) {
       var dest = path.join(hpDir, 'home-press.txt');
       fs.writeFileSync(tmp, tok + ' ' + nowSec + ' ' + mode + '\n', { mode: 420 });
       fs.renameSync(tmp, dest);
+      // Mark this token as already counted so the /local/tick file reader
+      // (which compares the file's token to lastHomeToken) does NOT re-count
+      // the same press and emit a duplicate source:'file' event. The direct
+      // bump below is the single source of truth for the built-in interceptor.
+      lastHomeToken = tok;
     } catch (e) { log('home-press write: ' + e.message); }
 
     homePress = { n: homePress.n + 1, at: nowMs, mode: mode };

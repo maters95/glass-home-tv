@@ -97,6 +97,7 @@ function get(url, opts) {
         try { next = new URLc(res.headers.location, u).href; } catch (e) { return finish(new Error('bad redirect')); }
         clearTimeout(timer);
         done = true;
+        try { req.abort(); } catch (e) { /* ignore */ }   // tear down the stale socket: with the timer cleared and no byte cap, an endless/trickled redirect body would otherwise hold the fd open
         get(next, { maxBytes: maxBytes, timeout: timeout, accept: opts.accept, userAgent: opts.userAgent, redirects: redirects - 1 }).then(resolve, reject);
         return;
       }

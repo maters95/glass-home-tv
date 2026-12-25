@@ -125,6 +125,14 @@
     toastTimer = setTimeout(function () { t.classList.remove('on'); }, ms || 3200);
   }
   GH.toast = toast;                  // for spotify.js (media-button messages)
+  // Deferred modules (cams loads after first paint) call this when they
+  // register, so their dock tile appears without waiting for a poll. cams
+  // registers (and calls this) BEFORE it starts its streams, so re-assert
+  // the current band state here: if we cold-started in band mode the camera
+  // engine was not loaded yet when setBandMode(true) ran, so it would
+  // otherwise start streaming hidden behind Live TV. setBand is idempotent
+  // (a no-op when band is off), so this is safe on every rebuild.
+  GH.rebuildDock = function () { try { if (GH.cams && GH.cams.setBand) GH.cams.setBand(bandMode); rebuildDock(); } catch (e) {} };
 
   // ---------- clock: "3:45 pm" and "Tuesday 21 October" ----------
   var timeFmt = null;
@@ -850,6 +858,7 @@
 
   function openPanel() {
     mode = 'panel';
+    clearTimeout(confirmNewPw);
     confirmNewPw = 0;
     panelFocus = 0;
     renderPanel();
@@ -867,6 +876,7 @@
     dock.classList.remove('away');
     label.classList.add('on');
     mode = 'dock';
+    clearTimeout(confirmNewPw);
     confirmNewPw = 0;
   }
 

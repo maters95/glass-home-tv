@@ -259,6 +259,17 @@
 
   function startSoft(t, g) {
     if (!running || g !== gen || !wantsSoft(t) || t.soft) return;
+    // A previous soft session on this tile disposed its WebGL context
+    // (softcam stop -> WEBGL_lose_context.loseContext). getContext('webgl')
+    // on that same canvas returns the still-lost context forever, so soft
+    // decode would never resume (retries fail with 'no WebGL'). Give each new
+    // session a fresh canvas so it gets a working context; the old one is
+    // dropped and GC'd (freeing its GL objects too).
+    if (t.canvas && t.canvas.parentNode) {
+      var c2 = el('canvas', 'cam-canvas');
+      t.canvas.parentNode.replaceChild(c2, t.canvas);
+      t.canvas = c2;
+    }
     var url = D.media('/local/cam/' + t.c.n + '/live') + '&q=' + liveQ() + '&t=' + Date.now();
     var began = 0;
     function onSoftEnded(why) {
@@ -718,6 +729,9 @@
     reload: function () { load(true); }
   };
   GH.cams = api;
+  // cams.js is deferred to load after the home screen has painted, so the
+  // camera dock tile wasn't present at first rebuild; ask home to rebuild.
+  if (GH.rebuildDock) GH.rebuildDock();
 
   load(true);                  // ask the hub at start, so a changed camera list shows at once
   // The hub's camera list rarely changes; check again now and then (names, a camera added), and
