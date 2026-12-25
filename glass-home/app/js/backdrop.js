@@ -198,6 +198,13 @@
 
   Backdrop.prototype._show = function (it, img, instant) {
     var self = this;
+    // Cancel a still-pending cleanup from the previous transition: it was
+    // captured against the now-stale 'old' layer, which — because the two
+    // layers toggle — is the very layer we are about to show again, so letting
+    // it fire would blank this photo. Scheduled synchronously (not inside rAF)
+    // so this clear always catches it.
+    clearTimeout(this._cleanupTimer);
+    this._cleanupTimer = null;
     var back = this.front < 0 ? 0 : 1 - this.front;
     var layer = this.layers[back];
     var old = this.front >= 0 ? this.layers[this.front] : null;
@@ -208,18 +215,18 @@
     if (old) old.style.zIndex = '1';
     if (instant) layer.classList.add('instant');
     // Next frame, so the transition runs from opacity 0.
-    requestAnimationFrame(function () {
-      layer.classList.add('show');
-      setTimeout(function () {
-        layer.classList.remove('instant');
-        if (old && old !== layer) {
-          old.classList.remove('show');
-          var oi = self.layers.indexOf(old);
-          if (self.anims[oi]) { try { self.anims[oi].cancel(); } catch (e) { /* ignore */ } self.anims[oi] = null; }
-          old.textContent = '';
-        }
-      }, instant ? 50 : (self.opts.fade || 1600) + 120);
-    });
+    requestAnimationFrame(function () { layer.classList.add('show'); });
+    this._cleanupTimer = setTimeout(function () {
+      self._cleanupTimer = null;
+      layer.classList.remove('instant');
+      if (old && old !== layer) {
+        old.classList.remove('show');
+        old.classList.remove('instant');
+        var oi = self.layers.indexOf(old);
+        if (self.anims[oi]) { try { self.anims[oi].cancel(); } catch (e) { /* ignore */ } self.anims[oi] = null; }
+        old.textContent = '';
+      }
+    }, instant ? 50 : (self.opts.fade || 1600) + 120);
     this.front = back;
     this.current = it;
     this._markSeen(it.key);

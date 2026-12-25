@@ -252,6 +252,9 @@
     return new Promise(function (resolve, reject) {
       try {
         tz.systeminfo.getPropertyValue('VIDEOSOURCE', function (info) {
+          // Guard info itself (like P.getConnectedInputs): a null here would throw
+          // inside this async callback, outside the try below, hanging the promise.
+          if (!info) { reject(new Error(label + ' is not reported by the TV')); return; }
           var all = (info.connected || []).concat(info.disconnected || []);
           var src = null;
           for (var i = 0; i < all.length; i++) {

@@ -367,13 +367,18 @@ form { display: grid; gap: 10px; }
 
   // Two-step confirmation on one button: first tap arms it for 3 seconds.
   function armed(btn, label) {
+    // Cancel any pending disarm first: the button is shared (e.g. #viewer-del
+    // across photos), so a stale timer from a previous photo must not disarm
+    // the confirmation we are arming now.
+    if (btn._armTimer) { clearTimeout(btn._armTimer); btn._armTimer = null; }
     if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.classList.remove('armed'); return true; }
     btn.dataset.armed = '1';
     btn.classList.add('armed');
     var old = btn.dataset.label || btn.textContent;
     btn.dataset.label = old;
     if (label) btn.textContent = label;
-    setTimeout(function () {
+    btn._armTimer = setTimeout(function () {
+      btn._armTimer = null;
       btn.dataset.armed = '';
       btn.classList.remove('armed');
       if (label) btn.textContent = old;
@@ -606,8 +611,11 @@ form { display: grid; gap: 10px; }
     }
     function viaBitmap() {
       if (!window.createImageBitmap) return Promise.reject(new Error('unreadable'));
-      return createImageBitmap(file).then(function (b) {
-        return { src: b, w: b.width, h: b.height, close: function () { if (b.close) b.close(); } };
+      function wrap(b) { return { src: b, w: b.width, h: b.height, close: function () { if (b.close) b.close(); } }; }
+      // Apply EXIF orientation (viaImg gets it from CSS image-orientation); fall
+      // back to the no-options form on engines that reject the options argument.
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).then(wrap, function () {
+        return createImageBitmap(file).then(wrap);
       });
     }
     return viaImg().catch(viaBitmap);
@@ -646,42 +654,53 @@ form { display: grid; gap: 10px; }
   function renderPhoto(d, mode) {
     var W = 1920, H = 1080;
     var c = canvas(W, H);
-    var ctx = c.getContext('2d');
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    var a = d.w / d.h;
-    var portrait = a < 1.25;
-    var sx = 0, sy = 0, sw = d.w, sh = d.h;
-    if (a > W / H) { sw = d.h * W / H; sx = (d.w - sw) / 2; }
-    else { sh = d.w * H / W; sy = (d.h - sh) * (portrait ? 0.4 : 0.5); }
-    if (mode === 'fit' && portrait) {
-      // Soft background: the cover crop shrunk to a few pixels, then enlarged.
-      var tiny = canvas(32, 18);
-      var tc = tiny.getContext('2d');
-      tc.imageSmoothingQuality = 'high';
-      drawScaled(tc, d.src, sx, sy, sw, sh, 0, 0, 32, 18);
-      var mid = canvas(192, 108);
-      var mc = mid.getContext('2d');
-      mc.imageSmoothingQuality = 'high';
-      mc.drawImage(tiny, 0, 0, 192, 108);
-      ctx.drawImage(mid, 0, 0, W, H);
-      release(tiny);
-      release(mid);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-      ctx.fillRect(0, 0, W, H);
-      var w = Math.round(H * a);
-      var x = Math.round((W - w) / 2);
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-      ctx.shadowBlur = 60;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(x, 0, w, H);
-      ctx.restore();
-      drawScaled(ctx, d.src, 0, 0, d.w, d.h, x, 0, w, H);
-    } else {
-      drawScaled(ctx, d.src, sx, sy, sw, sh, 0, 0, W, H);
+    var tiny = null, mid = null;
+    try {
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      var a = d.w / d.h;
+      var portrait = a < 1.25;
+      var sx = 0, sy = 0, sw = d.w, sh = d.h;
+      if (a > W / H) { sw = d.h * W / H; sx = (d.w - sw) / 2; }
+      else { sh = d.w * H / W; sy = (d.h - sh) * (portrait ? 0.4 : 0.5); }
+      if (mode === 'fit' && portrait) {
+        // Soft background: the cover crop shrunk to a few pixels, then enlarged.
+        tiny = canvas(32, 18);
+        var tc = tiny.getContext('2d');
+        tc.imageSmoothingQuality = 'high';
+        drawScaled(tc, d.src, sx, sy, sw, sh, 0, 0, 32, 18);
+        mid = canvas(192, 108);
+        var mc = mid.getContext('2d');
+        mc.imageSmoothingQuality = 'high';
+        mc.drawImage(tiny, 0, 0, 192, 108);
+        ctx.drawImage(mid, 0, 0, W, H);
+        release(tiny); tiny = null;
+        release(mid); mid = null;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        ctx.fillRect(0, 0, W, H);
+        var w = Math.round(H * a);
+        var x = Math.round((W - w) / 2);
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+        ctx.shadowBlur = 60;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x, 0, w, H);
+        ctx.restore();
+        drawScaled(ctx, d.src, 0, 0, d.w, d.h, x, 0, w, H);
+      } else {
+        drawScaled(ctx, d.src, sx, sy, sw, sh, 0, 0, W, H);
+      }
+      return c;
+    } catch (e) {
+      // Release every canvas allocated here on a mid-render throw: the caller
+      // only sees the return value, so it cannot free these intermediates, and
+      // iOS caps total canvas memory (a leak cascades the rest of the batch).
+      release(c);
+      if (tiny) release(tiny);
+      if (mid) release(mid);
+      throw e;
     }
-    return c;
   }
 
   function toJpeg(c, q) {
@@ -706,6 +725,10 @@ form { display: grid; gap: 10px; }
       x.setRequestHeader('X-GH', '1');
       x.setRequestHeader('Content-Type', 'image/jpeg');
       x.withCredentials = true;
+      // A half-open stall fires neither onload nor onerror; without this the
+      // Promise never settles and state.busy wedges the uploader for the session.
+      x.timeout = 60000;
+      x.ontimeout = function () { resolve({ status: 0, data: {} }); };
       if (x.upload && onProgress) x.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
       x.onload = function () {
         var data = {};
@@ -724,11 +747,13 @@ form { display: grid; gap: 10px; }
     $('progress-bar').style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%';
   }
 
+  var hideProgressTimer = null;
   $('file-input').addEventListener('change', function (e) {
     var files = Array.prototype.slice.call(e.target.files || []);
     e.target.value = '';
     if (!files.length || state.busy) return;
     state.busy = true;
+    clearTimeout(hideProgressTimer);   // cancel a pending 'hide' from the previous batch
     $('add-btn').setAttribute('aria-disabled', 'true');
     var added = 0;
     var failed = [];
@@ -779,7 +804,8 @@ form { display: grid; gap: 10px; }
       state.busy = false;
       $('add-btn').removeAttribute('aria-disabled');
       setProgress(added + ' of ' + files.length + ' added', 1);
-      setTimeout(function () { $('progress').hidden = true; }, 2500);
+      clearTimeout(hideProgressTimer);
+      hideProgressTimer = setTimeout(function () { $('progress').hidden = true; }, 2500);
       renderPhotos();
       if (stopped) toast(stopped, 5000);
       else if (failed.length) toast(failed.length + (failed.length === 1 ? ' photo' : ' photos') + ' couldn’t be read: ' + failed.slice(0, 2).join(', '), 5000);

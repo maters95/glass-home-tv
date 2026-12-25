@@ -77,7 +77,9 @@ function sendFile(res, file) {
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('not found'); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
+    const rs = fs.createReadStream(file);
+    rs.on('error', () => { res.destroy(); });   // head already sent; tear down rather than let an unhandled stream 'error' crash the dev server
+    rs.pipe(res);
   });
 }
 

@@ -111,7 +111,11 @@ Cameras.prototype._login = function (cfg) {
     var t = v.Token || {};
     if (!t.name) throw new Error('no token in the answer');
     self.token = t.name;
-    self.tokenUntil = Date.now() + Math.max(60, Number(t.leaseTime) || 3600) * 1000 - TOKEN_MARGIN_MS;
+    // Refresh TOKEN_MARGIN_MS before expiry, but never put tokenUntil in the
+    // past: a lease shorter than the margin would otherwise force a fresh login
+    // on every request. For such a short lease, fall back to half its lifetime.
+    var leaseMs = Math.max(60, Number(t.leaseTime) || 3600) * 1000;
+    self.tokenUntil = Date.now() + Math.max(leaseMs - TOKEN_MARGIN_MS, Math.floor(leaseMs / 2));
     return self.token;
   }).then(function (tok) {
     self.loggingIn = null;

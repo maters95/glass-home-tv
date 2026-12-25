@@ -54,10 +54,18 @@ final class SlideWatcher implements Runnable {
 
     @Override
     public void run() {
-        long t0 = SystemClock.elapsedRealtime();
-        matcher.refresh();                              // fingerprint every photo once
-        Log.i(SyncService.TAG, "fingerprints ready in " + (SystemClock.elapsedRealtime() - t0) + " ms");
-        report();                                       // the photo showing right now
+        // Never let the watcher thread die (matches TvWatcher): the initial
+        // fingerprint pass can throw an Error (e.g. OOM from bitmap work), which
+        // would otherwise escape run() and kill the thread silently.
+        try {
+            long t0 = SystemClock.elapsedRealtime();
+            matcher.refresh();                          // fingerprint every photo once
+            Log.i(SyncService.TAG, "fingerprints ready in " + (SystemClock.elapsedRealtime() - t0) + " ms");
+            report();                                   // the photo showing right now
+        } catch (Throwable t) {
+            Log.w(SyncService.TAG, "slide watcher init: " + t);
+            EventLog.error("slide watcher init", t);
+        }
         while (true) {
             Process p = null;
             BufferedReader r = null;
@@ -74,7 +82,7 @@ final class SlideWatcher implements Runnable {
                     // The log line can come just before the pager settles: retry until the id moves.
                     for (int i = 0; i < 4 && !report(); i++) SystemClock.sleep(700);
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {   // Throwable, not Exception: survive Errors (e.g. OOM) so the thread keeps watching
                 Log.w(SyncService.TAG, "slide watcher: " + e.getMessage());
                 EventLog.error("slide watcher", e);
             } finally {

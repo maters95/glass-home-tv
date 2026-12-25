@@ -68,11 +68,16 @@ function get(url, opts) {
     var done = false;
     var timer = null;
     var req;
+    var activeDecoder = null;   // zlib gunzip/brotli stream, if any; destroyed on abort so its native context is not left to GC
     function finish(err, value) {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      if (err) { try { req.abort(); } catch (e) { /* ignore */ } reject(err); } else resolve(value);
+      if (err) {
+        try { req.abort(); } catch (e) { /* ignore */ }
+        if (activeDecoder) { try { activeDecoder.destroy(); } catch (e2) { /* ignore */ } }
+        reject(err);
+      } else resolve(value);
     }
     req = mod.request({
       protocol: u.protocol,
@@ -103,7 +108,7 @@ function get(url, opts) {
       }
       var stream = res;
       var dec = decoderFor(res.headers['content-encoding']);
-      if (dec) { res.pipe(dec); stream = dec; }
+      if (dec) { res.pipe(dec); stream = dec; activeDecoder = dec; }
       var chunks = [];
       var size = 0;
       stream.on('data', function (c) {

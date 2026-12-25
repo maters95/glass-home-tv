@@ -238,6 +238,10 @@ function createService(opts) {
       res.writeHead(200, h);
       var rs = fs.createReadStream(file);
       rs.on('error', function () { if (res.socket) res.socket.destroy(); else res.end(); });
+      // Client aborted mid-download: Node unpipes but never destroys the source,
+      // so the fd leaks (Node 12 fs.ReadStream has no GC-time close). Destroy it
+      // on res 'close', mirroring cameras.js live().
+      res.on('close', function () { if (!rs.destroyed) { try { rs.destroy(); } catch (e) { /* ignore */ } } });
       rs.pipe(res);
     });
   }
@@ -551,7 +555,7 @@ function createService(opts) {
   // synchronously just before the rename; returning { status, body } refuses
   // the upload: the temporary file is deleted and any existing destFile is
   // left untouched.
-  function receiveJpeg(ctx, maxBytes, destFile, done, check) {
+  function receiveJpeg(ctx, maxBytes, destFile, done, check, onFail) {
     var req = ctx.req;
     var res = ctx.res;
     var HEAD_MAX = 512 * 1024;
@@ -608,7 +612,7 @@ function createService(opts) {
         if (refused) return fail(refused.status, refused.body);
         fs.rename(tmp, destFile, function (err) {
           release();
-          if (err) { storeMod.unlinkQuiet(tmp); note('rename failed: ' + err.message); return sendJSON(res, 500, { error: 'disk' }); }
+          if (err) { storeMod.unlinkQuiet(tmp); note('rename failed: ' + err.message); if (onFail) onFail(); return sendJSON(res, 500, { error: 'disk' }); }
           done(got, size);
         });
       });
@@ -666,6 +670,7 @@ function createService(opts) {
     if (!p) return refuseBody(req, ctx.res, 404, { error: 'not-found' });
     var cl = parseInt(req.headers['content-length'], 10);
     if (store.totalBytes() - (p.thumbBytes || 0) + (isNaN(cl) ? 0 : cl) > cfg.maxTotalBytes) return refuseBody(req, ctx.res, 507, full);
+    var prevThumbBytes;
     receiveJpeg(ctx, cfg.maxThumbBytes, store.thumbPath(id), function (bytes) {
       var cur = store.findPhoto(id);
       if (!cur) { storeMod.unlinkQuiet(store.thumbPath(id)); return sendJSON(ctx.res, 404, { error: 'not-found' }); }
@@ -679,8 +684,15 @@ function createService(opts) {
       if (store.totalBytes() - (cur.thumbBytes || 0) + bytes > cfg.maxTotalBytes) return { status: 507, body: full };
       // Counted from now on: the rename is asynchronous, and another upload
       // finishing before it completes must see these bytes in its own check.
+      prevThumbBytes = cur.thumbBytes;
       cur.thumbBytes = bytes;
       return null;
+    }, function () {
+      // Rename failed after the pre-count above: roll it back so totalBytes()
+      // (and the next persisted save) does not drift above the old thumb that
+      // is still on disk.
+      var cur = store.findPhoto(id);
+      if (cur) cur.thumbBytes = prevThumbBytes;
     });
   }
 
