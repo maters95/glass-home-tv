@@ -139,9 +139,38 @@ function createService(opts) {
   var localKey = readLocalKey(appDir);
   var syncKey = readSyncKey(serviceDir);
   var tick = { n: 0, at: 0, id: null };   // the photo frame's last slide change
-  var homePress = { n: 0, at: 0, mode: 'band' }; // interceptor Home key press
+  var homePress = { n: 0, at: 0, mode: 'band' }; // Home key press (any channel)
   var lastHomeToken = '';
+  var lastPressSource = '';
+  var lastRawMode = '';
   var homePressFile = opts.homePressFile || null;
+
+  // Single arbiter for Home presses arriving from the three channels (the built-in
+  // CSFS interceptor, diag.sh's home-press.txt, and the local HTTP post). Dedupe order:
+  //  1. exact same token -> already counted (the intended cross-channel dedupe);
+  //  2. within 400 ms from a DIFFERENT source AND the same reported mode -> the same
+  //     physical press echoed by another channel under a different token -> swallow it;
+  //  3. a genuine second press 0.4-1.6 s after the first -> double-press -> promote 'full'.
+  // Keeps single-press = band and double-press = full no matter which channel reports it,
+  // and sets lastHomeToken so no channel re-counts the press. Compares the RAW reported
+  // mode (not the promoted one) so a double-promotion never masks a later echo.
+  function bumpHomePress(rawMode, source, token) {
+    if (token) {
+      if (token === lastHomeToken) return false;   // exact duplicate token
+      lastHomeToken = token;
+    }
+    var raw = rawMode === 'full' ? 'full' : 'band';
+    var nowMs = Date.now();
+    var sinceLast = homePress.at > 0 ? nowMs - homePress.at : Infinity;
+    if (sinceLast < 400 && source !== lastPressSource && raw === lastRawMode) return false;
+    var mode = raw;
+    if (sinceLast >= 400 && sinceLast <= 1600) mode = 'full';          // quick second distinct press = double
+    lastPressSource = source;
+    lastRawMode = raw;
+    homePress = { n: homePress.n + 1, at: nowMs, mode: mode };
+    ev('home-press', { n: homePress.n, mode: mode, source: source });
+    return true;
+  }
   var lastActivity = 0;                   // last remote press in the TV app (ms)
   var bootApp = { id: null, at: 0 };      // a user app the frame saw on screen just after power-on
   var limiter = new auth.Limiter({ failures: cfg.lockoutFailures, lockMs: cfg.lockoutMinutes * 60 * 1000 });
@@ -1100,11 +1129,11 @@ function createService(opts) {
             var hpSec = hpParts.length >= 3 ? Number(hpParts[1]) : 0;
             var hpMode = (hpParts.length >= 3 ? hpParts[2] : hpParts[0]) === 'full' ? 'full' : 'band';
             if (hpToken && hpToken !== lastHomeToken) {
-              lastHomeToken = hpToken;
               var hpMs = hpSec > 0 ? hpSec * 1000 : fs.statSync(hpFile).mtime.getTime();
               if (Math.abs(Date.now() - hpMs) < 25000) {
-                homePress = { n: homePress.n + 1, at: Date.now(), mode: hpMode };
-                ev('home-press', { n: homePress.n, mode: homePress.mode, source: 'file' });
+                bumpHomePress(hpMode, 'file', hpToken);
+              } else {
+                lastHomeToken = hpToken;   // stale press: mark seen so it never fires late
               }
             }
           }
@@ -1241,9 +1270,7 @@ function createService(opts) {
       req.resume();
       var reqTok = ctx.query.token ? String(ctx.query.token) : '';
       if (reqTok && reqTok === lastHomeToken) return sendEmpty(res, 204);
-      if (reqTok) lastHomeToken = reqTok;
-      homePress = { n: homePress.n + 1, at: Date.now(), mode: ctx.query.mode === 'full' ? 'full' : 'band' };
-      ev('home-press', { n: homePress.n, mode: homePress.mode, source: 'http' });
+      bumpHomePress(ctx.query.mode === 'full' ? 'full' : 'band', 'http', reqTok);
       return sendEmpty(res, 204);
     }
     if (s[1] === 'spotify' && s.length === 2 && m === 'GET') {
@@ -1493,7 +1520,7 @@ function createService(opts) {
   // Scans /proc for csfs.dll, kills it via process.kill (same UID),
   // writes home-press.txt, and launches Glass Home via app_launcher.
   var intTimer = null;
-  var intLastHome = 0;
+  var intYieldChecks = 0;
   var intHomeSeq = 0;
   var intLastToken = '';
   var intLastCsfsPid = 0;
@@ -1514,6 +1541,17 @@ function createService(opts) {
   function intTick() {
     var ghDir = dataInfo ? dataInfo.dir : null;
     if (!ghDir) return;
+    // Yield to the external shell interceptor (diag.sh) if it starts up AFTER us: the
+    // startup guard only checks once, so without this re-check both would run and
+    // double-count presses + fight over killing csfs. Checked every ~2 s (not each tick).
+    intYieldChecks += 1;
+    if (intYieldChecks % 8 === 0 && shellInterceptorRunning()) {
+      log('shell interceptor now running - yielding built-in');
+      clearInterval(intTimer);
+      intTimer = null;
+      intDiag.yielded = true;
+      return;
+    }
     var allowFile = path.join(ghDir, 'allow-csfs.txt');
     try {
       var nowS = Math.floor(Date.now() / 1000);
@@ -1559,13 +1597,7 @@ function createService(opts) {
     // (diag.sh) is the real handler when this service lacks permission to kill csfs.
     if (!killed) return;
 
-    var nowMs = Date.now();
-    var nowSec = Math.floor(nowMs / 1000);
-    var prev = intLastHome;
-    intLastHome = nowMs;
-    var diff = nowMs - prev;
-    var mode = 'band';
-    if (prev > 0 && diff <= 1500) { mode = 'full'; intLastHome = 0; }
+    var nowSec = Math.floor(Date.now() / 1000);
     intHomeSeq += 1;
     var tok = process.pid + ':' + intHomeSeq;
     intLastToken = tok;
@@ -1574,17 +1606,13 @@ function createService(opts) {
       var hpDir = ghDir;
       var tmp = path.join(hpDir, 'home-press.tmp');
       var dest = path.join(hpDir, 'home-press.txt');
-      fs.writeFileSync(tmp, tok + ' ' + nowSec + ' ' + mode + '\n', { mode: 420 });
+      fs.writeFileSync(tmp, tok + ' ' + nowSec + ' band\n', { mode: 420 });
       fs.renameSync(tmp, dest);
-      // Mark this token as already counted so the /local/tick file reader
-      // (which compares the file's token to lastHomeToken) does NOT re-count
-      // the same press and emit a duplicate source:'file' event. The direct
-      // bump below is the single source of truth for the built-in interceptor.
-      lastHomeToken = tok;
     } catch (e) { log('home-press write: ' + e.message); }
 
-    homePress = { n: homePress.n + 1, at: nowMs, mode: mode };
-    ev('home-press', { n: homePress.n, mode: mode, source: 'interceptor' });
+    // The arbiter owns token-dedupe and single/double (band/full) detection, and sets
+    // lastHomeToken so the /local/tick file reader never re-counts this same press.
+    bumpHomePress('band', 'interceptor', tok);
 
     // Bring Glass Home to the foreground via Samsung's local :8001 REST API (no child_process needed).
     try {
