@@ -656,6 +656,34 @@ async function checkHomePressSignal() {
     t = await getTick();
     assert.equal(t.homeN, 3);
     assert.equal(t.homeMode, 'band');
+
+    // The arbiter collapses the SAME physical press echoed by another channel, and
+    // promotes a genuine quick second press to 'full' (the two-interceptor fight fix).
+    const napMs = ms => new Promise(r => setTimeout(r, ms));
+    // Neutralise the stale file channel so manual getTick polls never re-fire an old token.
+    fs.writeFileSync(hpFile, '0:0 ' + staleSec + ' band\n');
+    await getTick();
+
+    // (A) One press reported by two channels close together (different source, same mode,
+    // <400 ms, different token) counts ONCE — the second arm is swallowed as an echo.
+    await napMs(1700);                                   // clear of any double-press window
+    let baseN = (await getTick()).homeN;
+    await postPress('echo:a', 'band');                   // the press, via HTTP
+    fs.writeFileSync(hpFile, 'echo:b ' + Math.floor(Date.now() / 1000) + ' band\n');
+    t = await getTick();                                 // same press, via the file channel
+    assert.equal(t.homeN, baseN + 1, 'cross-channel echo of one press is collapsed to a single count');
+    assert.equal(t.homeMode, 'band');
+
+    // (B) Two distinct presses 0.4-1.6 s apart both count, and the second promotes to
+    // 'full' even though both arrive tagged 'band' (double-press -> full).
+    baseN = t.homeN;
+    await napMs(1700);
+    await postPress('dbl:1', 'band');
+    await napMs(650);
+    await postPress('dbl:2', 'band');
+    t = await getTick();
+    assert.equal(t.homeN, baseN + 2, 'two distinct presses both count');
+    assert.equal(t.homeMode, 'full', 'a quick second press is promoted to full');
   } finally {
     svc.stop();
     fs.rmSync(tmpDir, { recursive: true, force: true });
