@@ -1,0 +1,11 @@
+# Shell scripts run on the TV (Tizen /bin/sh) and on the Frameo Android/Alpine side.
+# They are piped straight into /bin/sh, so any CRLF (\r) breaks the shebang and every
+# line. core.autocrlf=true would otherwise rewrite them to CRLF on checkout — pin LF.
+*.sh text eol=lf
+diag.sh text eol=lf
+setup_frameo.sh text eol=lf
+probe_persistence.sh text eol=lf
+
+# Keep JS/JSON that the TV service loads as LF too (safe default for the repo).
+*.js text eol=lf
+*.json text eol=lf

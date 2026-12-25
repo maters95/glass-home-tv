@@ -68,7 +68,8 @@ Read-only analysis from the firmware dump (`tv_dump/`), 2026-12-22. Nothing was 
 - **Security framework:** `cynara.service`, `security-manager.service`, `security-server.service`, `security-tzdaemon.service`, everything under `etc/smack`.
 - **Core daemons:** `deviced`, `resourced`, `dbus`, `buxton2`, `systemd-*`, `pulseaudio`, `sound-server`, `media-server`.
 - **Display / input / UI / launcher:** `display-manager`, `display-rotator`, `focus-server`, `muse-server`, `scim` (input), `org.tizen.5-way-function`, `org.tizen.function-osd`, `starter.target`, `app-boot-manager`, `launchpad-process-pool`, `wrt_launchpad_daemon`, `vdtizen-bootseq-*`.
-- **HDMI / CEC / sources / tuner:** `hdmicec-service`, `source-service`, `ContentServiceManager`, `cis.service` (ACR leans on it but it also drives channel/EPG — leave it), `tvs_deamon`, `tvs-ht`.
+- **HDMI / CEC / sources / tuner:** `source-service`, `ContentServiceManager`, `cis.service` (ACR leans on it but it also drives channel/EPG — leave it), `tvs_deamon`, `tvs-ht`.
+  - **Exception — `hdmicec-service`:** `diag.sh` (lines 74, 92–93) **intentionally** disables this so a powering-on HDMI source can't auto-switch away from Glass Home. It is *not* brick-risky; the trade-off is loss of HDMI-CEC / Anynet+ (one-remote control, power/volume passthrough, auto input-switch). Keep it disabled while the custom launcher is in use; re-enable if you want one-remote control back.
 - **Networking:** `connman`, `net-config`, `vd-net-config`, `wpa_supplicant`, `stc-manager`, `network*.target`.
 - **Update / recovery / packages:** `swu-service`, `swu-core-tv`, `swu-verifier-tv`, `swu-auto-upgrade.*`, `package-manager`, `pkgmgr_recovery`, `offline-update`, `bootmode-*`.
 
