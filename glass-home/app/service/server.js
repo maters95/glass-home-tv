@@ -28,7 +28,7 @@ var camMod = require('./cameras.js');
 var spotMod = require('./spotify.js');
 var yt = require('../js/ytparse.js');
 
-var VERSION = '1.0.2';
+var VERSION = '1.0.3';
 var COOKIE = 'gh_sid';
 var DAY = 24 * 3600 * 1000;
 
@@ -1523,13 +1523,15 @@ function createService(opts) {
   // Pure Node.js CSFS interceptor — no child_process needed.
   // Scans /proc for csfs.dll, kills it via process.kill (same UID),
   // writes home-press.txt, and launches Glass Home via app_launcher.
-  var intTimer = null;
+  var intTimer = null;        // hot loop (active interception; external interceptor absent)
+  var intIdleTimer = null;    // cheap 10s re-check loop (external interceptor present — see intGoIdle)
   var intYieldChecks = 0;
   var intHomeSeq = 0;
   var intLastToken = '';
   var intLastCsfsPid = 0;
   var intCsfsFirstSeen = 0;   // when the current csfs PID first appeared (defer-first grace timer)
   var intSoloStreak = 0;      // consecutive presses the built-in handled with NO external help
+  var intDiag = { started: false, ticks: 0, kills: 0, lastErr: '', yielded: false };
   function findCsfsPid() {
     try {
       var dirs = fs.readdirSync('/proc');
@@ -1544,24 +1546,56 @@ function createService(opts) {
     return null;
   }
 
+  // Defer to the external shell interceptor (diag.sh) whenever one is active. The cheap signal
+  // (a Home press from an external channel in the last 5 min) is checked every tick; the costly
+  // /proc scan runs only when doScan is set.
+  function externalInterceptorActive(doScan) {
+    if (lastExternalPressAt > 0 && Date.now() - lastExternalPressAt < 300000) return true;
+    if (doScan && shellInterceptorRunning()) return true;
+    return false;
+  }
+
+  // While diag.sh is the real handler, stop the hot /proc scan entirely and re-check only every
+  // 10s. This is the event-loop-safety fix: the synchronous /proc scan must never run several
+  // times a second for minutes, or it starves the HTTP server and the service seizes (observed a
+  // few minutes after a standby/resume, when the built-in starts because diag.sh had not yet
+  // re-armed). Reversible: intIdleCheck returns to the hot loop if diag.sh goes away.
+  function intGoIdle() {
+    if (intTimer) { clearInterval(intTimer); intTimer = null; }
+    if (!intIdleTimer) {
+      intIdleTimer = setInterval(intIdleCheck, 10000);
+      if (intIdleTimer.unref) intIdleTimer.unref();
+    }
+    if (!intDiag.yielded) { log('external interceptor active - built-in idle'); intDiag.yielded = true; }
+  }
+
+  function intGoHot() {
+    if (intIdleTimer) { clearInterval(intIdleTimer); intIdleTimer = null; }
+    if (!intTimer) {
+      intTimer = setInterval(intTick, 500);
+      if (intTimer.unref) intTimer.unref();
+    }
+    if (intDiag.yielded) { log('external interceptor quiet - built-in resuming'); intDiag.yielded = false; }
+  }
+
+  function intIdleCheck() {
+    if (!externalInterceptorActive(true)) intGoHot();
+  }
+
   function intTick() {
     var ghDir = dataInfo ? dataInfo.dir : null;
     if (!ghDir) return;
     // Defer to the external shell interceptor (diag.sh) whenever one is active, so the two do
     // not both kill csfs and both relaunch Glass Home - that fight churns the UI hidden/visible
-    // (pollTick then misses presses) and double-counts. Detected two ways: its process name,
-    // and - more reliably, since diag.sh's process name does not match - Home presses arriving
-    // from an external channel (http/file) in the last 5 min. Reversible: once the external
-    // interceptor goes quiet the built-in resumes, so Home still works if diag.sh stops while
-    // Glass Home keeps running. The timer keeps ticking (cheaply) rather than being cleared.
+    // (pollTick then misses presses) and double-counts. Detected two ways: its process name, and
+    // - more reliably - Home presses arriving from an external channel (http/file) in the last
+    // 5 min. When active the built-in switches to the 10s idle loop (intGoIdle) instead of
+    // scanning /proc here several times a second; it resumes the hot loop only once diag.sh is
+    // confirmed gone (intIdleCheck). Reversible, so Home still works if diag.sh ever stops.
     intYieldChecks += 1;
-    var externalActive = (lastExternalPressAt > 0 && Date.now() - lastExternalPressAt < 300000);
-    if (!externalActive && intYieldChecks % 8 === 0 && shellInterceptorRunning()) externalActive = true;
-    if (externalActive) {
-      if (!intDiag.yielded) { log('external interceptor active - built-in deferring'); intDiag.yielded = true; }
-      return;
-    }
-    if (intDiag.yielded) { log('external interceptor quiet - built-in resuming'); intDiag.yielded = false; }
+    // Defer to diag.sh if active: cheap check every tick, /proc scan only every 8th. When active,
+    // DROP to the idle loop so this tick's synchronous /proc scan stops firing several times a sec.
+    if (externalInterceptorActive(intYieldChecks % 8 === 0)) { intGoIdle(); return; }
     var allowFile = path.join(ghDir, 'allow-csfs.txt');
     try {
       var nowS = Math.floor(Date.now() / 1000);
@@ -1667,23 +1701,26 @@ function createService(opts) {
     return false;
   }
 
-  var intDiag = { started: false, ticks: 0, kills: 0, lastErr: '' };
   function startInterceptorWatch() {
-    if (intTimer) return;
+    if (intTimer || intIdleTimer) return;
     try { fs.statSync('/proc/self/cmdline'); } catch (e) { return; }
-    if (shellInterceptorRunning()) {
-      log('shell interceptor already running — skipping built-in');
-      return;
-    }
-    log('starting built-in CSFS interceptor');
     intDiag.started = true;
-    intTimer = setInterval(intTick, 250);
-    if (intTimer.unref) intTimer.unref();
+    // Start in whichever mode matches reality now; both loops re-evaluate continuously, so a
+    // standby/resume race (service up before diag.sh re-arms) self-corrects within one interval
+    // instead of scanning /proc several times a second for minutes and seizing the service.
+    if (externalInterceptorActive(true)) {
+      log('shell interceptor present — built-in starting idle');
+      intGoIdle();
+    } else {
+      log('starting built-in CSFS interceptor (hot)');
+      intGoHot();
+    }
   }
 
   function stop(cb) {
     clearInterval(sweepTimer);
     clearInterval(intTimer);
+    clearInterval(intIdleTimer);
     var n = servers.length;
     if (!n) { if (cb) cb(); return; }
     servers.forEach(function (s) { s.close(function () { if (--n === 0 && cb) cb(); }); });

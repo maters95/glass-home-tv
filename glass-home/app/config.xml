@@ -7,7 +7,7 @@
   need a Partner certificate; the app starts the service itself.
 -->
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
-        id="http://glass-home.local/app" version="1.0.30" viewmodes="maximized">
+        id="http://glass-home.local/app" version="1.0.31" viewmodes="maximized">
     <tizen:application id="GlassHome1.GlassHome" package="GlassHome1" required_version="3.0"/>
     <name>Glass Home</name>
     <description>Home screen with rotating photos, a dock of apps and shortcuts, and a password-protected website for adding photos.</description>
