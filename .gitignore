@@ -27,3 +27,9 @@ __pycache__/
 # Secrets
 .env
 **/.env
+
+# Unrelated project with its own secrets (.env, .session.json) — never track from this repo
+featherless-llm/
+
+# Firmware / behaviour dumps: large and [cyber]-sensitive — keep local only
+glass-home/tools/reports/
