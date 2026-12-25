@@ -158,7 +158,7 @@ function createService(opts) {
   function bumpHomePress(rawMode, source, token) {
     // Any press from an external channel proves the shell interceptor (diag.sh) is live, so
     // the built-in should defer (see intTick). Record it even for a duplicate/echoed press.
-    if (source === 'http' || source === 'file') lastExternalPressAt = Date.now();
+    if (source === 'http' || source === 'file') { lastExternalPressAt = Date.now(); intSoloStreak = 0; }
     if (token) {
       if (token === lastHomeToken) return false;   // exact duplicate token
       lastHomeToken = token;
@@ -1528,6 +1528,8 @@ function createService(opts) {
   var intHomeSeq = 0;
   var intLastToken = '';
   var intLastCsfsPid = 0;
+  var intCsfsFirstSeen = 0;   // when the current csfs PID first appeared (defer-first grace timer)
+  var intSoloStreak = 0;      // consecutive presses the built-in handled with NO external help
   function findCsfsPid() {
     try {
       var dirs = fs.readdirSync('/proc');
@@ -1569,7 +1571,7 @@ function createService(opts) {
 
     intDiag.ticks++;
     var csfs = findCsfsPid();
-    if (!csfs) return;
+    if (!csfs) { intCsfsFirstSeen = 0; return; }
     var allowExists = false;
     try { fs.statSync(allowFile); allowExists = true; } catch (e) { /* nope */ }
     if (allowExists) return;
@@ -1584,6 +1586,21 @@ function createService(opts) {
     // absent), the PID survives; without this guard intTick would fire a phantom
     // home-press every 250 ms against the same immortal PID (the 400+ loop bug).
     if (csfs.pid === intLastCsfsPid) return;
+
+    // Defer-first: give the external interceptor (diag.sh) a brief head start on this csfs
+    // before the built-in kills it, so the two never RACE on the first presses after a
+    // (re)start -- before the behaviour-based deferral above has latched. diag.sh foregrounds
+    // Glass Home reliably (root app_launcher); the built-in cannot (SMACK-sandboxed), so when
+    // both grab the same press csfs gets killed but Glass Home is not pulled forward and the
+    // screen hangs on the Smart Hub. If diag.sh handles it, its external press trips the
+    // deferral on the next tick and the built-in stands down; if nothing external acts within
+    // the grace, the built-in takes over. Dropped once the built-in has proven itself the sole
+    // handler (>=2 solo kills) so a TV with no diag.sh is not slowed on every press; any
+    // external press re-arms it (see bumpHomePress).
+    if (intSoloStreak < 2) {
+      if (!intCsfsFirstSeen) intCsfsFirstSeen = Date.now();
+      if (Date.now() - intCsfsFirstSeen < 700) return;
+    }
 
     var killed = false;
     try { process.kill(csfs.pid, 'SIGKILL'); killed = true; intDiag.kills++; intDiag.killMethod = 'SIGKILL'; } catch (e) {
@@ -1604,6 +1621,8 @@ function createService(opts) {
     // Home press would be a lie and would loop. Bail; the root shell interceptor
     // (diag.sh) is the real handler when this service lacks permission to kill csfs.
     if (!killed) return;
+    intSoloStreak += 1;       // handled this press with no external interceptor helping
+    intCsfsFirstSeen = 0;     // fresh grace window for the next csfs
 
     var nowSec = Math.floor(Date.now() / 1000);
     intHomeSeq += 1;
