@@ -143,6 +143,7 @@ function createService(opts) {
   var lastHomeToken = '';
   var lastPressSource = '';
   var lastRawMode = '';
+  var lastExternalPressAt = 0;   // last Home press seen from an external interceptor (http/file)
   var homePressFile = opts.homePressFile || null;
 
   // Single arbiter for Home presses arriving from the three channels (the built-in
@@ -155,6 +156,9 @@ function createService(opts) {
   // and sets lastHomeToken so no channel re-counts the press. Compares the RAW reported
   // mode (not the promoted one) so a double-promotion never masks a later echo.
   function bumpHomePress(rawMode, source, token) {
+    // Any press from an external channel proves the shell interceptor (diag.sh) is live, so
+    // the built-in should defer (see intTick). Record it even for a duplicate/echoed press.
+    if (source === 'http' || source === 'file') lastExternalPressAt = Date.now();
     if (token) {
       if (token === lastHomeToken) return false;   // exact duplicate token
       lastHomeToken = token;
@@ -1541,17 +1545,21 @@ function createService(opts) {
   function intTick() {
     var ghDir = dataInfo ? dataInfo.dir : null;
     if (!ghDir) return;
-    // Yield to the external shell interceptor (diag.sh) if it starts up AFTER us: the
-    // startup guard only checks once, so without this re-check both would run and
-    // double-count presses + fight over killing csfs. Checked every ~2 s (not each tick).
+    // Defer to the external shell interceptor (diag.sh) whenever one is active, so the two do
+    // not both kill csfs and both relaunch Glass Home - that fight churns the UI hidden/visible
+    // (pollTick then misses presses) and double-counts. Detected two ways: its process name,
+    // and - more reliably, since diag.sh's process name does not match - Home presses arriving
+    // from an external channel (http/file) in the last 5 min. Reversible: once the external
+    // interceptor goes quiet the built-in resumes, so Home still works if diag.sh stops while
+    // Glass Home keeps running. The timer keeps ticking (cheaply) rather than being cleared.
     intYieldChecks += 1;
-    if (intYieldChecks % 8 === 0 && shellInterceptorRunning()) {
-      log('shell interceptor now running - yielding built-in');
-      clearInterval(intTimer);
-      intTimer = null;
-      intDiag.yielded = true;
+    var externalActive = (lastExternalPressAt > 0 && Date.now() - lastExternalPressAt < 300000);
+    if (!externalActive && intYieldChecks % 8 === 0 && shellInterceptorRunning()) externalActive = true;
+    if (externalActive) {
+      if (!intDiag.yielded) { log('external interceptor active - built-in deferring'); intDiag.yielded = true; }
       return;
     }
+    if (intDiag.yielded) { log('external interceptor quiet - built-in resuming'); intDiag.yielded = false; }
     var allowFile = path.join(ghDir, 'allow-csfs.txt');
     try {
       var nowS = Math.floor(Date.now() / 1000);

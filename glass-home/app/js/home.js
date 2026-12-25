@@ -1242,6 +1242,7 @@
   var tickSeen = false;                  // set by the first answer from the photo service
   var lastHomeN = 0;
   var lastHomeTapAt = 0;
+  var lastHomeAt = 0;
   function dismissOverlays() {
     if (GH.wakeAmbient) GH.wakeAmbient();
     if (mode === 'menu') closeMenu();
@@ -1255,21 +1256,34 @@
   }
 
   function handleHomeIntent(t) {
-    if (!t || !t.homeN || t.homeN === lastHomeN) return;
+    if (!t || !t.homeN) return;
+    // Ignore a tick for an OLDER press that resolved late. During a double-press two
+    // pollTicks race; without this an earlier 'band' tick can land after the later 'full'
+    // one. homeAt is the service's press time: it climbs with each press and across a
+    // service restart, so the newest press always wins and a stale one is dropped.
+    if (t.homeAt && lastHomeAt && t.homeAt < lastHomeAt) return;
+    if (t.now && t.homeAt && Math.abs(t.now - t.homeAt) > 25000) { lastHomeN = t.homeN; lastHomeAt = t.homeAt; return; }
+    var fresh = (t.homeN !== lastHomeN);
+    // The service's arbiter is the source of truth for band (single) vs full (double);
+    // the client-side timer only catches a double faster than the arbiter's 400 ms echo
+    // window (same-source taps the service can't tell from a cross-channel echo).
+    var wantFull = (t.homeMode === 'full') || (fresh && lastHomeTapAt > 0 && Date.now() - lastHomeTapAt < 1500);
+    // Re-assert the authoritative mode even on a REPEAT tick: onAppControl/onVisibility force
+    // band on every smarthub_key launch, which can clobber a double-press 'full' after we have
+    // already counted that homeN. Only skip when the UI is already in the right mode.
+    if (!fresh && bandMode === !wantFull) return;
     lastHomeN = t.homeN;
-    if (t.now && t.homeAt && Math.abs(t.now - t.homeAt) > 25000) return;
-    lastKeyAt = Date.now();
-    lastUserLaunch = null;
-    stepGen += 1;
-    clearInterval(stepTimer);
-    dismissOverlays();
-    if (t.homeMode === 'full' || (lastHomeTapAt > 0 && Date.now() - lastHomeTapAt < 1500)) {
-      lastHomeTapAt = 0;
-      setBandMode(false);
-    } else {
-      lastHomeTapAt = Date.now();
-      setBandMode(true);
+    lastHomeAt = t.homeAt || lastHomeAt;
+    if (fresh) {
+      lastKeyAt = Date.now();
+      lastUserLaunch = null;
+      stepGen += 1;
+      clearInterval(stepTimer);
+      dismissOverlays();
+      lastHomeTapAt = wantFull ? 0 : Date.now();
     }
+    if (photoService) D.event('home-apply', { n: t.homeN, want: wantFull ? 'full' : 'band', mode: t.homeMode, re: fresh ? 0 : 1 });
+    setBandMode(!wantFull);
   }
   function pollTick(acceptRecent) {
     if (!photoService || document.hidden) return;
