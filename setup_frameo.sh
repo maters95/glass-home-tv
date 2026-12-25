@@ -47,13 +47,13 @@ https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
 echo "Step 5: Mount filesystems for chroot"
-mount -o bind /proc "$ALPINE_DIR/proc"
-mount -o bind /sys "$ALPINE_DIR/sys"
-mount -o bind /dev "$ALPINE_DIR/dev"
+grep -q "$ALPINE_DIR/proc" /proc/mounts || mount -o bind /proc "$ALPINE_DIR/proc"
+grep -q "$ALPINE_DIR/sys" /proc/mounts || mount -o bind /sys "$ALPINE_DIR/sys"
+grep -q "$ALPINE_DIR/dev " /proc/mounts || mount -o bind /dev "$ALPINE_DIR/dev"
 mkdir -p "$ALPINE_DIR/dev/pts" "$ALPINE_DIR/dev/shm" "$ALPINE_DIR/tmp"
-mount -o bind /dev/pts "$ALPINE_DIR/dev/pts"
-mount -t tmpfs tmpfs "$ALPINE_DIR/tmp"
-mount -t tmpfs -o size=64m tmpfs "$ALPINE_DIR/dev/shm"
+grep -q "$ALPINE_DIR/dev/pts" /proc/mounts || mount -o bind /dev/pts "$ALPINE_DIR/dev/pts"
+grep -q "$ALPINE_DIR/tmp" /proc/mounts || mount -t tmpfs tmpfs "$ALPINE_DIR/tmp"
+grep -q "$ALPINE_DIR/dev/shm" /proc/mounts || mount -t tmpfs -o size=64m tmpfs "$ALPINE_DIR/dev/shm"
 
 echo "Step 6: Install packages and create 'tv' UNIX + Samba account"
 chroot "$ALPINE_DIR" /bin/sh << 'CHROOTEOF'
@@ -143,10 +143,19 @@ export PATH=/system/bin:/system/xbin:/sbin
 log() { echo "$(date 2>/dev/null) $*" >> "$LOG"; }
 
 if ! mkdir "$LOCK" 2>/dev/null; then
-  log "alpine-boot already running (lock held); skipping"
-  exit 0
+  OLD_PID=$(cat "$LOCK/.pid" 2>/dev/null || true)
+  if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+    log "alpine-boot already running (pid=$OLD_PID); skipping"
+    exit 0
+  fi
+  rm -rf "$LOCK" 2>/dev/null || true
+  if ! mkdir "$LOCK" 2>/dev/null; then
+    log "alpine-boot lock contention; skipping"
+    exit 0
+  fi
 fi
-trap 'rmdir "$LOCK" 2>/dev/null' EXIT INT TERM
+echo $$ > "$LOCK/.pid" 2>/dev/null || true
+trap 'rm -rf "$LOCK" 2>/dev/null' EXIT INT TERM
 
 if [ -f "$LOG" ] && [ "$(wc -c < "$LOG" 2>/dev/null || echo 0)" -gt 65536 ]; then
   : > "$LOG"
@@ -188,6 +197,13 @@ start_services() {
 
   # xrdp-sesman + xrdp under setsid so they survive boot script teardown
   chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; mkdir -p /var/run/xrdp /tmp/.xrdp; if ! pidof xrdp-sesman >/dev/null; then rm -f /var/run/xrdp/sesman.socket /var/run/xrdp/xrdp-sesman.pid; setsid xrdp-sesman --nodaemon </dev/null >/var/log/xrdp-sesman-out.log 2>&1 & fi; sleep 1; pidof xrdp >/dev/null || { setsid xrdp --nodaemon </dev/null >/var/log/xrdp-out.log 2>&1 & }"
+
+  # Shield Alpine daemons from Android's Low Memory Killer (keep -1000 if inherited from init)
+  for p in $(chroot "$ROOT" /bin/pidof samba-dcerpcd rpcd_classic rpcd_winreg smbd nmbd xrdp-sesman xrdp 2>/dev/null); do
+    if [ -w "/proc/$p/oom_score_adj" ] && [ "$(cat "/proc/$p/oom_score_adj" 2>/dev/null || echo 0)" -gt -800 ]; then
+      echo -800 > "/proc/$p/oom_score_adj" 2>/dev/null || true
+    fi
+  done
 }
 
 n=0
@@ -203,6 +219,36 @@ while [ $n -lt 3 ]; do
 done
 # Ensure GlassHomeSync (:18080) starts right away without waiting 4-5 min for Android BOOT_COMPLETED queue
 am startservice -n au.glasshome.framesync/.SyncService >/dev/null 2>&1 || true
+
+# Spawn a lightweight 60s self-healing watchdog (unless --once was passed or watchdog is already running)
+WD_LOCK=/data/local/tmp/.alpine-watchdog.lock
+WD_ACTIVE=0
+if [ -d "$WD_LOCK" ]; then
+  WD_PID=$(cat "$WD_LOCK/.pid" 2>/dev/null || true)
+  if [ -n "$WD_PID" ] && kill -0 "$WD_PID" 2>/dev/null; then
+    WD_ACTIVE=1
+  else
+    rm -rf "$WD_LOCK" 2>/dev/null || true
+  fi
+fi
+if [ "${1:-}" != "--once" ] && [ "$WD_ACTIVE" -eq 0 ] && mkdir "$WD_LOCK" 2>/dev/null; then
+  (
+    echo $$ > "$WD_LOCK/.pid" 2>/dev/null || true
+    trap 'rm -rf "$WD_LOCK" 2>/dev/null' EXIT INT TERM
+    while true; do
+      sleep 60
+      if ! chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pidof samba-dcerpcd >/dev/null && pidof smbd >/dev/null && pidof xrdp-sesman >/dev/null && pidof xrdp >/dev/null"; then
+        log "watchdog: healing Alpine chroot services"
+        start_services
+      fi
+      if ! netstat -ltn 2>/dev/null | grep -q ":18080 "; then
+        log "watchdog: restarting SyncService (:18080)"
+        am startservice -n au.glasshome.framesync/.SyncService >/dev/null 2>&1 || true
+      fi
+    done
+  ) </dev/null >>"$LOG" 2>&1 &
+  log "watchdog started (pid=$!)"
+fi
 log "alpine-boot done"
 BOOTEOF
 chmod 755 /data/local/tmp/alpine-boot.sh

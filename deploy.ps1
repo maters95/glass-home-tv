@@ -18,6 +18,7 @@ if (-not $adb) { throw "adb.exe not found. Install Android platform-tools to C:\
 . (Join-Path $root 'glass-home\scripts\tizen-env.ps1')
 
 $FRAMEO = '192.168.0.139:5555'
+if (-not $env:TV_IP) { throw "TV_IP not set by tizen-env.ps1" }
 $TV = "$($env:TV_IP):26101"
 
 function Write-Log($msg) { Write-Host "`n=== $msg ===" -ForegroundColor Cyan }
@@ -137,7 +138,7 @@ if (-not (Test-Path $wgt)) {
     Start-Sleep -Seconds 2
 
     $sdbDevices = (& sdb devices 2>&1) -join "`n"
-    if ($sdbDevices -match '192\.168\.0\.122') {
+    if ($sdbDevices -match [regex]::Escape($env:TV_IP)) {
         & tizen install-permit -s $TV 2>&1 | ForEach-Object { Write-Host "  $_" }
         & tizen install -s $TV -n GlassHome.wgt -- (Join-Path $root 'glass-home\dist') 2>&1 | ForEach-Object { Write-Host "  $_" }
         if ($LASTEXITCODE -eq 0) {
