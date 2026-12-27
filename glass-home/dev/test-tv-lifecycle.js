@@ -622,12 +622,12 @@ async function checkHomePressSignal() {
     let t = await getTick();
     assert.equal(t.homeN, 0);
 
-    // Single press: increments once and stays 1 across repeated polls.
+    // Single press: increments once, always full mode, stable across polls.
     const nowSec = Math.floor(Date.now() / 1000);
     fs.writeFileSync(hpFile, '1234:1 ' + nowSec + ' band\n');
     t = await getTick();
     assert.equal(t.homeN, 1);
-    assert.equal(t.homeMode, 'band');
+    assert.equal(t.homeMode, 'full');
     t = await getTick();
     assert.equal(t.homeN, 1);
 
@@ -655,10 +655,9 @@ async function checkHomePressSignal() {
     fs.writeFileSync(hpFile, '1234:3 ' + nowSec + ' band\n');
     t = await getTick();
     assert.equal(t.homeN, 3);
-    assert.equal(t.homeMode, 'band');
+    assert.equal(t.homeMode, 'full');
 
-    // The arbiter collapses the SAME physical press echoed by another channel, and
-    // promotes a genuine quick second press to 'full' (the two-interceptor fight fix).
+    // The arbiter collapses the SAME physical press echoed by another channel.
     const napMs = ms => new Promise(r => setTimeout(r, ms));
     // Neutralise the stale file channel so manual getTick polls never re-fire an old token.
     fs.writeFileSync(hpFile, '0:0 ' + staleSec + ' band\n');
@@ -672,10 +671,9 @@ async function checkHomePressSignal() {
     fs.writeFileSync(hpFile, 'echo:b ' + Math.floor(Date.now() / 1000) + ' band\n');
     t = await getTick();                                 // same press, via the file channel
     assert.equal(t.homeN, baseN + 1, 'cross-channel echo of one press is collapsed to a single count');
-    assert.equal(t.homeMode, 'band');
+    assert.equal(t.homeMode, 'full');
 
-    // (B) Two distinct presses 0.4-1.6 s apart both count, and the second promotes to
-    // 'full' even though both arrive tagged 'band' (double-press -> full).
+    // (B) Two distinct presses both count, both full (no double-press promotion needed).
     baseN = t.homeN;
     await napMs(1700);
     await postPress('dbl:1', 'band');
@@ -683,7 +681,7 @@ async function checkHomePressSignal() {
     await postPress('dbl:2', 'band');
     t = await getTick();
     assert.equal(t.homeN, baseN + 2, 'two distinct presses both count');
-    assert.equal(t.homeMode, 'full', 'a quick second press is promoted to full');
+    assert.equal(t.homeMode, 'full', 'every press is full mode');
   } finally {
     svc.stop();
     fs.rmSync(tmpDir, { recursive: true, force: true });

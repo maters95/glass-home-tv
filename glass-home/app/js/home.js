@@ -1241,7 +1241,6 @@
   }
   var tickSeen = false;                  // set by the first answer from the photo service
   var lastHomeN = 0;
-  var lastHomeTapAt = 0;
   var lastHomeAt = 0;
   function dismissOverlays() {
     if (GH.wakeAmbient) GH.wakeAmbient();
@@ -1257,21 +1256,10 @@
 
   function handleHomeIntent(t) {
     if (!t || !t.homeN) return;
-    // Ignore a tick for an OLDER press that resolved late. During a double-press two
-    // pollTicks race; without this an earlier 'band' tick can land after the later 'full'
-    // one. homeAt is the service's press time: it climbs with each press and across a
-    // service restart, so the newest press always wins and a stale one is dropped.
     if (t.homeAt && lastHomeAt && t.homeAt < lastHomeAt) return;
     if (t.now && t.homeAt && Math.abs(t.now - t.homeAt) > 25000) { lastHomeN = t.homeN; lastHomeAt = t.homeAt; return; }
     var fresh = (t.homeN !== lastHomeN);
-    // The service's arbiter is the source of truth for band (single) vs full (double);
-    // the client-side timer only catches a double faster than the arbiter's 400 ms echo
-    // window (same-source taps the service can't tell from a cross-channel echo).
-    var wantFull = (t.homeMode === 'full') || (fresh && lastHomeTapAt > 0 && Date.now() - lastHomeTapAt < 1500);
-    // Re-assert the authoritative mode even on a REPEAT tick: onAppControl/onVisibility force
-    // band on every smarthub_key launch, which can clobber a double-press 'full' after we have
-    // already counted that homeN. Only skip when the UI is already in the right mode.
-    if (!fresh && bandMode === !wantFull) return;
+    if (!fresh && !bandMode) return;
     lastHomeN = t.homeN;
     lastHomeAt = t.homeAt || lastHomeAt;
     if (fresh) {
@@ -1280,10 +1268,9 @@
       stepGen += 1;
       clearInterval(stepTimer);
       dismissOverlays();
-      lastHomeTapAt = wantFull ? 0 : Date.now();
     }
-    if (photoService) D.event('home-apply', { n: t.homeN, want: wantFull ? 'full' : 'band', mode: t.homeMode, re: fresh ? 0 : 1 });
-    setBandMode(!wantFull);
+    if (photoService) D.event('home-apply', { n: t.homeN, mode: 'full', re: fresh ? 0 : 1 });
+    setBandMode(false);
   }
   function pollTick(acceptRecent) {
     if (!photoService || document.hidden) return;
@@ -1329,18 +1316,13 @@
   }
 
   // ---------- multitasking ----------
-  // On a Home-triggered (re)launch, let the service's authoritative homeMode decide band vs
-  // full, instead of forcing band and then correcting. Forcing band synchronously starts the
-  // live-TV window (tizen.tvwindow.show), so on a double-press the dock/live-TV can flash before
-  // the photos. Here a RECENT press drives the mode straight (band or full); a stale or absent
-  // press (a blind relaunch, or a cold home screen) falls back to band. Read failure → band.
+  // Every Home press shows Glass Home in full mode (photos + dock). No band-only mode.
   function applyHomeModeOrBand() {
-    if (!photoService) { setBandMode(true); return; }
+    if (!photoService) { setBandMode(false); return; }
     D.tick().then(function (t) {
-      var recent = t && t.homeN && t.homeAt && t.now && (t.now - t.homeAt) < 25000;
-      if (recent) handleHomeIntent(t);
-      else setBandMode(true);
-    }, function () { setBandMode(true); });
+      if (t) handleHomeIntent(t);
+      else setBandMode(false);
+    }, function () { setBandMode(false); });
   }
 
   function onVisibility() {
@@ -1663,7 +1645,7 @@
       stepAsideWatch('cold');
     }
     if (Q.still === '1') document.documentElement.classList.add('still');
-    if (isSmartHubLaunch() || bandRequested()) setBandMode(true);
+    if (isSmartHubLaunch() || bandRequested()) applyHomeModeOrBand();
     else if (photoService) D.tick().then(handleHomeIntent);
     fitStage();
     window.addEventListener('resize', fitStage);

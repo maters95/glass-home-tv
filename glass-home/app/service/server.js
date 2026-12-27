@@ -152,27 +152,22 @@ function createService(opts) {
   //  2. within 400 ms from a DIFFERENT source AND the same reported mode -> the same
   //     physical press echoed by another channel under a different token -> swallow it;
   //  3. a genuine second press 0.4-1.6 s after the first -> double-press -> promote 'full'.
-  // Keeps single-press = band and double-press = full no matter which channel reports it,
-  // and sets lastHomeToken so no channel re-counts the press. Compares the RAW reported
-  // mode (not the promoted one) so a double-promotion never masks a later echo.
+  // Every Home press opens Glass Home in full mode (photos + dock). No double-press needed.
+  // Dedup: same token = same physical press echoed across channels; <400 ms cross-source
+  // with the same raw mode = the other interceptor echoing the same event.
   function bumpHomePress(rawMode, source, token) {
-    // Any press from an external channel proves the shell interceptor (diag.sh) is live, so
-    // the built-in should defer (see intTick). Record it even for a duplicate/echoed press.
     if (source === 'http' || source === 'file') { lastExternalPressAt = Date.now(); intSoloStreak = 0; }
     if (token) {
-      if (token === lastHomeToken) return false;   // exact duplicate token
+      if (token === lastHomeToken) return false;
       lastHomeToken = token;
     }
-    var raw = rawMode === 'full' ? 'full' : 'band';
     var nowMs = Date.now();
     var sinceLast = homePress.at > 0 ? nowMs - homePress.at : Infinity;
-    if (sinceLast < 400 && source !== lastPressSource && raw === lastRawMode) return false;
-    var mode = raw;
-    if (sinceLast >= 400 && sinceLast <= 1600) mode = 'full';          // quick second distinct press = double
+    if (sinceLast < 400 && source !== lastPressSource && rawMode === lastRawMode) return false;
     lastPressSource = source;
-    lastRawMode = raw;
-    homePress = { n: homePress.n + 1, at: nowMs, mode: mode };
-    ev('home-press', { n: homePress.n, mode: mode, source: source });
+    lastRawMode = rawMode;
+    homePress = { n: homePress.n + 1, at: nowMs, mode: 'full' };
+    ev('home-press', { n: homePress.n, mode: 'full', source: source });
     return true;
   }
   var lastActivity = 0;                   // last remote press in the TV app (ms)
