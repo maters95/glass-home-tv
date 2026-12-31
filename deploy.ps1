@@ -17,7 +17,12 @@ if (-not $adb) { throw "adb.exe not found. Install Android platform-tools to C:\
 # Tizen CLI (for TV WGT install)
 . (Join-Path $root 'glass-home\scripts\tizen-env.ps1')
 
-$FRAMEO = '192.168.0.139:5555'
+# Frameo address: override with $env:FRAMEO_IP, else the usual LAN default.
+$FRAMEO_IP = if ($env:FRAMEO_IP) { $env:FRAMEO_IP } else { '192.168.0.139' }
+$FRAMEO = "${FRAMEO_IP}:5555"
+if (-not ($env:TV_IP -match '^\d{1,3}(\.\d{1,3}){3}$')) {
+    throw "TV_IP not set to a valid IPv4 address by tizen-env.ps1 (got '$($env:TV_IP)')"
+}
 $TV = "$($env:TV_IP):26101"
 
 function Write-Log($msg) { Write-Host "`n=== $msg ===" -ForegroundColor Cyan }
@@ -63,12 +68,23 @@ Write-Ok "Files pushed"
 
 Write-Log "Phase 1b: Running Alpine chroot setup on Frameo (this takes a few minutes)"
 Write-Host "  Installing Alpine Linux + xrdp + Samba..."
+# `adb shell` returns adb's own exit code on many versions, not the remote
+# script's, so capture the remote exit with a sentinel and parse it.
 if ($isRoot) {
-    & $adb -s $FRAMEO shell "sh /sdcard/setup_frameo.sh" 2>&1 | ForEach-Object { Write-Host "  $_" }
+    $remoteCmd = "sh /sdcard/setup_frameo.sh; echo __RC=`$?"
 } else {
-    & $adb -s $FRAMEO shell "su -c 'sh /sdcard/setup_frameo.sh'" 2>&1 | ForEach-Object { Write-Host "  $_" }
+    $remoteCmd = "su -c 'sh /sdcard/setup_frameo.sh; echo __RC=`$?'"
 }
-if ($LASTEXITCODE -eq 0) { Write-Ok "Alpine setup complete" } else { Write-Wrn "Setup returned exit code $LASTEXITCODE - check output above" }
+$setupOut = & $adb -s $FRAMEO shell $remoteCmd 2>&1
+$setupOut | ForEach-Object { Write-Host "  $_" }
+$rcLine = ($setupOut | Select-String -Pattern '__RC=(\d+)' | Select-Object -Last 1)
+if ($rcLine -and $rcLine.Matches[0].Groups[1].Value -eq '0') {
+    Write-Ok "Alpine setup complete"
+} elseif ($rcLine) {
+    Write-Wrn "setup_frameo.sh returned exit code $($rcLine.Matches[0].Groups[1].Value) - check output above"
+} else {
+    Write-Wrn "Could not determine setup_frameo.sh exit code (no __RC marker) - check output above"
+}
 
 # Verify services are listening
 Start-Sleep -Seconds 3
@@ -137,7 +153,10 @@ if (-not (Test-Path $wgt)) {
     Start-Sleep -Seconds 2
 
     $sdbDevices = (& sdb devices 2>&1) -join "`n"
-    if ($sdbDevices -match '192\.168\.0\.122') {
+    # Match the exact SDB target (IP:26101) on an online 'device' line, not a bare
+    # IP substring — otherwise a longer IP (.13 vs .139) or an offline/unauthorized
+    # entry would falsely pass and we'd try to install against an unusable TV.
+    if ($sdbDevices -match ("(?m)^" + [regex]::Escape($TV) + "\s+device\b")) {
         & tizen install-permit -s $TV 2>&1 | ForEach-Object { Write-Host "  $_" }
         & tizen install -s $TV -n GlassHome.wgt -- (Join-Path $root 'glass-home\dist') 2>&1 | ForEach-Object { Write-Host "  $_" }
         if ($LASTEXITCODE -eq 0) {

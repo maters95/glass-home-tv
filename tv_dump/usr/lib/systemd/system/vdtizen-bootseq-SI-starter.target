@@ -1,5 +1,0 @@
-[Unit]
-Description=SI Starter
-#ConditionPathExists=/tmp/tvs_ready
-ConditionPathExists=/tmp/cb_show
-

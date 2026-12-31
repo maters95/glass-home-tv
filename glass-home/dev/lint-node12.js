@@ -11,7 +11,25 @@ const root = path.join(__dirname, '..', 'app');
 const files = fs.readdirSync(path.join(root, 'service')).filter((f) => f.endsWith('.js')).map((f) => path.join(root, 'service', f));
 files.push(path.join(root, 'js', 'ytparse.js'));
 
-// Replace string, template and regex-free comment contents with spaces.
+// Replace string, template, comment AND regex-literal contents with spaces,
+// so the code rules below never match text inside a literal. Regex handling
+// matters: a quote inside a regex (e.g. /rspCode"/) must not open string mode
+// and blank the real code that follows.
+// Decide whether a '/' begins a regex literal (vs division) from the last
+// significant char already emitted: after a value/close-token it is division
+// (unless that token is a keyword a regex can follow); otherwise it is a regex.
+function regexAllowed(out) {
+  let j = out.length - 1;
+  while (j >= 0 && (out[j] === ' ' || out[j] === '\t' || out[j] === '\n' || out[j] === '\r')) j--;
+  if (j < 0) return true; // start of input -> expression position
+  const ch = out[j];
+  if (/[A-Za-z0-9_$)\]}.'"`]/.test(ch)) {
+    const m = out.slice(0, j + 1).match(/[A-Za-z_$][\w$]*$/);
+    return !!(m && /^(return|typeof|instanceof|in|of|new|delete|void|throw|yield|case|do|else|await)$/.test(m[0]));
+  }
+  return true; // after an operator/opener -> regex position
+}
+
 function codeOnly(src) {
   let out = '';
   let i = 0;
@@ -25,6 +43,21 @@ function codeOnly(src) {
       out += q; i++;
       while (i < src.length && src[i] !== q) { if (src[i] === '\\') { out += '  '; i += 2; continue; } out += src[i] === '\n' ? '\n' : ' '; i++; }
       out += q; i++;
+      continue;
+    }
+    if (c === '/' && regexAllowed(out)) {
+      out += '/'; i++;
+      let inClass = false;
+      while (i < src.length && src[i] !== '\n') {
+        const ch = src[i];
+        if (ch === '\\') { out += '  '; i += 2; continue; }
+        if (ch === '[') { inClass = true; out += ' '; i++; continue; }
+        if (ch === ']') { inClass = false; out += ' '; i++; continue; }
+        if (ch === '/' && !inClass) break;
+        out += ' '; i++;
+      }
+      if (src[i] === '/') { out += '/'; i++; }
+      while (i < src.length && /[a-z]/i.test(src[i])) { out += src[i]; i++; }
       continue;
     }
     out += c; i++;
@@ -63,8 +96,9 @@ const stringRules = [
   [/['"]base64url['"]/, "Buffer 'base64url' encoding (Node 15.7)"]
 ];
 
-let problems = 0;
-for (const f of files) {
+function runLint() {
+  let problems = 0;
+  for (const f of files) {
   const src = fs.readFileSync(f, 'utf8');
   const code = codeOnly(src);
   const lines = code.split('\n');
@@ -81,5 +115,10 @@ for (const f of files) {
     });
   });
 }
-console.log(files.length + ' files checked, ' + problems + ' problem(s)');
-process.exit(problems ? 1 : 0);
+  console.log(files.length + ' files checked, ' + problems + ' problem(s)');
+  return problems;
+}
+
+if (require.main === module) { process.exit(runLint() ? 1 : 0); }
+
+module.exports = { codeOnly, regexAllowed, runLint };

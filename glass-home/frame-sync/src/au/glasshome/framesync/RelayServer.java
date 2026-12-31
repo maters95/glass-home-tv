@@ -44,8 +44,12 @@ final class RelayServer implements Runnable {
     public void run() {
         ServerSocket server = null;
         try {
-            server = new ServerSocket(PORT);
+            // Create unbound, enable SO_REUSEADDR, THEN bind: setReuseAddress has no effect
+            // once the socket is already bound, so a restart-without-reboot inside the prior
+            // connections' TIME_WAIT window could otherwise fail to rebind :PORT.
+            server = new ServerSocket();
             server.setReuseAddress(true);
+            server.bind(new java.net.InetSocketAddress(PORT));
             Log.i(SyncService.TAG, "relay listening on :" + PORT + " dir=" + dir);
             EventLog.log("relay-start", "port=" + PORT);
             while (true) {
@@ -114,12 +118,18 @@ final class RelayServer implements Runnable {
             } else if ("GET".equals(method) && "/cmd".equals(path)) {
                 File cmdFile = new File(dir, "shell_cmd.txt");
                 byte[] data = new byte[0];
-                if (cmdFile.exists()) {
-                    File tmp = new File(dir, "shell_cmd.tmp");
-                    if (cmdFile.renameTo(tmp)) {
-                        byte[] raw = readFile(tmp);
-                        tmp.delete();
-                        if (raw != null) data = new String(raw, "UTF-8").trim().getBytes("UTF-8");
+                // The relay serves one thread per connection, so two /cmd requests can run at
+                // once. The rename-read-delete uses a single shared temp name, so without
+                // serialization concurrent requests clobber each other's in-flight temp and
+                // lose or misdeliver a queued command. Serialize the critical section.
+                synchronized (RelayServer.class) {
+                    if (cmdFile.exists()) {
+                        File tmp = new File(dir, "shell_cmd.tmp");
+                        if (cmdFile.renameTo(tmp)) {
+                            byte[] raw = readFile(tmp);
+                            tmp.delete();
+                            if (raw != null) data = new String(raw, "UTF-8").trim().getBytes("UTF-8");
+                        }
                     }
                 }
                 respond(out, "200 OK", data);
@@ -204,8 +214,9 @@ final class RelayServer implements Runnable {
         public void run() {
             try {
                 getSSLContext();
-                ServerSocket ss = new ServerSocket(3389);
+                ServerSocket ss = new ServerSocket();   // unbound; set SO_REUSEADDR before bind so it takes effect
                 ss.setReuseAddress(true);
+                ss.bind(new java.net.InetSocketAddress(3389));
                 Log.i(SyncService.TAG, "rdp-dummy listening on :3389 (TLS ready)");
                 while (true) {
                     final Socket c = ss.accept();
@@ -709,8 +720,9 @@ final class RelayServer implements Runnable {
         @Override
         public void run() {
             try {
-                ServerSocket ss = new ServerSocket(SMB_PORT);
+                ServerSocket ss = new ServerSocket();   // unbound; set SO_REUSEADDR before bind so it takes effect
                 ss.setReuseAddress(true);
+                ss.bind(new java.net.InetSocketAddress(SMB_PORT));
                 Log.i(SyncService.TAG, "smb-dummy listening on :" + SMB_PORT);
                 while (true) {
                     final Socket c = ss.accept();

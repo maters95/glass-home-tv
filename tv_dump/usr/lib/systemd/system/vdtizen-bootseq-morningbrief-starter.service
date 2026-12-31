@@ -1,8 +1,0 @@
-[Unit]
-Description=Morning Brief Mode Launcher
-Requires=vdtizen-bootseq-morningbrief-starter.target
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/bin/echo -n 'MorningBrief Start'

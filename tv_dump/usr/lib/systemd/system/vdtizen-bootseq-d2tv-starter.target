@@ -1,3 +1,0 @@
-[Unit]
-Description=D2TV Starter
-ConditionPathExists=/tmp/d2tv_mode

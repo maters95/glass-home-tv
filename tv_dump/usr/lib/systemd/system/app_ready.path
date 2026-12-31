@@ -1,5 +1,0 @@
-[Unit]
-Description=This path will tell you prelaunch applications are launched
-
-[Path]
-PathExists=/tmp/app_ready

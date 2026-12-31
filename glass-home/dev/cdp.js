@@ -37,15 +37,23 @@ async function launch({ offline = false } = {}) {
     '--disable-features=MediaRouter,DialMediaRouteProvider,CastMediaRouteProvider,Translate,OptimizationHints',
     '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', 'about:blank'
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const cleanupProc = () => {
+    try { proc.kill(); } catch (e) { /* ignore */ }
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* ignore */ }
+  };
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
-    const t = setTimeout(() => reject(new Error('Brave did not start')), 20000);
+    // Any failure here must tear down the child + throwaway profile, because
+    // launch() throws before returning the close() handle that would do it.
+    const fail = (err) => { clearTimeout(t); cleanupProc(); reject(err); };
+    const t = setTimeout(() => fail(new Error('Brave did not start')), 20000);
+    proc.on('error', (e) => fail(new Error('Brave failed to launch: ' + e.message)));  // ENOENT etc. is emitted on proc; without this it is an uncaughtException
     proc.stderr.on('data', (d) => {
       buf += d.toString();
       const m = /DevTools listening on (ws:\/\/127\.0\.0\.1:\d+\/\S+)/.exec(buf);
       if (m) { clearTimeout(t); resolve(m[1]); }
     });
-    proc.on('exit', () => { clearTimeout(t); reject(new Error('Brave exited')); });
+    proc.on('exit', () => fail(new Error('Brave exited')));
   });
   const ws = new WebSocket(wsUrl);
   await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
@@ -62,9 +70,17 @@ async function launch({ offline = false } = {}) {
       handlers.forEach((h) => h(msg));
     }
   };
+  // If the socket dies mid-operation, settle every outstanding command instead
+  // of leaving its caller hung forever (there is no other persistent handler).
+  const failAllPending = (err) => { pending.forEach((p) => p.reject(err)); pending.clear(); };
+  ws.onclose = () => failAllPending(new Error('CDP socket closed'));
+  ws.onerror = (e) => failAllPending(new Error('CDP socket error' + (e && e.message ? ': ' + e.message : '')));
   const send = (method, params, sessionId) => new Promise((resolve, reject) => {
     const id = ++seq;
-    pending.set(id, { resolve, reject });
+    // Per-command timeout: a command the browser silently never answers must
+    // not hang the caller even if the socket stays open.
+    const timer = setTimeout(() => { if (pending.delete(id)) reject(new Error('CDP timeout: ' + method)); }, 30000);
+    pending.set(id, { resolve: (v) => { clearTimeout(timer); resolve(v); }, reject: (e) => { clearTimeout(timer); reject(e); } });
     ws.send(JSON.stringify({ id, method, params: params || {}, sessionId }));
   });
 

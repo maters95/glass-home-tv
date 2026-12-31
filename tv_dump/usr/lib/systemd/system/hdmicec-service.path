@@ -1,6 +1,0 @@
-[Unit]
-Description=hdmicec-service path activation
-DefaultDependencies=false
-
-[Path]
-PathExists=/opt/usr/apps/hdmicec-service/cec_receiver_mode

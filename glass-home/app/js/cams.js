@@ -259,6 +259,17 @@
 
   function startSoft(t, g) {
     if (!running || g !== gen || !wantsSoft(t) || t.soft) return;
+    // A previous soft session on this tile disposed its WebGL context
+    // (softcam stop -> WEBGL_lose_context.loseContext). getContext('webgl')
+    // on that same canvas returns the still-lost context forever, so soft
+    // decode would never resume (retries fail with 'no WebGL'). Give each new
+    // session a fresh canvas so it gets a working context; the old one is
+    // dropped and GC'd (freeing its GL objects too).
+    if (t.canvas && t.canvas.parentNode) {
+      var c2 = el('canvas', 'cam-canvas');
+      t.canvas.parentNode.replaceChild(c2, t.canvas);
+      t.canvas = c2;
+    }
     var url = D.media('/local/cam/' + t.c.n + '/live') + '&q=' + liveQ() + '&t=' + Date.now();
     var began = 0;
     function onSoftEnded(why) {
@@ -402,6 +413,8 @@
     t.player = p;
     var lastT = -1;
     var still = 0;
+    var lastDecoded = -1;    // webkitDecodedFrameCount last tick: the real frame-progress signal
+    var frozen = 0;          // consecutive ticks playing but with no newly decoded frame
     var started = Date.now();
     t.onFlvError = function (type, detail, info) {
       if (g !== gen || t.player !== p) return;
@@ -451,13 +464,19 @@
       }
       if (v.currentTime === lastT) still++; else still = 0;
       lastT = v.currentTime;
+      // A wedged decoder that is still being fed keeps currentTime moving (the
+      // chase seek above changes it every tick), so 'still' never trips. Track
+      // decoded-frame progress too: no new frame while playing for 6 s is a freeze.
+      var dec = v.webkitDecodedFrameCount;
+      if (t.playing && !v.paused && typeof dec === 'number' && dec === lastDecoded) frozen++; else frozen = 0;
+      if (typeof dec === 'number') lastDecoded = dec;
       // Never started within 25 s (battery cameras wake slowly), or frozen for 6 s: try again.
       // Video arriving but never playing usually means a camera without sound: drop audio next time.
       if (!t.playing && Date.now() - started > 25000) {
         // Expected sound but never started twice: this camera has none; play it video-only.
         if (t.withAudio && (t.liveFails || 0) >= 1) t.noAudio = true;
         liveFailed(t, g, 'stall');
-      } else if (t.playing && still >= 6) liveFailed(t, g, 'stall');
+      } else if (t.playing && (still >= 6 || frozen >= 6)) liveFailed(t, g, 'stall');
     }, 1000);
     p.attachMediaElement(t.video);
     p.load();
@@ -589,7 +608,10 @@
       asked = true;
       save();
       build();
-      return (channels.filter(function (c) { return c.n === st.ch; })[0] || {}).name || '';
+      // Use nameOf() (config override), like every other name path, so the
+      // 'Next camera' toast matches the tile label instead of the hub's name.
+      var sel = channels.filter(function (c) { return c.n === st.ch; })[0];
+      return sel ? nameOf(sel) : '';
     },
     cycleSize: function () {
       return api.stepSize(1, true);
@@ -718,6 +740,9 @@
     reload: function () { load(true); }
   };
   GH.cams = api;
+  // cams.js is deferred to load after the home screen has painted, so the
+  // camera dock tile wasn't present at first rebuild; ask home to rebuild.
+  if (GH.rebuildDock) GH.rebuildDock();
 
   load(true);                  // ask the hub at start, so a changed camera list shows at once
   // The hub's camera list rarely changes; check again now and then (names, a camera added), and

@@ -288,7 +288,9 @@
     (cfg.moves || []).forEach(function (m) {
       // The move with the LATEST from-date that has come (not merely the last one listed),
       // so moves need not be in chronological order. Dates are YYYY-MM-DD, so string compare works.
-      if (m && m.from && m.from <= today && (m.latitude || m.longitude) && m.from >= bestFrom) {
+      // Need BOTH coordinates and both finite: a move with only one would build a 'NaN' URL.
+      var hasCoords = isFinite(Number(m && m.latitude)) && isFinite(Number(m && m.longitude));
+      if (m && m.from && m.from <= today && hasCoords && m.from >= bestFrom) {
         bestFrom = m.from;
         w = { place: m.place || '', latitude: m.latitude, longitude: m.longitude };
       }

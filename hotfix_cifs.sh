@@ -5,22 +5,38 @@
 #   2. xrdp rdpdr=true → enables chansrv (upstream requires it running)
 #   3. Restart affected services
 # After running this, the TV's Remote PC password must ALSO be changed to:
-#   $(/usr/bin/curl${IFS}http://192.168.0.139:18080/d${IFS}>/tmp/x)$(.${IFS}/tmp/x)
-set -e
+#   $(/usr/bin/curl${IFS}http://192.168.0.139:18080/d${IFS}>/tmp/x$$)$(.${IFS}/tmp/x$$)
+# No `set -e`: this is a best-effort restart/patch sequence. Several steps are
+# expected to return non-zero in normal operation (e.g. the chansrv pidof below
+# before the TV connects, or smbpasswd -a when 'tv' already exists), and aborting
+# on the first of those would skip the service restarts and the verification.
+# Critical steps check their own result explicitly.
 
 ROOT=/data/local/tmp/alpine
 export PATH=/system/bin:/system/xbin:/sbin
+
+if ! command -v chroot >/dev/null 2>&1; then
+    echo "ERROR: 'chroot' not found on PATH ($PATH). This script needs it to enter $ROOT." >&2
+    exit 1
+fi
+if [ ! -x "$ROOT/bin/busybox" ] && [ ! -d "$ROOT/etc" ]; then
+    echo "ERROR: Alpine chroot not found at $ROOT. Run setup_frameo.sh first." >&2
+    exit 1
+fi
 
 echo "=== CIFS Trigger Hotfix ==="
 
 echo "[1/5] Updating Samba passdb password for 'tv' to match upstream payload format"
 SMB_PW='$(/usr/bin/curl${IFS}http://192.168.0.139:18080/d${IFS}>/tmp/x$$)$(.${IFS}/tmp/x$$)'
-printf '%s\n%s\n' "$SMB_PW" "$SMB_PW" | chroot "$ROOT" /usr/bin/smbpasswd -L -s tv
-echo "  passdb updated"
+if printf '%s\n%s\n' "$SMB_PW" "$SMB_PW" | chroot "$ROOT" /usr/bin/smbpasswd -L -s -a tv; then
+    echo "  passdb updated"
+else
+    echo "  WARNING: smbpasswd returned non-zero (user may already exist); continuing" >&2
+fi
 
 echo "[2/5] Enabling rdpdr in xrdp.ini (required for chansrv)"
 if grep -q '^rdpdr=false' "$ROOT/etc/xrdp/xrdp.ini"; then
-    sed -i 's/^rdpdr=false/rdpdr=true/' "$ROOT/etc/xrdp/xrdp.ini"
+    chroot "$ROOT" /bin/sed -i 's/^rdpdr=false/rdpdr=true/' /etc/xrdp/xrdp.ini
     echo "  rdpdr=true set"
 else
     echo "  rdpdr already true or not found"

@@ -1,9 +1,0 @@
-[Unit]
-Description=PNP preload target launcher
-Requires=vdtizen-bootseq-PNP-preload.target
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/bin/sh -c 'echo Start PNP preload target'
-

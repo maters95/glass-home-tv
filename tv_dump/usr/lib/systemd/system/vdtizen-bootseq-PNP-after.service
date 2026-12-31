@@ -1,9 +1,0 @@
-[Unit]
-Description=PNP after target launcher
-Requires=vdtizen-bootseq-PNP-after.target
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/bin/sh -c 'echo Start PNP after target'
-

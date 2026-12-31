@@ -56,23 +56,33 @@ class WebSocket:
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE  # the TV presents a self-signed certificate
         raw = socket.create_connection((TV_IP, 8002), timeout=timeout)
-        self.sock = ctx.wrap_socket(raw, server_hostname=TV_IP)
-        key = base64.b64encode(os.urandom(16)).decode()
-        self.sock.sendall((
-            f"GET {path} HTTP/1.1\r\nHost: {TV_IP}:8002\r\n"
-            "Upgrade: websocket\r\nConnection: Upgrade\r\n"
-            f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
-        ).encode())
-        head = b""
-        while b"\r\n\r\n" not in head:
-            chunk = self.sock.recv(4096)
-            if not chunk:
-                raise ConnectionError("TV closed the connection during the handshake")
-            head += chunk
-        head, self.buf = head.split(b"\r\n\r\n", 1)
-        status = head.split(b"\r\n", 1)[0].decode(errors="replace")
-        if " 101 " not in status:
-            raise ConnectionError(f"TV refused the WebSocket handshake: {status}")
+        # From here on, close the socket if any setup step fails, so a refused /
+        # half-open handshake does not leak the connection.
+        try:
+            self.sock = ctx.wrap_socket(raw, server_hostname=TV_IP)
+        except Exception:
+            raw.close()
+            raise
+        try:
+            key = base64.b64encode(os.urandom(16)).decode()
+            self.sock.sendall((
+                f"GET {path} HTTP/1.1\r\nHost: {TV_IP}:8002\r\n"
+                "Upgrade: websocket\r\nConnection: Upgrade\r\n"
+                f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
+            ).encode())
+            head = b""
+            while b"\r\n\r\n" not in head:
+                chunk = self.sock.recv(4096)
+                if not chunk:
+                    raise ConnectionError("TV closed the connection during the handshake")
+                head += chunk
+            head, self.buf = head.split(b"\r\n\r\n", 1)
+            status = head.split(b"\r\n", 1)[0].decode(errors="replace")
+            if " 101 " not in status:
+                raise ConnectionError(f"TV refused the WebSocket handshake: {status}")
+        except Exception:
+            self.sock.close()
+            raise
 
     def settimeout(self, seconds):
         self.sock.settimeout(seconds)
@@ -147,7 +157,10 @@ def connect(wait_for_allow=45):
         token = open(TOKEN_FILE).read().strip() or None
     if token:
         path += f"&token={token}"
-    ws = WebSocket(path)
+    try:
+        ws = WebSocket(path)
+    except (OSError, ConnectionError, ssl.SSLError) as e:
+        sys.exit(f"Could not open a remote-control connection to {TV_IP}:8002 ({e}). Is the TV on and on the network?")
     deadline = time.time() + wait_for_allow
     while True:
         try:
@@ -207,6 +220,9 @@ def rest(method, path):
             return resp.status, body
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode(errors="replace")
+    except urllib.error.URLError as e:
+        # TV off/asleep, connection refused/timed out, DNS/host unreachable.
+        sys.exit(f"Could not reach the TV at {TV_IP}:8001 ({e.reason}). Is it on and on the network?")
 
 
 def main():

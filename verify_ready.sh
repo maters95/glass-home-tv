@@ -15,6 +15,20 @@ ok()   { PASS=$((PASS+1)); echo "  [OK]   $1"; }
 fail() { FAIL=$((FAIL+1)); echo "  [FAIL] $1"; }
 warn() { WARN=$((WARN+1)); echo "  [WARN] $1"; }
 
+# Is a TCP port being listened on? Try ss first (modern busybox/Alpine), then
+# netstat. busybox/toybox may lack one or the other, and their column spacing
+# varies, so match ':<port>' not far from a trailing space/end-of-field.
+port_listening() {
+    p=$1
+    if command -v ss >/dev/null 2>&1; then
+        ss -ltn 2>/dev/null | grep -Eq "[:.]$p([^0-9]|$)" && return 0
+    fi
+    if command -v netstat >/dev/null 2>&1; then
+        netstat -ltn 2>/dev/null | grep -Eq "[:.]$p([^0-9]|$)" && return 0
+    fi
+    return 1
+}
+
 echo "=== Glass Home Pre-Trigger Readiness Check ==="
 echo ""
 
@@ -29,7 +43,7 @@ grep -q "alpine-boot.sh" /system/bin/install-recovery.sh 2>/dev/null && ok "inst
 
 # 3. Samba
 echo "3. Samba (port 445)"
-netstat -ltn 2>/dev/null | grep -q ":445 " && ok "Samba listening on :445" || fail "Samba NOT listening on :445"
+port_listening 445 && ok "Samba listening on :445" || fail "Samba NOT listening on :445"
 chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pidof smbd >/dev/null" 2>/dev/null && ok "smbd running" || fail "smbd not running"
 chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pidof samba-dcerpcd >/dev/null" 2>/dev/null && ok "samba-dcerpcd running" || fail "samba-dcerpcd not running"
 [ -d "$ROOT/srv/tiz0wn" ] && ok "TIZ0WN share directory exists" || fail "TIZ0WN share directory missing"
@@ -40,7 +54,7 @@ chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pdbedit -L
 
 # 5. xrdp
 echo "5. xrdp (port 3389)"
-netstat -ltn 2>/dev/null | grep -q ":3389 " && ok "xrdp listening on :3389" || fail "xrdp NOT listening on :3389"
+port_listening 3389 && ok "xrdp listening on :3389" || fail "xrdp NOT listening on :3389"
 chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pidof xrdp >/dev/null" 2>/dev/null && ok "xrdp running" || fail "xrdp not running"
 chroot "$ROOT" /bin/sh -c "export PATH=/usr/sbin:/usr/bin:/sbin:/bin; pidof xrdp-sesman >/dev/null" 2>/dev/null && ok "xrdp-sesman running" || fail "xrdp-sesman not running"
 grep -q "rdpdr=true" "$ROOT/etc/xrdp/xrdp.ini" 2>/dev/null && ok "rdpdr=true in xrdp.ini" || fail "rdpdr not set to true"
@@ -48,13 +62,14 @@ grep -q "pam_permit" "$ROOT/etc/pam.d/xrdp-sesman" 2>/dev/null && ok "PAM permit
 
 # 6. GlassHomeSync relay
 echo "6. GlassHomeSync Relay (port 18080)"
-netstat -ltn 2>/dev/null | grep -q ":18080 " && ok "Relay listening on :18080" || fail "Relay NOT listening on :18080"
+port_listening 18080 && ok "Relay listening on :18080" || fail "Relay NOT listening on :18080"
 
 # 7. diag.sh in place
 echo "7. diag.sh Availability"
 [ -f "$FILES/diag.sh" ] && ok "diag.sh at $FILES/diag.sh" || fail "diag.sh missing from $FILES/diag.sh"
 if [ -f "$FILES/diag.sh" ]; then
     SZ=$(wc -c < "$FILES/diag.sh" 2>/dev/null)
+    [ -z "$SZ" ] && SZ=0
     [ "$SZ" -gt 5000 ] && ok "diag.sh size $SZ bytes (looks complete)" || warn "diag.sh only $SZ bytes (expected >5000)"
 fi
 
@@ -91,7 +106,7 @@ echo "  Passed: $PASS"
 echo "  Failed: $FAIL"
 echo "  Warnings: $WARN"
 echo ""
-if [ $FAIL -eq 0 ]; then
+if [ "$FAIL" -eq 0 ]; then
     echo "  ALL CHECKS PASSED — Ready for TV trigger."
     echo ""
     echo "  Next: On the TV remote, open Remote PC and configure:"

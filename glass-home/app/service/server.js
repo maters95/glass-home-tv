@@ -28,7 +28,7 @@ var camMod = require('./cameras.js');
 var spotMod = require('./spotify.js');
 var yt = require('../js/ytparse.js');
 
-var VERSION = '1.0.2';
+var VERSION = '1.0.32';
 var COOKIE = 'gh_sid';
 var DAY = 24 * 3600 * 1000;
 
@@ -139,9 +139,37 @@ function createService(opts) {
   var localKey = readLocalKey(appDir);
   var syncKey = readSyncKey(serviceDir);
   var tick = { n: 0, at: 0, id: null };   // the photo frame's last slide change
-  var homePress = { n: 0, at: 0, mode: 'band' }; // interceptor Home key press
+  var homePress = { n: 0, at: 0, mode: 'band' }; // Home key press (any channel)
   var lastHomeToken = '';
+  var lastPressSource = '';
+  var lastRawMode = '';
+  var lastExternalPressAt = 0;   // last Home press seen from an external interceptor (http/file)
   var homePressFile = opts.homePressFile || null;
+
+  // Single arbiter for Home presses arriving from the three channels (the built-in
+  // CSFS interceptor, diag.sh's home-press.txt, and the local HTTP post). Dedupe order:
+  //  1. exact same token -> already counted (the intended cross-channel dedupe);
+  //  2. within 400 ms from a DIFFERENT source AND the same reported mode -> the same
+  //     physical press echoed by another channel under a different token -> swallow it;
+  //  3. a genuine second press 0.4-1.6 s after the first -> double-press -> promote 'full'.
+  // Every Home press opens Glass Home in full mode (photos + dock). No double-press needed.
+  // Dedup: same token = same physical press echoed across channels; <400 ms cross-source
+  // with the same raw mode = the other interceptor echoing the same event.
+  function bumpHomePress(rawMode, source, token) {
+    if (source === 'http' || source === 'file') { lastExternalPressAt = Date.now(); intSoloStreak = 0; }
+    if (token) {
+      if (token === lastHomeToken) return false;
+      lastHomeToken = token;
+    }
+    var nowMs = Date.now();
+    var sinceLast = homePress.at > 0 ? nowMs - homePress.at : Infinity;
+    if (sinceLast < 400 && source !== lastPressSource && rawMode === lastRawMode) return false;
+    lastPressSource = source;
+    lastRawMode = rawMode;
+    homePress = { n: homePress.n + 1, at: nowMs, mode: 'full' };
+    ev('home-press', { n: homePress.n, mode: 'full', source: source });
+    return true;
+  }
   var lastActivity = 0;                   // last remote press in the TV app (ms)
   var bootApp = { id: null, at: 0 };      // a user app the frame saw on screen just after power-on
   var limiter = new auth.Limiter({ failures: cfg.lockoutFailures, lockMs: cfg.lockoutMinutes * 60 * 1000 });
@@ -238,6 +266,10 @@ function createService(opts) {
       res.writeHead(200, h);
       var rs = fs.createReadStream(file);
       rs.on('error', function () { if (res.socket) res.socket.destroy(); else res.end(); });
+      // Client aborted mid-download: Node unpipes but never destroys the source,
+      // so the fd leaks (Node 12 fs.ReadStream has no GC-time close). Destroy it
+      // on res 'close', mirroring cameras.js live().
+      res.on('close', function () { if (!rs.destroyed) { try { rs.destroy(); } catch (e) { /* ignore */ } } });
       rs.pipe(res);
     });
   }
@@ -551,7 +583,7 @@ function createService(opts) {
   // synchronously just before the rename; returning { status, body } refuses
   // the upload: the temporary file is deleted and any existing destFile is
   // left untouched.
-  function receiveJpeg(ctx, maxBytes, destFile, done, check) {
+  function receiveJpeg(ctx, maxBytes, destFile, done, check, onFail) {
     var req = ctx.req;
     var res = ctx.res;
     var HEAD_MAX = 512 * 1024;
@@ -608,7 +640,7 @@ function createService(opts) {
         if (refused) return fail(refused.status, refused.body);
         fs.rename(tmp, destFile, function (err) {
           release();
-          if (err) { storeMod.unlinkQuiet(tmp); note('rename failed: ' + err.message); return sendJSON(res, 500, { error: 'disk' }); }
+          if (err) { storeMod.unlinkQuiet(tmp); note('rename failed: ' + err.message); if (onFail) onFail(); return sendJSON(res, 500, { error: 'disk' }); }
           done(got, size);
         });
       });
@@ -666,6 +698,7 @@ function createService(opts) {
     if (!p) return refuseBody(req, ctx.res, 404, { error: 'not-found' });
     var cl = parseInt(req.headers['content-length'], 10);
     if (store.totalBytes() - (p.thumbBytes || 0) + (isNaN(cl) ? 0 : cl) > cfg.maxTotalBytes) return refuseBody(req, ctx.res, 507, full);
+    var prevThumbBytes;
     receiveJpeg(ctx, cfg.maxThumbBytes, store.thumbPath(id), function (bytes) {
       var cur = store.findPhoto(id);
       if (!cur) { storeMod.unlinkQuiet(store.thumbPath(id)); return sendJSON(ctx.res, 404, { error: 'not-found' }); }
@@ -679,8 +712,15 @@ function createService(opts) {
       if (store.totalBytes() - (cur.thumbBytes || 0) + bytes > cfg.maxTotalBytes) return { status: 507, body: full };
       // Counted from now on: the rename is asynchronous, and another upload
       // finishing before it completes must see these bytes in its own check.
+      prevThumbBytes = cur.thumbBytes;
       cur.thumbBytes = bytes;
       return null;
+    }, function () {
+      // Rename failed after the pre-count above: roll it back so totalBytes()
+      // (and the next persisted save) does not drift above the old thumb that
+      // is still on disk.
+      var cur = store.findPhoto(id);
+      if (cur) cur.thumbBytes = prevThumbBytes;
     });
   }
 
@@ -1088,11 +1128,11 @@ function createService(opts) {
             var hpSec = hpParts.length >= 3 ? Number(hpParts[1]) : 0;
             var hpMode = (hpParts.length >= 3 ? hpParts[2] : hpParts[0]) === 'full' ? 'full' : 'band';
             if (hpToken && hpToken !== lastHomeToken) {
-              lastHomeToken = hpToken;
               var hpMs = hpSec > 0 ? hpSec * 1000 : fs.statSync(hpFile).mtime.getTime();
               if (Math.abs(Date.now() - hpMs) < 25000) {
-                homePress = { n: homePress.n + 1, at: Date.now(), mode: hpMode };
-                ev('home-press', { n: homePress.n, mode: homePress.mode, source: 'file' });
+                bumpHomePress(hpMode, 'file', hpToken);
+              } else {
+                lastHomeToken = hpToken;   // stale press: mark seen so it never fires late
               }
             }
           }
@@ -1128,7 +1168,8 @@ function createService(opts) {
     // Spotify: what's playing (cached), and play/pause/next/previous.
     if (s[1] === 'spotify' && s.length === 2 && m === 'GET') {
       if (!spot) return sendJSON(res, 200, { connected: false });
-      return spot.now().then(function (v) { sendJSON(res, 200, v); });
+      return spot.now().then(function (v) { sendJSON(res, 200, v); },
+        function (e) { sendJSON(res, (e && e.status) || 502, { error: e && e.message }); });
     }
     // Glass Home's own Spotify player: a short-lived access token, and moving playback to it.
     if (s[1] === 'spotify' && s.length === 3 && s[2] === 'token' && m === 'GET') {
@@ -1229,9 +1270,7 @@ function createService(opts) {
       req.resume();
       var reqTok = ctx.query.token ? String(ctx.query.token) : '';
       if (reqTok && reqTok === lastHomeToken) return sendEmpty(res, 204);
-      if (reqTok) lastHomeToken = reqTok;
-      homePress = { n: homePress.n + 1, at: Date.now(), mode: ctx.query.mode === 'full' ? 'full' : 'band' };
-      ev('home-press', { n: homePress.n, mode: homePress.mode, source: 'http' });
+      bumpHomePress(ctx.query.mode === 'full' ? 'full' : 'band', 'http', reqTok);
       return sendEmpty(res, 204);
     }
     if (s[1] === 'spotify' && s.length === 2 && m === 'GET') {
@@ -1396,6 +1435,7 @@ function createService(opts) {
     listening = [];
     hosts.forEach(function (host) {
       var attempt = 0;
+      var bound = false;                 // an EADDRINUSE retry calls listen() again, adding a 2nd 'listening' handler; run the success body once
       var srv = http.createServer(handle);
       srv.timeout = 120000;
       srv.keepAliveTimeout = 5000;
@@ -1407,6 +1447,8 @@ function createService(opts) {
         attempt += 1;
         srv.once('error', onError);
         srv.listen(cfg.port, host, function () {
+          if (bound) return;
+          bound = true;
           srv.removeListener('error', onError);
           srv.on('error', function (e) { note('server error: ' + e.message); });
           servers.push(srv);
@@ -1477,10 +1519,14 @@ function createService(opts) {
   // Pure Node.js CSFS interceptor — no child_process needed.
   // Scans /proc for csfs.dll, kills it via process.kill (same UID),
   // writes home-press.txt, and launches Glass Home via app_launcher.
-  var intTimer = null;
-  var intLastHome = 0;
+  var intTimer = null;        // hot loop (active interception; external interceptor absent)
+  var intIdleTimer = null;    // cheap 10s re-check loop (external interceptor present — see intGoIdle)
+  var intYieldChecks = 0;
   var intHomeSeq = 0;
-  var intLastToken = '';
+  var intLastCsfsPid = 0;
+  var intCsfsFirstSeen = 0;   // when the current csfs PID first appeared (defer-first grace timer)
+  var intSoloStreak = 0;      // consecutive presses the built-in handled with NO external help
+  var intDiag = { started: false, ticks: 0, kills: 0, lastErr: '', yielded: false };
   function findCsfsPid() {
     try {
       var dirs = fs.readdirSync('/proc');
@@ -1495,9 +1541,56 @@ function createService(opts) {
     return null;
   }
 
+  // Defer to the external shell interceptor (diag.sh) whenever one is active. The cheap signal
+  // (a Home press from an external channel in the last 5 min) is checked every tick; the costly
+  // /proc scan runs only when doScan is set.
+  function externalInterceptorActive(doScan) {
+    if (lastExternalPressAt > 0 && Date.now() - lastExternalPressAt < 300000) return true;
+    if (doScan && shellInterceptorRunning()) return true;
+    return false;
+  }
+
+  // While diag.sh is the real handler, stop the hot /proc scan entirely and re-check only every
+  // 10s. This is the event-loop-safety fix: the synchronous /proc scan must never run several
+  // times a second for minutes, or it starves the HTTP server and the service seizes (observed a
+  // few minutes after a standby/resume, when the built-in starts because diag.sh had not yet
+  // re-armed). Reversible: intIdleCheck returns to the hot loop if diag.sh goes away.
+  function intGoIdle() {
+    if (intTimer) { clearInterval(intTimer); intTimer = null; }
+    if (!intIdleTimer) {
+      intIdleTimer = setInterval(intIdleCheck, 10000);
+      if (intIdleTimer.unref) intIdleTimer.unref();
+    }
+    if (!intDiag.yielded) { log('external interceptor active - built-in idle'); intDiag.yielded = true; }
+  }
+
+  function intGoHot() {
+    if (intIdleTimer) { clearInterval(intIdleTimer); intIdleTimer = null; }
+    if (!intTimer) {
+      intTimer = setInterval(intTick, 500);
+      if (intTimer.unref) intTimer.unref();
+    }
+    if (intDiag.yielded) { log('external interceptor quiet - built-in resuming'); intDiag.yielded = false; }
+  }
+
+  function intIdleCheck() {
+    if (!externalInterceptorActive(true)) intGoHot();
+  }
+
   function intTick() {
     var ghDir = dataInfo ? dataInfo.dir : null;
     if (!ghDir) return;
+    // Defer to the external shell interceptor (diag.sh) whenever one is active, so the two do
+    // not both kill csfs and both relaunch Glass Home - that fight churns the UI hidden/visible
+    // (pollTick then misses presses) and double-counts. Detected two ways: its process name, and
+    // - more reliably - Home presses arriving from an external channel (http/file) in the last
+    // 5 min. When active the built-in switches to the 10s idle loop (intGoIdle) instead of
+    // scanning /proc here several times a second; it resumes the hot loop only once diag.sh is
+    // confirmed gone (intIdleCheck). Reversible, so Home still works if diag.sh ever stops.
+    intYieldChecks += 1;
+    // Defer to diag.sh if active: cheap check every tick, /proc scan only every 8th. When active,
+    // DROP to the idle loop so this tick's synchronous /proc scan stops firing several times a sec.
+    if (externalInterceptorActive(intYieldChecks % 8 === 0)) { intGoIdle(); return; }
     var allowFile = path.join(ghDir, 'allow-csfs.txt');
     try {
       var nowS = Math.floor(Date.now() / 1000);
@@ -1507,7 +1600,7 @@ function createService(opts) {
 
     intDiag.ticks++;
     var csfs = findCsfsPid();
-    if (!csfs) return;
+    if (!csfs) { intCsfsFirstSeen = 0; return; }
     var allowExists = false;
     try { fs.statSync(allowFile); allowExists = true; } catch (e) { /* nope */ }
     if (allowExists) return;
@@ -1515,23 +1608,52 @@ function createService(opts) {
     var isSource = csfs.cmd.indexOf('source_key') !== -1;
     if (isSource) return;
 
-    try { process.kill(csfs.pid, 'SIGKILL'); intDiag.kills++; intDiag.killMethod = 'SIGKILL'; } catch (e) {
+    // Dedupe on PID: once we have acted on a given csfs PID, don't act again. When the
+    // kill succeeds the PID is gone, so the next Home press spawns a fresh PID we handle
+    // normally. When the kill FAILS (EPERM — SMACK denies this service killing csfs, the
+    // common case when the root shell interceptor and its volatile SMACK rules are
+    // absent), the PID survives; without this guard intTick would fire a phantom
+    // home-press every 250 ms against the same immortal PID (the 400+ loop bug).
+    if (csfs.pid === intLastCsfsPid) return;
+
+    // Defer-first: give the external interceptor (diag.sh) a brief head start on this csfs
+    // before the built-in kills it, so the two never RACE on the first presses after a
+    // (re)start -- before the behaviour-based deferral above has latched. diag.sh foregrounds
+    // Glass Home reliably (root app_launcher); the built-in cannot (SMACK-sandboxed), so when
+    // both grab the same press csfs gets killed but Glass Home is not pulled forward and the
+    // screen hangs on the Smart Hub. If diag.sh handles it, its external press trips the
+    // deferral on the next tick and the built-in stands down; if nothing external acts within
+    // the grace, the built-in takes over. Dropped once the built-in has proven itself the sole
+    // handler (>=2 solo kills) so a TV with no diag.sh is not slowed on every press; any
+    // external press re-arms it (see bumpHomePress).
+    if (intSoloStreak < 2) {
+      if (!intCsfsFirstSeen) intCsfsFirstSeen = Date.now();
+      if (Date.now() - intCsfsFirstSeen < 700) return;
+    }
+
+    var killed = false;
+    try { process.kill(csfs.pid, 'SIGKILL'); killed = true; intDiag.kills++; intDiag.killMethod = 'SIGKILL'; } catch (e) {
       intDiag.lastErr = 'SIGKILL ' + csfs.pid + ': ' + e.message;
-      try { process.kill(csfs.pid, 'SIGTERM'); intDiag.kills++; intDiag.killMethod = 'SIGTERM'; } catch (e2) {
+      try { process.kill(csfs.pid, 'SIGTERM'); killed = true; intDiag.kills++; intDiag.killMethod = 'SIGTERM'; } catch (e2) {
         intDiag.lastErr += ' / SIGTERM: ' + e2.message;
-        try { process.kill(csfs.pid); intDiag.kills++; intDiag.killMethod = 'default'; } catch (e3) {
+        try { process.kill(csfs.pid); killed = true; intDiag.kills++; intDiag.killMethod = 'default'; } catch (e3) {
           intDiag.lastErr += ' / default: ' + e3.message;
         }
       }
     }
 
-    var nowMs = Date.now();
-    var nowSec = Math.floor(nowMs / 1000);
-    var prev = intLastHome;
-    intLastHome = nowMs;
-    var diff = nowMs - prev;
-    var mode = 'band';
-    if (prev > 0 && diff <= 1500) { mode = 'full'; intLastHome = 0; }
+    // Record the PID regardless of outcome, so a surviving (unkillable) PID is not
+    // re-triggered on the next tick.
+    intLastCsfsPid = csfs.pid;
+
+    // EPERM abort: if every kill failed, csfs is still drawing over us — reporting a
+    // Home press would be a lie and would loop. Bail; the root shell interceptor
+    // (diag.sh) is the real handler when this service lacks permission to kill csfs.
+    if (!killed) return;
+    intSoloStreak += 1;       // handled this press with no external interceptor helping
+    intCsfsFirstSeen = 0;     // fresh grace window for the next csfs
+
+    var nowSec = Math.floor(Date.now() / 1000);
     intHomeSeq += 1;
     var tok = process.pid + ':' + intHomeSeq;
 
@@ -1539,12 +1661,13 @@ function createService(opts) {
       var hpDir = ghDir;
       var tmp = path.join(hpDir, 'home-press.tmp');
       var dest = path.join(hpDir, 'home-press.txt');
-      fs.writeFileSync(tmp, tok + ' ' + nowSec + ' ' + mode + '\n', { mode: 420 });
+      fs.writeFileSync(tmp, tok + ' ' + nowSec + ' band\n', { mode: 420 });
       fs.renameSync(tmp, dest);
     } catch (e) { log('home-press write: ' + e.message); }
 
-    homePress = { n: homePress.n + 1, at: nowMs, mode: mode };
-    ev('home-press', { n: homePress.n, mode: mode, source: 'interceptor' });
+    // The arbiter owns token-dedupe and single/double (band/full) detection, and sets
+    // lastHomeToken so the /local/tick file reader never re-counts this same press.
+    bumpHomePress('band', 'interceptor', tok);
 
     // Bring Glass Home to the foreground via Samsung's local :8001 REST API (no child_process needed).
     try {
@@ -1572,23 +1695,26 @@ function createService(opts) {
     return false;
   }
 
-  var intDiag = { started: false, ticks: 0, kills: 0, lastErr: '' };
   function startInterceptorWatch() {
-    if (intTimer) return;
+    if (intTimer || intIdleTimer) return;
     try { fs.statSync('/proc/self/cmdline'); } catch (e) { return; }
-    if (shellInterceptorRunning()) {
-      log('shell interceptor already running — skipping built-in');
-      return;
-    }
-    log('starting built-in CSFS interceptor');
     intDiag.started = true;
-    intTimer = setInterval(intTick, 250);
-    if (intTimer.unref) intTimer.unref();
+    // Start in whichever mode matches reality now; both loops re-evaluate continuously, so a
+    // standby/resume race (service up before diag.sh re-arms) self-corrects within one interval
+    // instead of scanning /proc several times a second for minutes and seizing the service.
+    if (externalInterceptorActive(true)) {
+      log('shell interceptor present — built-in starting idle');
+      intGoIdle();
+    } else {
+      log('starting built-in CSFS interceptor (hot)');
+      intGoHot();
+    }
   }
 
   function stop(cb) {
     clearInterval(sweepTimer);
     clearInterval(intTimer);
+    clearInterval(intIdleTimer);
     var n = servers.length;
     if (!n) { if (cb) cb(); return; }
     servers.forEach(function (s) { s.close(function () { if (--n === 0 && cb) cb(); }); });

@@ -111,7 +111,11 @@ Cameras.prototype._login = function (cfg) {
     var t = v.Token || {};
     if (!t.name) throw new Error('no token in the answer');
     self.token = t.name;
-    self.tokenUntil = Date.now() + Math.max(60, Number(t.leaseTime) || 3600) * 1000 - TOKEN_MARGIN_MS;
+    // Refresh TOKEN_MARGIN_MS before expiry, but never put tokenUntil in the
+    // past: a lease shorter than the margin would otherwise force a fresh login
+    // on every request. For such a short lease, fall back to half its lifetime.
+    var leaseMs = Math.max(60, Number(t.leaseTime) || 3600) * 1000;
+    self.tokenUntil = Date.now() + Math.max(leaseMs - TOKEN_MARGIN_MS, Math.floor(leaseMs / 2));
     return self.token;
   }).then(function (tok) {
     self.loggingIn = null;
@@ -340,6 +344,10 @@ Cameras.prototype._openLive = function (n, q) {
             if (/please login|rspCode"\s*:\s*-6/i.test(text)) self.token = null;
             reject(new Error('hub refused the stream (HTTP ' + up.statusCode + ' ' + text.replace(/\s+/g, ' ').slice(0, 80) + ')'));
           });
+          // Without this, a socket error while draining the refusal body is an
+          // unhandled stream 'error' — it would never settle the promise (and
+          // can crash the process). reject so live() sends 502 / bumps fails.
+          up.on('error', function (e) { reject(e instanceof Error ? e : new Error('hub refused the stream (stream error)')); });
           return;
         }
         resolve({ up: up, req: req });
@@ -377,9 +385,14 @@ Cameras.prototype.live = function (n, q, req, res, send) {
   req.on('close', function () { closed = true; finish(); });
   res.on('close', function () { closed = true; finish(); });
   this._openLive(n, q).then(function (s) {
+    // The client may have disconnected while the hub was waking (battery
+    // cameras take 10-20s). finish() already ran then, but with upstream
+    // still null it could not abort this connection, so abort it here
+    // instead of storing it and leaving the hub stream open; do not bump
+    // L.open (finish() already balanced liveOpen).
+    if (finished) { try { s.req.abort(); } catch (e) { /* client already gone */ } return; }
     upstream = s;
     L.open++;
-    if (closed) return finish();
     L.firstByteMs = Date.now() - t0;
     res.writeHead(200, { 'Content-Type': 'video/x-flv', 'Cache-Control': 'no-store' });
     s.up.on('data', function (c) { L.bytes += c.length; });

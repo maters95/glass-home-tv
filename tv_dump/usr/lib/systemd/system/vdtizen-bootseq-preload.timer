@@ -1,6 +1,0 @@
-[Unit]
-Description=preload target for Hawk-P
-
-[Timer]
-OnActiveSec=10
-Unit=vdtizen-bootseq-preload.service

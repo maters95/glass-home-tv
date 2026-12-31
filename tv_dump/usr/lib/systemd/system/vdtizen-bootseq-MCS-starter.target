@@ -1,3 +1,0 @@
-[Unit]
-Description=Multi-Channel Speaker boot Mode
-ConditionPathExists=/opt/usr/apps/MCS_mode 

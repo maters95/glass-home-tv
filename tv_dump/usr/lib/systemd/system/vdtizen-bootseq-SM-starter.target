@@ -1,3 +1,0 @@
-[Unit]
-Description=Screen Mirroring Mode
-ConditionPathExists=/tmp/SM_mode

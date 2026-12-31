@@ -80,9 +80,13 @@
   var pollTimer = null;
   var retryTimer = null;
   var storage = null;
-  var hidden = ls.get('gh.hidden') || [];
-  var appOrder = ls.get('gh.appOrder') || [];
-  var inputOrder = ls.get('gh.inputOrder') || [];
+  // Coerce to an array: ls.get heals malformed JSON (-> null), but a valid
+  // non-array stored value (e.g. a number) would survive `|| []` and then
+  // throw on .indexOf/.forEach, aborting dock building.
+  function asArr(v) { return Array.isArray(v) ? v : []; }
+  var hidden = asArr(ls.get('gh.hidden'));
+  var appOrder = asArr(ls.get('gh.appOrder'));
+  var inputOrder = asArr(ls.get('gh.inputOrder'));
   var ytMode = ls.get('gh.ytMode') || cfg.youtubeMode;
   if (YT_MODES.indexOf(ytMode) < 0) ytMode = 'payload';
   var LITE_MODES = ['auto', 'on', 'off'];
@@ -125,6 +129,14 @@
     toastTimer = setTimeout(function () { t.classList.remove('on'); }, ms || 3200);
   }
   GH.toast = toast;                  // for spotify.js (media-button messages)
+  // Deferred modules (cams loads after first paint) call this when they
+  // register, so their dock tile appears without waiting for a poll. cams
+  // registers (and calls this) BEFORE it starts its streams, so re-assert
+  // the current band state here: if we cold-started in band mode the camera
+  // engine was not loaded yet when setBandMode(true) ran, so it would
+  // otherwise start streaming hidden behind Live TV. setBand is idempotent
+  // (a no-op when band is off), so this is safe on every rebuild.
+  GH.rebuildDock = function () { try { if (GH.cams && GH.cams.setBand) GH.cams.setBand(bandMode); rebuildDock(); } catch (e) {} };
 
   // ---------- clock: "3:45 pm" and "Tuesday 21 October" ----------
   var timeFmt = null;
@@ -704,7 +716,8 @@
 
   function showMenu(it) {
     menuFocus = 0;
-    while (menuItems[menuFocus].disabled) menuFocus += 1;
+    while (menuFocus < menuItems.length && menuItems[menuFocus].disabled) menuFocus += 1;
+    if (menuFocus >= menuItems.length) menuFocus = 0;
     menu.textContent = '';
     menu.appendChild(div('menu-title', it.label));
     menuItems.forEach(function (m) {
@@ -850,6 +863,7 @@
 
   function openPanel() {
     mode = 'panel';
+    clearTimeout(confirmNewPw);
     confirmNewPw = 0;
     panelFocus = 0;
     renderPanel();
@@ -867,6 +881,7 @@
     dock.classList.remove('away');
     label.classList.add('on');
     mode = 'dock';
+    clearTimeout(confirmNewPw);
     confirmNewPw = 0;
   }
 
@@ -1231,7 +1246,7 @@
   }
   var tickSeen = false;                  // set by the first answer from the photo service
   var lastHomeN = 0;
-  var lastHomeTapAt = 0;
+  var lastHomeAt = 0;
   function dismissOverlays() {
     if (GH.wakeAmbient) GH.wakeAmbient();
     if (mode === 'menu') closeMenu();
@@ -1245,21 +1260,22 @@
   }
 
   function handleHomeIntent(t) {
-    if (!t || !t.homeN || t.homeN === lastHomeN) return;
+    if (!t || !t.homeN) return;
+    if (t.homeAt && lastHomeAt && t.homeAt < lastHomeAt) return;
+    if (t.now && t.homeAt && Math.abs(t.now - t.homeAt) > 25000) { lastHomeN = t.homeN; lastHomeAt = t.homeAt; return; }
+    var fresh = (t.homeN !== lastHomeN);
+    if (!fresh && !bandMode) return;
     lastHomeN = t.homeN;
-    if (t.now && t.homeAt && Math.abs(t.now - t.homeAt) > 25000) return;
-    lastKeyAt = Date.now();
-    lastUserLaunch = null;
-    stepGen += 1;
-    clearInterval(stepTimer);
-    dismissOverlays();
-    if (t.homeMode === 'full' || (lastHomeTapAt > 0 && Date.now() - lastHomeTapAt < 1500)) {
-      lastHomeTapAt = 0;
-      setBandMode(false);
-    } else {
-      lastHomeTapAt = Date.now();
-      setBandMode(true);
+    lastHomeAt = t.homeAt || lastHomeAt;
+    if (fresh) {
+      lastKeyAt = Date.now();
+      lastUserLaunch = null;
+      stepGen += 1;
+      clearInterval(stepTimer);
+      dismissOverlays();
     }
+    if (photoService) D.event('home-apply', { n: t.homeN, mode: 'full', re: fresh ? 0 : 1 });
+    setBandMode(false);
   }
   function pollTick(acceptRecent) {
     if (!photoService || document.hidden) return;
@@ -1305,6 +1321,15 @@
   }
 
   // ---------- multitasking ----------
+  // Every Home press shows Glass Home in full mode (photos + dock). No band-only mode.
+  function applyHomeModeOrBand() {
+    if (!photoService) { setBandMode(false); return; }
+    D.tick().then(function (t) {
+      if (t) handleHomeIntent(t);
+      else setBandMode(false);
+    }, function () { setBandMode(false); });
+  }
+
   function onVisibility() {
     if (document.hidden) {
       if (photoService) D.event('hidden', {});
@@ -1326,7 +1351,7 @@
     }
     document.documentElement.classList.remove('paused');
     if (photoService) { D.event('visible', { caller: launchCaller() }); stepAsideWatch('visible'); }
-    if (isSmartHubLaunch() || bandRequested()) setBandMode(true);
+    if (isSmartHubLaunch() || bandRequested()) applyHomeModeOrBand();
     setLaunching(false);
     renderClock();
     clearInterval(clockTimer);
@@ -1355,9 +1380,10 @@
     }
     if (smartOrBand) {
       dismissOverlays();
-      setBandMode(true);
+      applyHomeModeOrBand();
+    } else if (photoService) {
+      pollTick(false);
     }
-    if (photoService) pollTick(false);
   }
 
   // ---------- performance guard ----------
@@ -1624,7 +1650,7 @@
       stepAsideWatch('cold');
     }
     if (Q.still === '1') document.documentElement.classList.add('still');
-    if (isSmartHubLaunch() || bandRequested()) setBandMode(true);
+    if (isSmartHubLaunch() || bandRequested()) applyHomeModeOrBand();
     else if (photoService) D.tick().then(handleHomeIntent);
     fitStage();
     window.addEventListener('resize', fitStage);
@@ -1665,14 +1691,27 @@
       updatePhotos();
       var first = Q.bg ? (/^\d+$/.test(Q.bg) && bundled[+Q.bg] ? bundled[+Q.bg].key : 'w:' + Q.bg) : null;
       if (first || !photoService) { backdrop.start(first); return; }
-      // Open on the photo the frame is showing, not a random one that gets swapped a moment later.
+      // Open on the photo the frame is showing, not a random one that gets swapped a moment
+      // later -- but never hold the screen blank waiting for it. If the frame state is slow
+      // (cold start while the relay is still syncing) start on a photo now, then follow the
+      // frame's photo once the tick finally arrives. The fast path (tick within 1.8s) still
+      // opens directly on the frame's photo with no swap.
+      var started = false;
+      function startOnce(key, source, tickAgeMs) {
+        if (started) return;
+        started = true;
+        if (key) backdrop.follow(key);       // before start: only sets the follow window
+        backdrop.start(key || null);
+        D.event('start-photo', { source: source, tickAgeMs: tickAgeMs == null ? null : tickAgeMs });
+      }
+      var waitTimer = setTimeout(function () { startOnce(null, 'waited', null); }, 1800);
       D.tick().then(function (t) {
+        clearTimeout(waitTimer);
         var key = t && t.id && t.now - t.at < RECENT_TICK_MS ? 'u:' + t.id : null;
         if (t) { lastTick = t.n; tickSeen = true; }
-        if (key) backdrop.follow(key);       // before start: only sets the follow window
-        backdrop.start(key);
-        D.event('start-photo', { source: key ? 'frame' : 'random', tickAgeMs: t ? t.now - t.at : null });
-      }, function () { backdrop.start(null); });
+        if (started) { if (key) backdrop.follow(key); return; }   // already on a placeholder; just follow
+        startOnce(key, key ? 'frame' : 'random', t ? t.now - t.at : null);
+      }, function () { clearTimeout(waitTimer); startOnce(null, 'random', null); });
     });
 
     document.addEventListener('keydown', onKeyDown, true);

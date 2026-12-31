@@ -1,3 +1,0 @@
-[Unit]
-Description=WC Starter
-ConditionPathExists=/tmp/WC_mode

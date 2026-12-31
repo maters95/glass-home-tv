@@ -23,3 +23,20 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# Secrets
+.env
+**/.env
+
+# Unrelated project with its own secrets (.env, .session.json) — never track from this repo
+featherless-llm/
+
+# Firmware / behaviour dumps: large and [cyber]-sensitive — keep local only
+glass-home/tools/reports/
+
+# TV firmware filesystem dump: 1900+ files incl. device identity (tizenid).
+# Reference only — keep local, never track.
+tv_dump/
+
+# Unrelated USB-device probe project parked here; not part of Glass Home.
+ic7-probe/

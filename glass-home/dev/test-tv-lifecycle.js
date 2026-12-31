@@ -209,7 +209,8 @@ async function checkSoftcamWebGlSafety() {
   }
   let lastWorker = null;
   function FakeWorker() {
-    this.postMessage = () => {};
+    this.messages = [];
+    this.postMessage = m => { this.messages.push(m); };
     this.terminate = () => { this.terminated = true; };
     lastWorker = this;
   }
@@ -248,6 +249,8 @@ async function checkSoftcamWebGlSafety() {
   drawContextLost = true;
   lastWorker.onmessage({ data: { type: 'frame', w: 4, h: 4, data: new Uint8Array(24).buffer } });
   assert.deepEqual(states2, [['playing', undefined], ['failed', 'webgl-draw-failed']]);
+  assert(lastWorker.messages.some(m => m && m.type === 'stop'), 'worker receives graceful stop message');
+  await new Promise(resolve => setTimeout(resolve, 80));
   assert.equal(lastWorker.terminated, true);
   assert.deepEqual(removed, ['webglcontextlost']);
 }
@@ -600,6 +603,15 @@ async function checkHomePressSignal() {
   const appDir = path.join(__dirname, '../app');
   const localKeySrc = fs.readFileSync(path.join(appDir, 'js/local-key.js'), 'utf8');
   const localKey = /GH_LOCAL_KEY\s*=\s*['"]([^'"]+)['"]/.exec(localKeySrc)[1];
+  // sync-key.txt is gitignored and not created by CI, so it may be absent on a
+  // clean checkout. Use the existing key if present; otherwise write a temp one
+  // (removed in the finally) so the HTTP /sync assertions have a shared secret.
+  const syncKeyPath = path.join(appDir, 'service/sync-key.txt');
+  let wroteSyncKey = false;
+  if (!fs.existsSync(syncKeyPath)) {
+    fs.writeFileSync(syncKeyPath, 'test_only_sync_key_0123456789abcdef');
+    wroteSyncKey = true;
+  }
   const svc = createService({
     appDir, hosts: ['127.0.0.1'], port: 0, offline: true, homePressFile: hpFile,
     config: { dataDir: path.join(tmpDir, 'data'), pbkdf2Iterations: 200000, fetchIcons: false },
@@ -619,12 +631,12 @@ async function checkHomePressSignal() {
     let t = await getTick();
     assert.equal(t.homeN, 0);
 
-    // Single press: increments once and stays 1 across repeated polls.
+    // Single press: increments once, always full mode, stable across polls.
     const nowSec = Math.floor(Date.now() / 1000);
     fs.writeFileSync(hpFile, '1234:1 ' + nowSec + ' band\n');
     t = await getTick();
     assert.equal(t.homeN, 1);
-    assert.equal(t.homeMode, 'band');
+    assert.equal(t.homeMode, 'full');
     t = await getTick();
     assert.equal(t.homeN, 1);
 
@@ -652,10 +664,37 @@ async function checkHomePressSignal() {
     fs.writeFileSync(hpFile, '1234:3 ' + nowSec + ' band\n');
     t = await getTick();
     assert.equal(t.homeN, 3);
-    assert.equal(t.homeMode, 'band');
+    assert.equal(t.homeMode, 'full');
+
+    // The arbiter collapses the SAME physical press echoed by another channel.
+    const napMs = ms => new Promise(r => setTimeout(r, ms));
+    // Neutralise the stale file channel so manual getTick polls never re-fire an old token.
+    fs.writeFileSync(hpFile, '0:0 ' + staleSec + ' band\n');
+    await getTick();
+
+    // (A) One press reported by two channels close together (different source, same mode,
+    // <400 ms, different token) counts ONCE — the second arm is swallowed as an echo.
+    await napMs(1700);                                   // clear of any double-press window
+    let baseN = (await getTick()).homeN;
+    await postPress('echo:a', 'band');                   // the press, via HTTP
+    fs.writeFileSync(hpFile, 'echo:b ' + Math.floor(Date.now() / 1000) + ' band\n');
+    t = await getTick();                                 // same press, via the file channel
+    assert.equal(t.homeN, baseN + 1, 'cross-channel echo of one press is collapsed to a single count');
+    assert.equal(t.homeMode, 'full');
+
+    // (B) Two distinct presses both count, both full (no double-press promotion needed).
+    baseN = t.homeN;
+    await napMs(1700);
+    await postPress('dbl:1', 'band');
+    await napMs(650);
+    await postPress('dbl:2', 'band');
+    t = await getTick();
+    assert.equal(t.homeN, baseN + 2, 'two distinct presses both count');
+    assert.equal(t.homeMode, 'full', 'every press is full mode');
   } finally {
     svc.stop();
     fs.rmSync(tmpDir, { recursive: true, force: true });
+    if (wroteSyncKey) fs.rmSync(syncKeyPath, { force: true });
   }
 }
 

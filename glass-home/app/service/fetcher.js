@@ -68,11 +68,16 @@ function get(url, opts) {
     var done = false;
     var timer = null;
     var req;
+    var activeDecoder = null;   // zlib gunzip/brotli stream, if any; destroyed on abort so its native context is not left to GC
     function finish(err, value) {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      if (err) { try { req.abort(); } catch (e) { /* ignore */ } reject(err); } else resolve(value);
+      if (err) {
+        try { req.abort(); } catch (e) { /* ignore */ }
+        if (activeDecoder) { try { activeDecoder.destroy(); } catch (e2) { /* ignore */ } }
+        reject(err);
+      } else resolve(value);
     }
     req = mod.request({
       protocol: u.protocol,
@@ -97,12 +102,13 @@ function get(url, opts) {
         try { next = new URLc(res.headers.location, u).href; } catch (e) { return finish(new Error('bad redirect')); }
         clearTimeout(timer);
         done = true;
+        try { req.abort(); } catch (e) { /* ignore */ }   // tear down the stale socket: with the timer cleared and no byte cap, an endless/trickled redirect body would otherwise hold the fd open
         get(next, { maxBytes: maxBytes, timeout: timeout, accept: opts.accept, userAgent: opts.userAgent, redirects: redirects - 1 }).then(resolve, reject);
         return;
       }
       var stream = res;
       var dec = decoderFor(res.headers['content-encoding']);
-      if (dec) { res.pipe(dec); stream = dec; }
+      if (dec) { res.pipe(dec); stream = dec; activeDecoder = dec; }
       var chunks = [];
       var size = 0;
       stream.on('data', function (c) {

@@ -290,6 +290,18 @@
         log('sdk-load-error', {}); scheduleRecovery();
       };
       document.head.appendChild(sc);
+      // A stalled SDK fetch can neither fire sc.onerror nor the ready callback,
+      // which would leave starting=true with no watchdog armed and the embedded
+      // player dead for the whole session. Guard the load->ready window: if no
+      // player got created in time, treat it as a load failure and recover.
+      setTimeout(function () {
+        if (!player && starting) {
+          if (sc.parentNode) sc.parentNode.removeChild(sc);
+          starting = false;
+          state = 'error'; lastErr = 'SDK load/ready timeout';
+          log('sdk-load-timeout', {}); scheduleRecovery();
+        }
+      }, 15000);
     });
   }
 

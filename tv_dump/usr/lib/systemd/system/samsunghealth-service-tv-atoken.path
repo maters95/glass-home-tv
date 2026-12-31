@@ -1,6 +1,0 @@
-[Unit]
-Description=Path Activation for samsunghealth-service-tv
-
-[Path]
-PathModified=/tmp/launch_samsunghealth-service-tv
-Unit=samsunghealth-service-tv-atoken
