@@ -1,6 +1,8 @@
 # Glass Home TV — Independent Swarm Review
 
-> **Fix pass applied 2026-12-31** — see the "Fixes applied" section at the end for exactly what changed. Tests still pass (428 checks, linter clean). The one item that can't be fixed from a dev machine is rotating the sync-key *value* (needs a rebuild + reinstall on the TV and Frameo).
+> **Fix pass applied 2026-12-31** — see the "Fixes applied" section at the end for exactly what changed. Tests still pass (428 checks, linter clean).
+>
+> **Deployed + verified on hardware 2026-12-31:** sync key **rotated** (`IkCzjAE6wMD7…` → `mCNmZhI1e0if…`) and both artifacts rebuilt/signed and reinstalled — new `.wgt` on the TV (`tizen install` OK) and new APK on the Frameo (`adb install -r` OK). Verified live: TV `/health` reports `version 1.0.32` on `node v4.4.3`; authenticated `/sync/log` returns HTTP 200 with the new key; the Frameo `events.log` shows `relay-start :18080` and `sync … dates_http=200` after the restart — so TV↔Frameo auth works end-to-end with the rotated key. The hardened `diag.sh` is served by the relay (byte-verified) and applies on the next TV boot. The rotated keys + rebuilt artifacts are gitignored (won't re-leak).
 
 
 **Date:** 2026-12-31 · **Version reviewed:** v1.0.32 (config.xml) · **Method:** 12-dimension review swarm (one independent reviewer per component) + a second adversarial verifier per dimension, then a granular per-file re-review of the blocked scripts. 40 agents total.
