@@ -1,5 +1,0 @@
-[Unit]
-Description=automation services are launched
-
-[Path]
-PathExists=/tmp/AFTER_PRODUCTION

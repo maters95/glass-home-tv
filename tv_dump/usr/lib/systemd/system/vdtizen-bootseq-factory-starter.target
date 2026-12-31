@@ -1,3 +1,0 @@
-[Unit]
-Description=factory production boot mode
-ConditionPathExists=/tmp/FACTORY_PRODCUTION

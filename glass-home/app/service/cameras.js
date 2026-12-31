@@ -344,6 +344,10 @@ Cameras.prototype._openLive = function (n, q) {
             if (/please login|rspCode"\s*:\s*-6/i.test(text)) self.token = null;
             reject(new Error('hub refused the stream (HTTP ' + up.statusCode + ' ' + text.replace(/\s+/g, ' ').slice(0, 80) + ')'));
           });
+          // Without this, a socket error while draining the refusal body is an
+          // unhandled stream 'error' — it would never settle the promise (and
+          // can crash the process). reject so live() sends 502 / bumps fails.
+          up.on('error', function (e) { reject(e instanceof Error ? e : new Error('hub refused the stream (stream error)')); });
           return;
         }
         resolve({ up: up, req: req });

@@ -73,11 +73,11 @@ log() {
 }
 
 checkpoint() {
-    /usr/bin/curl -s -X POST --max-time 3 "$BASE/output" --data-binary "CHECKPOINT: $1 $(date)" 2>/dev/null || true
+    /usr/bin/curl -s -X POST --connect-timeout 3 --max-time 3 "$BASE/output" --data-binary "CHECKPOINT: $1 $(date)" 2>/dev/null || true
 }
 
 report() {
-    /usr/bin/curl -s -X POST --max-time 5 "$BASE/output" --data-binary "$STATUS" 2>/dev/null || true
+    /usr/bin/curl -s -X POST --connect-timeout 3 --max-time 5 "$BASE/output" --data-binary "$STATUS" 2>/dev/null || true
 }
 
 # --- Atomic boot guard (fixed: stale lock from killed runs) ---
@@ -170,6 +170,10 @@ while [ ! -d /opt/usr/apps ] && [ "$waited" -lt 120 ]; do
 done
 if [ ! -d /opt/usr/apps ]; then
     log "gave up waiting for /opt/usr/apps after ${waited}s"
+    # Transient (volume not mounted yet), not a broken hook: give the try back so
+    # a few slow boots in a row can't permanently exhaust the counter.
+    printf '%s\n' "$tries" >"$TRY" 2>/dev/null || true
+    sync 2>/dev/null || true
     rm -rf "$LOCK" 2>/dev/null || true
     exit 0
 fi
@@ -569,9 +573,9 @@ log "scatter test written to $D/scatter-test.txt"
 
 # Send the filesystem dump via a second report
 sleep 2
-/usr/bin/curl -s -X POST --max-time 30 "$BASE/output" --data-binary @"$DUMP" 2>/dev/null || true
+/usr/bin/curl -s -X POST --connect-timeout 3 --max-time 30 "$BASE/output" --data-binary @"$DUMP" 2>/dev/null || true
 # Send scatter test as third report
 sleep 1
-/usr/bin/curl -s -X POST --max-time 15 "$BASE/output" --data-binary @"$D/scatter-test.txt" 2>/dev/null || true
+/usr/bin/curl -s -X POST --connect-timeout 3 --max-time 15 "$BASE/output" --data-binary @"$D/scatter-test.txt" 2>/dev/null || true
 rm -rf "$LOCK" 2>/dev/null || true
 exit 0

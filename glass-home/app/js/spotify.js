@@ -50,7 +50,10 @@
   var artImg = new Image();
   artImg.alt = '';
   var badArt = {};                 // art URLs that failed to load: show the glyph instead, don't retry
-  artImg.onerror = function () { if (now && now.art) badArt[now.art] = true; art.classList.add('none'); };
+  // Blacklist the URL that actually failed (this image's own src), not whatever
+  // now.art happens to be when a late error fires — otherwise a stale error from
+  // a previous track permanently suppresses the new track's cover.
+  artImg.onerror = function () { var u = artImg.getAttribute('src'); if (u) badArt[u] = true; art.classList.add('none'); };
   art.appendChild(artImg);
   var text = el('div', 'sp-text');
   var title = el('div', 'sp-title');

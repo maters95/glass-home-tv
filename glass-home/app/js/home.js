@@ -80,9 +80,13 @@
   var pollTimer = null;
   var retryTimer = null;
   var storage = null;
-  var hidden = ls.get('gh.hidden') || [];
-  var appOrder = ls.get('gh.appOrder') || [];
-  var inputOrder = ls.get('gh.inputOrder') || [];
+  // Coerce to an array: ls.get heals malformed JSON (-> null), but a valid
+  // non-array stored value (e.g. a number) would survive `|| []` and then
+  // throw on .indexOf/.forEach, aborting dock building.
+  function asArr(v) { return Array.isArray(v) ? v : []; }
+  var hidden = asArr(ls.get('gh.hidden'));
+  var appOrder = asArr(ls.get('gh.appOrder'));
+  var inputOrder = asArr(ls.get('gh.inputOrder'));
   var ytMode = ls.get('gh.ytMode') || cfg.youtubeMode;
   if (YT_MODES.indexOf(ytMode) < 0) ytMode = 'payload';
   var LITE_MODES = ['auto', 'on', 'off'];
@@ -712,7 +716,8 @@
 
   function showMenu(it) {
     menuFocus = 0;
-    while (menuItems[menuFocus].disabled) menuFocus += 1;
+    while (menuFocus < menuItems.length && menuItems[menuFocus].disabled) menuFocus += 1;
+    if (menuFocus >= menuItems.length) menuFocus = 0;
     menu.textContent = '';
     menu.appendChild(div('menu-title', it.label));
     menuItems.forEach(function (m) {

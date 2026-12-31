@@ -1,3 +1,0 @@
-[Unit]
-Description=PNP sysinit Mode
-ConditionPathExists=/tmp/PNP_mode

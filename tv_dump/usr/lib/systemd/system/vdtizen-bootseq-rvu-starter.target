@@ -1,3 +1,0 @@
-[Unit]
-Description=RVU Starter
-ConditionPathExists=/tmp/rvu_mode

@@ -74,24 +74,27 @@ def wake_and_open(ip, mac, wait_sec=25):
 def watch_loop(ip, interval=2.0, cooldown=8.0):
     print(f"Watching {ip} for Smart Hub (Ctrl-C to stop)...")
     last_launch = 0.0
-    while True:
-        try:
-            gh = get_app_status(ip, GLASS_HOME_ID)
-            gh_visible = bool(gh and gh.get("visible"))
-            if not gh_visible and (time.time() - last_launch) >= cooldown:
-                for hub_id in SMARTHUB_IDS:
-                    hub = get_app_status(ip, hub_id)
-                    if hub and hub.get("visible"):
-                        print(f"[{time.strftime('%H:%M:%S')}] Smart Hub visible ({hub_id}); opening Glass Home")
-                        if launch_glass_home(ip):
-                            last_launch = time.time()
-                        break
-        except KeyboardInterrupt:
-            print("\nStopped.")
-            return 0
-        except Exception:
-            pass
-        time.sleep(interval)
+    try:
+        while True:
+            try:
+                gh = get_app_status(ip, GLASS_HOME_ID)
+                gh_visible = bool(gh and gh.get("visible"))
+                if not gh_visible and (time.time() - last_launch) >= cooldown:
+                    for hub_id in SMARTHUB_IDS:
+                        hub = get_app_status(ip, hub_id)
+                        if hub and hub.get("visible"):
+                            print(f"[{time.strftime('%H:%M:%S')}] Smart Hub visible ({hub_id}); opening Glass Home")
+                            if launch_glass_home(ip):
+                                last_launch = time.time()
+                            break
+            except Exception as e:
+                # Don't die on a transient poll error (TV asleep, bad JSON), but
+                # don't swallow it silently either — a persistent fault should show.
+                print(f"[{time.strftime('%H:%M:%S')}] poll error: {e}", file=sys.stderr)
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        print("\nStopped.")
+        return 0
 
 
 def main():

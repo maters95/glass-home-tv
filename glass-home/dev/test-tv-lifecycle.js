@@ -603,6 +603,15 @@ async function checkHomePressSignal() {
   const appDir = path.join(__dirname, '../app');
   const localKeySrc = fs.readFileSync(path.join(appDir, 'js/local-key.js'), 'utf8');
   const localKey = /GH_LOCAL_KEY\s*=\s*['"]([^'"]+)['"]/.exec(localKeySrc)[1];
+  // sync-key.txt is gitignored and not created by CI, so it may be absent on a
+  // clean checkout. Use the existing key if present; otherwise write a temp one
+  // (removed in the finally) so the HTTP /sync assertions have a shared secret.
+  const syncKeyPath = path.join(appDir, 'service/sync-key.txt');
+  let wroteSyncKey = false;
+  if (!fs.existsSync(syncKeyPath)) {
+    fs.writeFileSync(syncKeyPath, 'test_only_sync_key_0123456789abcdef');
+    wroteSyncKey = true;
+  }
   const svc = createService({
     appDir, hosts: ['127.0.0.1'], port: 0, offline: true, homePressFile: hpFile,
     config: { dataDir: path.join(tmpDir, 'data'), pbkdf2Iterations: 200000, fetchIcons: false },
@@ -685,6 +694,7 @@ async function checkHomePressSignal() {
   } finally {
     svc.stop();
     fs.rmSync(tmpDir, { recursive: true, force: true });
+    if (wroteSyncKey) fs.rmSync(syncKeyPath, { force: true });
   }
 }
 

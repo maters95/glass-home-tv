@@ -28,7 +28,7 @@ var camMod = require('./cameras.js');
 var spotMod = require('./spotify.js');
 var yt = require('../js/ytparse.js');
 
-var VERSION = '1.0.3';
+var VERSION = '1.0.32';
 var COOKIE = 'gh_sid';
 var DAY = 24 * 3600 * 1000;
 
@@ -1168,7 +1168,8 @@ function createService(opts) {
     // Spotify: what's playing (cached), and play/pause/next/previous.
     if (s[1] === 'spotify' && s.length === 2 && m === 'GET') {
       if (!spot) return sendJSON(res, 200, { connected: false });
-      return spot.now().then(function (v) { sendJSON(res, 200, v); });
+      return spot.now().then(function (v) { sendJSON(res, 200, v); },
+        function (e) { sendJSON(res, (e && e.status) || 502, { error: e && e.message }); });
     }
     // Glass Home's own Spotify player: a short-lived access token, and moving playback to it.
     if (s[1] === 'spotify' && s.length === 3 && s[2] === 'token' && m === 'GET') {
@@ -1522,7 +1523,6 @@ function createService(opts) {
   var intIdleTimer = null;    // cheap 10s re-check loop (external interceptor present — see intGoIdle)
   var intYieldChecks = 0;
   var intHomeSeq = 0;
-  var intLastToken = '';
   var intLastCsfsPid = 0;
   var intCsfsFirstSeen = 0;   // when the current csfs PID first appeared (defer-first grace timer)
   var intSoloStreak = 0;      // consecutive presses the built-in handled with NO external help
@@ -1656,7 +1656,6 @@ function createService(opts) {
     var nowSec = Math.floor(Date.now() / 1000);
     intHomeSeq += 1;
     var tok = process.pid + ':' + intHomeSeq;
-    intLastToken = tok;
 
     try {
       var hpDir = ghDir;

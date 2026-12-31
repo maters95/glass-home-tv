@@ -1,5 +1,0 @@
-[Unit]
-Description=This path will tell Broadband channel booting
-
-[Path]
-PathExists=/tmp/bb_mode

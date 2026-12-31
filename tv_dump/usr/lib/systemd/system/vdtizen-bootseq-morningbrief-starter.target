@@ -1,3 +1,0 @@
-[Unit]
-Description=Morning Brief Mode
-ConditionPathExists=/tmp/morningbrief_mode

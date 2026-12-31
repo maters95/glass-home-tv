@@ -19,7 +19,18 @@ if [ -x "$ALPINE_DIR/bin/busybox" ]; then
 fi
 for m in "$ALPINE_DIR/dev/shm" "$ALPINE_DIR/dev/pts" "$ALPINE_DIR/dev" "$ALPINE_DIR/proc" "$ALPINE_DIR/sys" "$ALPINE_DIR/tmp"; do
     umount "$m" 2>/dev/null || true
+    umount -l "$m" 2>/dev/null || true
 done
+
+# CRITICAL: never rm -rf the chroot while a bind mount under it is still live —
+# that would recurse into the host's /dev, /proc, /sys and destroy device nodes
+# (brick risk). If anything under $ALPINE_DIR is still mounted, stop here.
+if grep -q " ${ALPINE_DIR}/" /proc/mounts 2>/dev/null; then
+    echo "ERROR: mounts still present under $ALPINE_DIR after unmount:" >&2
+    grep " ${ALPINE_DIR}/" /proc/mounts >&2
+    echo "Refusing to delete the chroot while host binds are mounted. Reboot the frame and re-run." >&2
+    exit 1
+fi
 
 echo "Step 2: Download Alpine Linux minirootfs (if not cached)"
 if [ ! -f "$ALPINE_TAR" ]; then
@@ -233,7 +244,9 @@ if [ -d "$WD_LOCK" ]; then
 fi
 if [ "${1:-}" != "--once" ] && [ "$WD_ACTIVE" -eq 0 ] && mkdir "$WD_LOCK" 2>/dev/null; then
   (
-    echo $$ > "$WD_LOCK/.pid" 2>/dev/null || true
+    # NOTE: $$ inside this subshell is the PARENT boot script's PID, not this
+    # watchdog's, so the parent records the real PID ($!) below. Here we only
+    # arrange to clean the lock up when this watchdog itself exits.
     trap 'rm -rf "$WD_LOCK" 2>/dev/null' EXIT INT TERM
     while true; do
       sleep 60
@@ -247,14 +260,19 @@ if [ "${1:-}" != "--once" ] && [ "$WD_ACTIVE" -eq 0 ] && mkdir "$WD_LOCK" 2>/dev
       fi
     done
   ) </dev/null >>"$LOG" 2>&1 &
-  log "watchdog started (pid=$!)"
+  WD_REAL_PID=$!
+  echo "$WD_REAL_PID" > "$WD_LOCK/.pid" 2>/dev/null || true
+  log "watchdog started (pid=$WD_REAL_PID)"
 fi
 log "alpine-boot done"
 BOOTEOF
 chmod 755 /data/local/tmp/alpine-boot.sh
 
 echo "Step 10: Hook /system/bin/install-recovery.sh (executed by /init.rc on boot)"
+# Always put /system back read-only, even if a step below fails under `set -e`:
+# leaving /system writable across a reboot is a security/integrity hazard.
 mount -o remount,rw /system
+trap 'sync 2>/dev/null; mount -o remount,ro /system 2>/dev/null || true' EXIT INT TERM
 [ -f /system/bin/install-recovery.sh.bak ] || cp -p /system/bin/install-recovery.sh /system/bin/install-recovery.sh.bak
 if ! grep -q "alpine-boot.sh" /system/bin/install-recovery.sh; then
     printf '\n# Glass Home Alpine chroot (Samba + persistent RPC + xrdp)\nif [ -x /data/local/tmp/alpine-boot.sh ]; then\n  setsid /system/bin/sh /data/local/tmp/alpine-boot.sh </dev/null >/data/local/tmp/alpine-boot.log 2>&1 &\nfi\n' >> /system/bin/install-recovery.sh
@@ -263,6 +281,7 @@ chmod 750 /system/bin/install-recovery.sh
 chown root:root /system/bin/install-recovery.sh
 sync
 mount -o remount,ro /system
+trap - EXIT INT TERM
 
 echo "Step 11: Start services now"
 sh /data/local/tmp/alpine-boot.sh

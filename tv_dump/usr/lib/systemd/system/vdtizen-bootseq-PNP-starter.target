@@ -1,3 +1,0 @@
-[Unit]
-Description=PNP boot Mode
-ConditionPathExists=/tmp/PNP_mode

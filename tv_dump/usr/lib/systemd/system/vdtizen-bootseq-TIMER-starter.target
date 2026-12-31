@@ -1,3 +1,0 @@
-[Unit]
-Description=TIMER Starter
-ConditionPathExists=/tmp/TIMER_BOOT_mode
